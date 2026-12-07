@@ -20,7 +20,7 @@ const GLASS = 0.0317;
  * Styles: .lz-* in app/design-match.css. JS only writes CSS variables from the scroll position
  * (no pinning library, no scroll hijack): --fade, --ls (lens scale), --r (visible glass radius, px),
  * --bs (board scale), --focus (blur → sharp), --glare (glass reflections), --clap (0 open → 1 shut), and data-shut.
- * Phones and reduced motion: no lens; the title, then the slate, still and shut.
+ * Reduced motion: no lens; the title, then the slate, still and shut. Phones get the same push, sized for a tall screen.
  */
 export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -62,7 +62,8 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       const cover = (Math.hypot(vw, vh) * 1.08) / Math.max(1, glass);
       const ls = 1 + (cover - 1) * Math.pow(zoom, 2.4);
       const radius = (glass / 2) * ls;
-      const fit = (glass * 1.15) / Math.max(1, board.offsetWidth);
+      // Fit the board inside the glass by its longer side (its height on a phone).
+      const fit = (glass * 1.15) / Math.max(1, board.offsetWidth, board.offsetHeight * 1.2);
       const bs = Math.min(1, fit * ls);
       const clap = easeOut(clamp((p - 0.8) / 0.09));
 

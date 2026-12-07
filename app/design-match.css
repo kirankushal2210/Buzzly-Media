@@ -150,30 +150,35 @@ header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--
 .lz-links a{color:var(--red);font-weight:600;font-size:14px;text-decoration:none}
 .lz-links a:hover,.lz-links a:focus-visible{color:var(--cream)}
 .lz-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font:500 13px 'DM Sans',sans-serif;color:var(--soft)}
-/* Phones and reduced motion: no lens; the title, then the slate as a block, still and shut. */
-@media(max-width:750px),(prefers-reduced-motion:reduce){
-  .lz{height:auto}
+/* Reduced motion: no lens; the title, then the slate as a block, still and shut. */
+@media(prefers-reduced-motion:reduce){
+  .lz{height:auto;--static:1}
   .lz-stage{position:relative;height:auto;overflow:visible}
   .lz-lens,.lz-glass,.lz-hint{display:none}
   .lz-entrance{position:relative;opacity:1;padding-top:80px;padding-bottom:64px}
   .lz-view{position:relative;clip-path:none;padding:56px clamp(14px,4vw,64px) 72px}
   .lz-board{--BW:min(92vw,1100px);position:relative;inset:auto;width:var(--BW);margin:0 auto;transform:none;filter:none;border-radius:0 0 14px 14px}
-  .lz-face{grid-template-rows:none}
+  .lz.lz .lz-face{grid-template-rows:none}
   .lz-scene{padding:44px 16px 24px}
-  .lz-photo{height:auto;width:min(86%,300px)}
-  .lz{--static:1}
+  .lz.lz .lz-photo{height:auto;width:min(86%,300px)}
   .lz-slate .lz-slate-stick{transform:none}
   .lz.lz .lz-photo,.lz.lz .lz-photo img{animation:none}
   .lz.lz .lz-photo img{filter:none}
 }
+/* Phones: the same camera push, sized for a tall screen; the clapperboard face is two columns of three. */
 @media(max-width:750px){
-  .lz-face{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lz-stage{height:100vh;height:100svh}
+  .lz-lens-frame{width:150vw}
+  .lz-face{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
   .lz-face li:nth-child(n+3){border-top:var(--line)}
   .lz-face li:not(:nth-child(3n+1)){border-left:0}
   .lz-face li:nth-child(2n){border-left:var(--line)}
-  .lz-scene{padding:38px 10px 16px}
-  .lz-scene small{top:12px;left:10px}
-  .lz-scene strong{font-size:17px}
+  .lz-scene{--c:12px;padding:30px 8px 10px}
+  .lz-scene small{top:11px;left:10px;font-size:11px}
+  .lz-photo{height:clamp(64px,calc((100svh - 50px) / 3 - 108px),170px);max-width:88%;margin-bottom:14px}
+  .lz-scene strong{font-size:16px}
+  .lz-vertical{font-size:11px}
+  .lz-entrance h2{font-size:clamp(64px,19vw,110px)}
 }
 
 /* Our verticals: a dark band with outlined words drifting behind three joined photo panels. Dark in both themes, like the hero. */
