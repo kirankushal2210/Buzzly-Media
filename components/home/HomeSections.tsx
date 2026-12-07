@@ -43,7 +43,6 @@ export function ClientProof() {
   return (
     <Reveal className="clientproof curve-section" id="clients" aria-labelledby="clients-title">
       <div className="curve-head">
-        <p className="eyebrow">BUZZLY / PEOPLE WE BUILD WITH</p>
         <h2 id="clients-title">Client <em>Confessions</em><br />and Wins.</h2>
       </div>
       <ClientCurve items={deck} />
@@ -104,7 +103,6 @@ export function ContentLine() {
   return (
     <Reveal className="contentline wrap" id="content">
       <div className="contentline-lead">
-        <div className="eyebrow">Content as distribution</div>
         <h2>Content is the<br /><em>distribution.</em></h2>
         <p>The biggest social-first media companies did not start by buying reach. They built audiences with content, then brought brands and products to the people already watching. The same mechanics can work for one business.</p>
         <ContentLoop />
@@ -120,7 +118,7 @@ export function ContentLine() {
         ))}
         <li className="mechanics-close">
           <p>What people respond to shapes the next idea. That loop is how a brand grows through content, and it is how we work with every brand we build.</p>
-          <a href="#start-project" className="cta">Start a Project ↗</a>
+          <a href="#start-project" className="cta">Start a Project ↗︎</a>
         </li>
       </ol>
     </Reveal>

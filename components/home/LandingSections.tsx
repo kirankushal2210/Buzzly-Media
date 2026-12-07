@@ -20,7 +20,6 @@ export function ProblemSection() {
   return (
     <Reveal className="landing-problem wrap" id="problem" aria-labelledby="problem-title">
       <div className="landing-head">
-        <p className="eyebrow">BUZZLY / SOUND FAMILIAR?</p>
         <h2 id="problem-title">You’re showing up.<br /><em>Nobody’s noticing.</em></h2>
       </div>
       <ul className="landing-pains">
@@ -32,7 +31,6 @@ export function ProblemSection() {
         ))}
       </ul>
       <p className="landing-cost">
-        <span className="eyebrow">THE REAL COST</span>
         Every month like this costs you twice: the time and money spent making content, and the customers who chose a competitor they could actually see.
       </p>
     </Reveal>
@@ -50,7 +48,6 @@ export function HowItWorks() {
   return (
     <Reveal className="landing-steps wrap" id="how-it-works" aria-labelledby="steps-title">
       <div className="landing-head">
-        <p className="eyebrow">BUZZLY / HOW IT WORKS</p>
         <h2 id="steps-title">Four steps.<br /><em>That’s it.</em></h2>
       </div>
       <ol className="landing-step-list">
@@ -63,7 +60,7 @@ export function HowItWorks() {
         ))}
       </ol>
       <p className="landing-steps-more">The people behind every step: <Link href="/team">meet the team</Link>, or read <Link href="/about">how Buzzly works</Link>.</p>
-      <a className="cta" href="#start-project">Start with Step 01 ↗</a>
+      <a className="cta" href="#start-project">Start with Step 01 ↗︎</a>
     </Reveal>
   );
 }
@@ -82,7 +79,6 @@ export function LandingFaq() {
     <Reveal className="leadfaq landing-faq" id="faq" aria-labelledby="landing-faq-title">
       <JsonLd data={faqPage("", faqs)} />
       <div className="leadfaq-head">
-        <p className="eyebrow">BUZZLY / QUESTIONS</p>
         <h2 id="landing-faq-title">Straight answers.</h2>
       </div>
       <div className="leadfaq-list">

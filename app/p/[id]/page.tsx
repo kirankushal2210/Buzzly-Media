@@ -35,17 +35,15 @@ export default async function BrandPreview({ params }: { params: Promise<{ id: s
   const note = String(p.previewNote ?? "").trim();
 
   return (
-    <Interior eyebrow="BUZZLY / A BRAND PREVIEW" title={`Prepared for ${business}.`} intro="A few honest observations and three ideas we’d start with. Free, and yours to keep, whether or not we work together.">
+    <Interior title={`Prepared for ${business}.`} intro="A few honest observations and three ideas we’d start with. Free, and yours to keep, whether or not we work together.">
       <section className="bp-section">
         {note && <p className="bp-note">{note}</p>}
         {gaps.length > 0 && (
           <div className="bp-block">
-            <span className="interior-eyebrow">WHAT WE NOTICED</span>
             <ul className="bp-gaps">{gaps.map(gap => <li key={gap}>{gap}</li>)}</ul>
           </div>
         )}
         <div className="bp-block">
-          <span className="interior-eyebrow">THREE IDEAS FOR {business.toUpperCase()}</span>
           <ol className="bp-ideas">
             {ideas.map((idea, i) => (
               <li key={idea.format} className="bz-card">
@@ -57,7 +55,6 @@ export default async function BrandPreview({ params }: { params: Promise<{ id: s
           </ol>
         </div>
         <div className="bp-block bp-month">
-          <span className="interior-eyebrow">WHAT A FIRST MONTH LOOKS LIKE</span>
           <ol>
             <li><b>Listen.</b> A short call about your business, your customers and what you want people to do.</li>
             <li><b>Plan.</b> One clear idea, the platforms and a posting rhythm, agreed with you before anything is booked.</li>
@@ -69,7 +66,7 @@ export default async function BrandPreview({ params }: { params: Promise<{ id: s
           <h2>Like what you see?</h2>
           <p>Reply to the person who sent this, or tell us a little about {business} and we’ll set up a 20-minute call.</p>
           <div className="bp-cta-actions">
-            <Link className="cta" href="/contact">Talk to Buzzly ↗</Link>
+            <Link className="cta" href="/contact">Talk to Buzzly ↗︎</Link>
             <Link className="outlinecta" href="/services#readiness-audit">Get your free Content Engine Score</Link>
           </div>
         </div>

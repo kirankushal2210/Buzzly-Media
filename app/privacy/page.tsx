@@ -81,5 +81,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function Privacy() {
-  return <LegalPage eyebrow="BUZZLY / LEGAL" title="Privacy Policy" intro="What we collect, why we collect it, and the choices you have." sections={sections} />;
+  return <LegalPage title="Privacy Policy" intro="What we collect, why we collect it, and the choices you have." sections={sections} />;
 }

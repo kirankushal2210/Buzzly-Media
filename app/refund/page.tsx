@@ -61,7 +61,6 @@ const sections: LegalSection[] = [
 export default function RefundPage() {
   return (
     <LegalPage
-      eyebrow="LEGAL / REVISION 2026"
       title="Refund &amp; Cancellation Policy"
       intro="Our transparent policy governing service agreements, creative production, and client engagement."
       sections={sections}

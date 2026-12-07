@@ -107,7 +107,6 @@ const brandAssets = [
 export default function LogoPage() {
   return (
     <Interior
-      eyebrow="BUZZLY / BRAND IDENTITY"
       title="The Buzzly Media Logo."
       intro="The emblem, typography, and visual assets defining how Buzzly is seen."
     >
@@ -147,7 +146,6 @@ export default function LogoPage() {
         {/* Anatomy & Meaning */}
         <section className="logo-showcase-section">
           <div className="logo-section-head">
-            <span className="interior-eyebrow">ANATOMY OF THE MARK</span>
             <h2>Three elements, one purpose.</h2>
             <p>
               Every contour was intentionally designed to signal technology-led
@@ -204,7 +202,6 @@ export default function LogoPage() {
         {/* Lockup Variations */}
         <section className="logo-showcase-section">
           <div className="logo-section-head">
-            <span className="interior-eyebrow">LOCKUP VARIATIONS</span>
             <h2>Responsive across any background.</h2>
             <p>
               Use the vertical lockup for hero placements and documents; use the
@@ -277,7 +274,6 @@ export default function LogoPage() {
         {/* Color Palette */}
         <section className="logo-showcase-section">
           <div className="logo-section-head">
-            <span className="interior-eyebrow">COLOR SPECIFICATION</span>
             <h2>The brand palette.</h2>
             <p>
               Warm amber gold and vivid vermilion accent a rich near-black
@@ -315,7 +311,6 @@ export default function LogoPage() {
         {/* Asset Downloads Table */}
         <section className="logo-showcase-section" id="assets">
           <div className="logo-section-head">
-            <span className="interior-eyebrow">ASSETS & DOWNLOADS</span>
             <h2>Production-ready files.</h2>
             <p>
               Right-click to copy or use the direct download links below for high-resolution PNGs and SVGs.
@@ -364,7 +359,7 @@ export default function LogoPage() {
                     className="download-pill"
                     aria-label={`Download ${asset.title}`}
                   >
-                    Download ↗
+                    Download ↗︎
                   </a>
                 </div>
               </div>

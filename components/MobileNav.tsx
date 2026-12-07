@@ -53,12 +53,12 @@ export function MobileNav({ contactHref }: { contactHref: string }) {
           <div className="mobile-drawer-companies">
             <span>OUR SUB-COMPANIES</span>
             {companies.map(company => (
-              <Link key={company.slug} href={`/companies/${company.slug}`} onClick={() => setOpen(false)}>{company.name} ↗</Link>
+              <Link key={company.slug} href={`/companies/${company.slug}`} onClick={() => setOpen(false)}>{company.name} ↗︎</Link>
             ))}
           </div>
           {contactHref.startsWith("#")
-            ? <a className="cta mobile-drawer-cta" href={contactHref} onClick={() => setOpen(false)}>Let’s Connect ↗</a>
-            : <Link className="cta mobile-drawer-cta" href={contactHref} onClick={() => setOpen(false)}>Let’s Connect ↗</Link>}
+            ? <a className="cta mobile-drawer-cta" href={contactHref} onClick={() => setOpen(false)}>Let’s Connect ↗︎</a>
+            : <Link className="cta mobile-drawer-cta" href={contactHref} onClick={() => setOpen(false)}>Let’s Connect ↗︎</Link>}
           <ClientPortalLink className="mobile-drawer-login" onClick={() => setOpen(false)}>Client Login</ClientPortalLink>
           <ThemeToggle />
         </Dialog.Content>

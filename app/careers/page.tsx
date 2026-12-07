@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 export default function Careers() {
   const hasRoles = openRoles.length > 0;
   return (
-    <Interior eyebrow="BUZZLY / CAREERS" title="Build brands with us." intro="We build our own sub-companies and help ambitious partners grow theirs. If you make content, run channels, shape strategy or build the technology behind it, we would like to hear from you.">
+    <Interior title="Build brands with us." intro="We build our own sub-companies and help ambitious partners grow theirs. If you make content, run channels, shape strategy or build the technology behind it, we would like to hear from you.">
       <JsonLd data={[breadcrumbs([{ name: "Careers", path: "/careers" }]), ...openRoles.map(jobPosting)]} />
-      <section className="careers-manifesto"><span>WHO WE LOOK FOR ↗</span><p>People who would rather build a brand than talk about one.</p></section>
+      <section className="careers-manifesto"><span>WHO WE LOOK FOR ↗︎</span><p>People who would rather build a brand than talk about one.</p></section>
 
       <section className="careers-why" aria-labelledby="careers-why-heading">
         <span id="careers-why-heading">WHY BUZZLY</span>
@@ -36,7 +36,6 @@ export default function Careers() {
       </section>
 
       <section className="careers-roles" id="open-roles" aria-labelledby="careers-roles-heading">
-        <span>OPEN ROLES</span>
         <h2 id="careers-roles-heading">{hasRoles ? `${openRoles.length} open ${openRoles.length === 1 ? "role" : "roles"}.` : "Nothing open right now."}</h2>
         {hasRoles ? openRoles.map(role => (
           <article className="careers-role" key={role.slug} id={`role-${role.slug}`}>
@@ -50,7 +49,7 @@ export default function Careers() {
               <ul>{role.responsibilities.map(item => <li key={item}>{item}</li>)}</ul>
               <h4>What we are looking for</h4>
               <ul>{role.lookingFor.map(item => <li key={item}>{item}</li>)}</ul>
-              <ApplyButton role={role.title}>Apply for this role ↗</ApplyButton>
+              <ApplyButton role={role.title}>Apply for this role ↗︎</ApplyButton>
             </div>
           </article>
         )) : (
@@ -59,7 +58,7 @@ export default function Careers() {
               <h3>We still read <em>every</em> open application.</h3>
               <p>Tell us what you make, link to work you are proud of, and say which of the areas above fits you. When a role opens that matches, you will be the first we write to.</p>
             </div>
-            <div><ApplyButton role="Open application">Send an open application ↗</ApplyButton></div>
+            <div><ApplyButton role="Open application">Send an open application ↗︎</ApplyButton></div>
           </div>
         )}
       </section>
@@ -67,7 +66,7 @@ export default function Careers() {
       <section className="careers-team" id="team" aria-labelledby="careers-team-heading">
         <div className="careers-team-head">
           <span id="careers-team-heading">THE TEAM</span>
-          <Link href="/team">Meet the whole team ↗</Link>
+          <Link href="/team">Meet the whole team ↗︎</Link>
         </div>
         <TeamCrew />
       </section>
@@ -81,7 +80,7 @@ export default function Careers() {
 
       <section className="careers-apply" id="apply" aria-labelledby="careers-apply-heading">
         <div className="careers-apply-lead">
-          <span>BUZZLY / APPLY</span>
+          
           <h2 id="careers-apply-heading">Make things<br /><em>people want to watch.</em></h2>
           <p>Content can give a business a story people understand. We are looking for the people who can tell it. Pick a role, or send an open application.</p>
           <p className="careers-apply-privacy">We use these details only to consider your application. See our <Link href="/privacy">Privacy Policy</Link>.</p>

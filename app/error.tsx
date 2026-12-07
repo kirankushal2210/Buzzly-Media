@@ -12,7 +12,6 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <div className="interior">
       <main id="top" className="status-page" role="alert">
-        <p className="interior-eyebrow">ERROR / SOMETHING SLIPPED</p>
         <h1>We dropped<br /><em>the reel.</em></h1>
         <p className="status-page-copy">Something went wrong while loading this page. Try again, or head back home.</p>
         {error.digest && <p className="status-page-ref">Reference: {error.digest}</p>}

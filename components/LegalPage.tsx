@@ -5,9 +5,9 @@ import { legal } from "@/lib/legal";
 export type LegalSection = { id: string; title: string; body: React.ReactNode };
 
 /** Shared layout for /privacy and /terms: sticky table of contents and readable long-form text. */
-export function LegalPage({ eyebrow, title, intro, sections }: { eyebrow: string; title: string; intro: string; sections: LegalSection[] }) {
+export function LegalPage({ title, intro, sections }: { title: string; intro: string; sections: LegalSection[] }) {
   return (
-    <Interior eyebrow={eyebrow} title={title} intro={intro}>
+    <Interior title={title} intro={intro}>
       <div className="legal">
         <nav className="legal-toc" aria-label="On this page">
           <span>ON THIS PAGE</span>

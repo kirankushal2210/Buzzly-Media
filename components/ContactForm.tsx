@@ -191,7 +191,7 @@ export function ContactForm() {
       </label>
       {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
       <label className="honeypot" aria-hidden="true">Leave this blank<input name="website" autoComplete="off" tabIndex={-1} /></label>
-      <button type="submit" disabled={sending} aria-disabled={sending}>{sending ? "Sending…" : "Send inquiry ↗"}</button>
+      <button type="submit" disabled={sending} aria-disabled={sending}>{sending ? "Sending…" : "Send inquiry ↗︎"}</button>
       {deliveryReady === false && <p className="contact-preview-note">{UNAVAILABLE_MESSAGE}</p>}
       <p ref={statusRef} tabIndex={-1} className={`contact-status${status === "sent" ? " is-success" : status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">{notice}</p>
     </form>

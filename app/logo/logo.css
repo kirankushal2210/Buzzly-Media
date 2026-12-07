@@ -30,12 +30,12 @@
 }
 
 .logo-hero-title {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--font-display);
   font-size: clamp(48px, 6vw, 84px);
   line-height: 0.95;
   margin: 0 0 24px;
   color: var(--cream, #f5efdf);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .logo-hero-title em {
@@ -85,9 +85,9 @@
 }
 
 .logo-section-head h2 {
-  font-family: 'Instrument Serif', serif;
+  font-family: var(--font-display);
   font-size: clamp(36px, 4vw, 56px);
-  font-weight: 400;
+  font-weight: 600;
   margin: 10px 0 14px;
   color: var(--cream, #f5efdf);
 }
@@ -206,7 +206,7 @@
 
 .color-name {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cream, #f5efdf);
   margin-bottom: 4px;
 }

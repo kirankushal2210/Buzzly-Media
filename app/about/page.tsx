@@ -19,14 +19,13 @@ const principles = [
 
 export default function About() {
   return (
-    <Interior eyebrow="BUZZLY / ABOUT" title="We build brands through content." intro="Ours and everyone else’s.">
-      <section className="about-manifesto"><span>WHAT BUZZLY IS ↗</span><p>A technology-led company builder with content at its core. We build our own businesses and help ambitious partners build the reach around theirs.</p></section>
-      <section className="about-two-worlds" aria-label="How Buzzly builds"><div><span>01 / OUR SUB-COMPANIES</span><h2>We build<br /><em>our own.</em></h2><p>De Food Kampney, Buzzly Health, and Buzzly Properties are three distinct sub-companies founded, owned, and operated by Buzzly.</p><Link href="/companies">Explore Our Sub-Companies ↗</Link></div><div><span>02 / PARTNER WORK</span><h2>And help<br /><em>build yours.</em></h2><p>Strategy, content, and distribution for ambitious outside businesses ready to scale.</p><Link href="/services">Explore What We Do ↗</Link></div></section>
-      <section className="about-filmstrip" aria-label="The Buzzly sub-companies in motion">{companies.map(c => <Link key={c.slug} href={`/companies/${c.slug}`} aria-label={`Explore ${c.name}`}><InViewVideo src={c.promo} poster={c.promoPoster} /><span>{c.name} ↗</span></Link>)}</section>
+    <Interior title="We build brands through content." intro="Ours and everyone else’s.">
+      <section className="about-manifesto"><span>WHAT BUZZLY IS ↗︎</span><p>A technology-led company builder with content at its core. We build our own businesses and help ambitious partners build the reach around theirs.</p></section>
+      <section className="about-two-worlds" aria-label="How Buzzly builds"><div><span>01 / OUR SUB-COMPANIES</span><h2>We build<br /><em>our own.</em></h2><p>De Food Kampney, Buzzly Health, and Buzzly Properties are three distinct sub-companies founded, owned, and operated by Buzzly.</p><Link href="/companies">Explore Our Sub-Companies ↗︎</Link></div><div><span>02 / PARTNER WORK</span><h2>And help<br /><em>build yours.</em></h2><p>Strategy, content, and distribution for ambitious outside businesses ready to scale.</p><Link href="/services">Explore What We Do ↗︎</Link></div></section>
+      <section className="about-filmstrip" aria-label="The Buzzly sub-companies in motion">{companies.map(c => <Link key={c.slug} href={`/companies/${c.slug}`} aria-label={`Explore ${c.name}`}><InViewVideo src={c.promo} poster={c.promoPoster} /><span>{c.name} ↗︎</span></Link>)}</section>
 
       <section className="builders" aria-labelledby="principles-title">
         <div className="builders-head">
-          <p className="interior-eyebrow">BUZZLY / OPERATING PRINCIPLES</p>
           <h2 id="principles-title">How we<br /><em>actually work.</em></h2>
           <p>Four rules that decide what we make, how we make it, and what we refuse to make.</p>
         </div>
@@ -39,17 +38,16 @@ export default function About() {
 
       <section className="studio" aria-labelledby="studio-title">
         <div className="builders-head">
-          <p className="interior-eyebrow">INSIDE THE STUDIO / MULTIDISCIPLINARY TEAM</p>
           <h2 id="studio-title">Three pods.<br /><em>One roof.</em></h2>
           <p>Most brands hire a production house, a social agency and a web developer, then spend their week making them talk to each other. At Buzzly these three pods work as one team.</p>
         </div>
         <TeamCrew />
-        <p className="studio-more"><Link href="/team">Meet the team ↗</Link> · <Link href="/careers">Join us ↗</Link></p>
+        <p className="studio-more"><Link href="/team">Meet the team ↗︎</Link> · <Link href="/careers">Join us ↗︎</Link></p>
       </section>
 
       <TechStack id="about-stack" />
 
-      <section className="about-close"><span>BUZZLY / THE IDEA</span><h2>Make the brand.<br /><em>Make it seen.</em></h2><p>Content can give a business a story people understand. Distribution can help that story reach the people it is made for.</p>
+      <section className="about-close"><h2>Make the brand.<br /><em>Make it seen.</em></h2><p>Content can give a business a story people understand. Distribution can help that story reach the people it is made for.</p>
         <div className="about-close-actions">
           <Button href="/contact" size="lg">Start a Project →</Button>
           <Button href="/services#readiness-audit" variant="ghost">Take the Free Content Readiness Audit</Button>

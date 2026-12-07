@@ -1,0 +1,22 @@
+/* Calm motion (unslop pass, Dec 2026). Loaded last.
+   Decorative loops are stopped; motion stays only where it shows something live or explains a change:
+   the REC light while a film plays, the client carousel (it has its own pause), reveals on scroll,
+   and short colour or position changes on hover. */
+.typebelt-track,
+.brandburst,
+.orbitpiece,
+.preview-orbit,
+.hero-preview.video-preview,
+.hero-preview.video-preview::before,
+.belief-card,
+.story-ring,
+.photo-main,
+.photo-small,
+.win-oval,
+.footer-building .footer-status-dot::after,
+.status-page-static,
+.loop-sweep,
+.bz-card:hover .bz-badge-accent::before,
+.vx-drift-row span {
+  animation: none !important;
+}

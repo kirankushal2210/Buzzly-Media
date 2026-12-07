@@ -32,7 +32,6 @@ export function ContentReadinessAudit() {
   return (
     <section className="readiness" id="readiness-audit" aria-labelledby="readiness-title">
       <div className="readiness-head">
-        <p className="interior-eyebrow">CONTENT ENGINE SCORE</p>
         <h2 id="readiness-title">How ready is your<br /><em>content engine?</em></h2>
         <p>Four questions, about a minute. You get a score out of 100 and the three gaps holding your content back.</p>
       </div>

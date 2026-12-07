@@ -56,7 +56,7 @@ export function QuoteSlider({ testimonials }: { testimonials: Testimonial[] }) {
               <figcaption>
                 <span><strong>{t.name}</strong> — {t.role}, {t.company}</span>
                 {!t.approved && <span className="quote-pending">Sample · awaiting approval</span>}
-                {t.caseStudy && <Link href={`/work/${t.caseStudy}`} tabIndex={i === index ? 0 : -1}>Read the case study ↗</Link>}
+                {t.caseStudy && <Link href={`/work/${t.caseStudy}`} tabIndex={i === index ? 0 : -1}>Read the case study ↗︎</Link>}
               </figcaption>
             </figure>
           ))}

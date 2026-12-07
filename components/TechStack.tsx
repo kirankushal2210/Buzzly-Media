@@ -28,7 +28,6 @@ export function TechStack({ id = "stack" }: { id?: string }) {
   return (
     <section className="techstack" id={id} aria-labelledby={`${id}-title`}>
       <div className="techstack-head">
-        <p className="interior-eyebrow">THE BUZZLY TECH &amp; DISTRIBUTION STACK</p>
         <h2 id={`${id}-title`}>Technology behind<br /><em>every frame.</em></h2>
         <p>Four layers turn one production sprint into content that is watched, distributed and traced back to the enquiries it brings in.</p>
       </div>

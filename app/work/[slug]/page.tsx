@@ -31,7 +31,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   const promo = companies.find(company => company.slug === study.slug);
   return (
-    <Interior eyebrow={`BUZZLY / CASE STUDY / ${study.categoryLabel.toUpperCase()}`} title={study.title} intro={study.summary}>
+    <Interior title={study.title} intro={study.summary}>
       <section className="case-meta" aria-label="Project details">
         <div><span>{study.isSubCompany ? "BUZZLY SUB-COMPANY" : "CLIENT"}</span><p>{study.client}</p></div>
         <div><span>WHAT WE DID</span><p>{study.services.join(" · ")}</p></div>
@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <nav className="case-next" aria-label="More work">
         <div>
           <span>NEXT CASE STUDY</span>
-          <Link className="case-next-title" href={`/work/${next.slug}`}>{next.client} ↗</Link>
+          <Link className="case-next-title" href={`/work/${next.slug}`}>{next.client} ↗︎</Link>
         </div>
         <div className="case-next-actions">
           <Link className="outlinecta" href="/work">← All work</Link>

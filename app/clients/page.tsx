@@ -19,10 +19,9 @@ const hasSamples = clientWins.some(win => win.sample);
  */
 export default function Clients() {
   return (
-    <Interior eyebrow="BUZZLY / CLIENTS" title="Every story here started where you are." intro="Good businesses that people couldn’t see, couldn’t understand, or scrolled straight past. Here’s what changed for each of them, and how it could change for you.">
+    <Interior title="Every story here started where you are." intro="Good businesses that people couldn’t see, couldn’t understand, or scrolled straight past. Here’s what changed for each of them, and how it could change for you.">
       <section className="cs-pick" aria-labelledby="cs-pick-title">
         <div className="cs-pick-head">
-          <p className="interior-eyebrow">STEP 01 / WHERE ARE YOU NOW?</p>
           <h2 id="cs-pick-title">Which one<br /><em>sounds like you?</em></h2>
           <p>Pick the line that sounds like your business. We’ll add it to your message below, so you only have to tell us the rest.</p>
         </div>
@@ -40,7 +39,6 @@ export default function Clients() {
 
       <section className="cs-stories" aria-labelledby="cs-stories-title">
         <div className="cs-stories-head">
-          <p className="interior-eyebrow">STEP 02 / WHAT CHANGES</p>
           <h2 id="cs-stories-title">Before.<br />The move.<br /><em>After.</em></h2>
           {hasSamples && <p className="cs-disclosure">These brands are fictional samples that show the kind of work we do. Each one will be replaced by a real client story once that client approves it.</p>}
         </div>
@@ -74,12 +72,11 @@ export default function Clients() {
       </section>
 
       <section className="clients-page-process" aria-label="How a partnership takes shape">
-        <div className="clients-page-process-heading"><p className="interior-eyebrow">STEP 03 / HOW WE GET THERE</p><h2>A brief.<br />A story.<br /><em>A way<br />forward.</em></h2><p>We begin with what a business wants people to know, then create content that gives the idea a form and helps it reach an audience.</p></div>
+        <div className="clients-page-process-heading"><h2>A brief.<br />A story.<br /><em>A way<br />forward.</em></h2><p>We begin with what a business wants people to know, then create content that gives the idea a form and helps it reach an audience.</p></div>
         <div className="clients-page-process-steps"><div><span>01 / LISTEN</span><p>Understand the business, its audience, and the change it wants to make.</p></div><div><span>02 / CREATE</span><p>Shape the strategy, write the story, and make the content.</p></div><div><span>03 / DISTRIBUTE</span><p>Publish, learn from the response, and keep building reach.</p></div></div>
       </section>
 
       <HomeContact
-        eyebrow="BUZZLY / YOUR STORY NEXT"
         title={<>Your brand.<br /><em>Our next story.</em></>}
         copy="Tell us where you are now and where you want to be. Pick a story above and we’ll start the message for you."
       />

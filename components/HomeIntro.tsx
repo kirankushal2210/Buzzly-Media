@@ -45,7 +45,7 @@ export function Splash() {
         </div>
         <h2>We build brands through content.<br /><em>Ours and everyone else’s.</em></h2>
       </div>
-      <button className="splash-skip" type="button" onClick={() => setDone(true)} aria-label="Skip introduction">Skip intro ↗</button>
+      <button className="splash-skip" type="button" onClick={() => setDone(true)} aria-label="Skip introduction">Skip intro ↗︎</button>
     </div>
   );
 }
@@ -54,17 +54,45 @@ export function HomeHeader() {
   return <SiteHeader variant="home" />;
 }
 
+/** Bump the ?v= number whenever the film is replaced, so browsers and the CDN fetch the new one. */
+const STORY_FILM = "/media/hero/story-film.mp4?v=2";
+const STORY_POSTER = "/media/hero/story-film.webp?v=2";
+
+/**
+ * The story film behind the headline. The poster shows first; the film loads only
+ * after the page has loaded, and never for reduced motion or data saver.
+ */
+function StoryFilm() {
+  const [src, setSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduced || saveData) return;
+    const start = () => setSrc(STORY_FILM);
+    if (document.readyState === "complete") { start(); return; }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
+
+  return (
+    <div className="hero-film" aria-hidden="true">
+      <video src={src ?? undefined} poster={STORY_POSTER} autoPlay={!!src} muted loop playsInline preload="none" tabIndex={-1} />
+      <span className="hero-film-shade" />
+    </div>
+  );
+}
+
 export function Hero() {
   return (
-    <section className="intro wrap">
-      <div className="eyebrow">BUZZLY / BUILDING BRANDS THROUGH CONTENT</div>
+    <section className="intro wrap hero-stage">
+      <StoryFilm />
       <h1>
         <span>We build brands</span>
         <span>through content.</span>
         <em>Ours and everyone else’s.</em>
       </h1>
       <div className="herooffer">
-        <p><span aria-hidden="true">〰</span> Strategy, shoots and distribution in one team, so you never juggle three agencies again. <span aria-hidden="true">〰</span></p>
         <a className="cta" href="#start-project">Start a Project</a>
       </div>
     </section>

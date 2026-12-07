@@ -8,7 +8,6 @@ export function LeadFaq() {
     <section className="leadfaq" aria-labelledby="leadfaq-title">
       <JsonLd data={faqPage("/contact", leadFaqs)} />
       <div className="leadfaq-head">
-        <p className="interior-eyebrow">BEFORE YOU SEND IT</p>
         <h2 id="leadfaq-title">Straight answers.</h2>
       </div>
       <div className="leadfaq-list">

@@ -22,13 +22,12 @@ const steps = [
 
 export default function Services() {
   return (
-    <Interior eyebrow="BUZZLY / WHAT WE DO" title="We know what moves brands." intro="Strategy, content, social media, and distribution work together to help brands earn attention and build lasting reach.">
+    <Interior title="We know what moves brands." intro="Strategy, content, social media, and distribution work together to help brands earn attention and build lasting reach.">
       <JsonLd data={[breadcrumbs([{ name: "Services", path: "/services" }]), serviceCatalog(services)]} />
       <section className="services-banner" aria-label="Buzzly services"><span>CONTENT</span><span>SOCIAL</span><span>DISTRIBUTION</span></section>
 
       <section className="tiers" aria-labelledby="tiers-title">
         <div className="tiers-head">
-          <p className="interior-eyebrow">ENGAGEMENTS / 01 — 03</p>
           <h2 id="tiers-title">Pick the scope<br /><em>that fits.</em></h2>
           <p>Three ways to work with us. Choose one and your inquiry arrives with your scope already selected.</p>
         </div>
@@ -50,16 +49,15 @@ export default function Services() {
       </section>
 
       <section className="services-story">
-        <div className="services-story-lead"><span className="interior-eyebrow">HOW IT MOVES / 01 — 05</span><h2>From the first conversation to the next chapter.</h2><p>Every brand starts with a different challenge. This is how Buzzly turns an idea into content and helps it find an audience.</p><Link href="/contact">Start a Project ↗</Link></div>
+        <div className="services-story-lead"><h2>From the first conversation to the next chapter.</h2><p>Every brand starts with a different challenge. This is how Buzzly turns an idea into content and helps it find an audience.</p><Link href="/contact">Start a Project ↗︎</Link></div>
         <div className="services-steps">{steps.map(step => <article key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.copy}</p></article>)}</div>
       </section>
 
       <section className="services-reading" aria-labelledby="services-reading-title">
-        <span className="interior-eyebrow">FURTHER READING</span>
         <h2 id="services-reading-title">How we think about the work.</h2>
         <ul>
           {playbooks.map(playbook => (
-            <li key={playbook.slug}><Link href={`/insights/${playbook.slug}`}>{playbook.title} ↗</Link><p>{playbook.subtitle}</p></li>
+            <li key={playbook.slug}><Link href={`/insights/${playbook.slug}`}>{playbook.title} ↗︎</Link><p>{playbook.subtitle}</p></li>
           ))}
         </ul>
       </section>

@@ -65,5 +65,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function Terms() {
-  return <LegalPage eyebrow="BUZZLY / LEGAL" title="Terms of Use" intro="The ground rules for using this website." sections={sections} />;
+  return <LegalPage title="Terms of Use" intro="The ground rules for using this website." sections={sections} />;
 }

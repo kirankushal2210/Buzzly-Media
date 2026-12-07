@@ -1,11 +1,8 @@
 import { HomeHeader, Hero, Splash } from "@/components/HomeIntro";
-import { PhoneReelStory } from "@/components/home/PhoneReelStory";
-import { EcosystemSection } from "@/components/home/EcosystemSection";
-import { ClientProof } from "@/components/home/HomeSections";
-import { ServiceBillboard } from "@/components/home/ApproachSections";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeContact } from "@/components/home/HomeContact";
-import { HowItWorks, LandingFaq } from "@/components/home/LandingSections";
+import { ClientProof } from "@/components/home/HomeSections";
+import { OurVerticals, WhatWeDo } from "@/components/home/HomeStory";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -14,9 +11,9 @@ export const metadata = {
 };
 
 /**
- * Brand landing page, in conversion order: hero (result without the fear) →
- * visuals and client results → solution and features → how it works
- * → FAQ → final call to action. Every CTA scrolls to the in-page form (#start-project).
+ * Homepage, in this order: header → hero (story film behind the headline) →
+ * what we do → our verticals → our work (the curved client carousel) → let's collaborate → footer.
+ * Every CTA scrolls to the in-page form (#start-project).
  */
 export default function Home() {
   return (
@@ -25,16 +22,16 @@ export default function Home() {
       <div id="site">
         <HomeHeader />
         <main id="top">
-          <Hero />
-          <PhoneReelStory />
+          {/* The hero stays pinned while "What we do" slides up over it (see .hero-stack in design-match.css). */}
+          <div className="hero-stack">
+            <Hero />
+            <WhatWeDo />
+          </div>
+          <OurVerticals />
           <ClientProof />
-          <ServiceBillboard />
-          <EcosystemSection />
-          <HowItWorks />
-          <LandingFaq />
           <HomeContact
-            title={<>Still on<br /><em>the fence?</em></>}
-            copy="One message, no commitment. Tell us where your brand is now and where you want it to be, and a person from our team will reply."
+            title={<>Let’s<br /><em>collaborate.</em></>}
+            copy="Media production, a marketing campaign or social media management: tell us what you have in mind, and a person from our team will reply."
           />
         </main>
         <HomeFooter />

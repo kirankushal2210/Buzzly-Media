@@ -166,7 +166,7 @@ export function ApplicationForm({ roles, areas }: { roles: string[]; areas: stri
         <textarea {...props("message")} required maxLength={4000} />{error("message")}
       </label>
       <label className="honeypot" aria-hidden="true">Leave this blank<input name="website" autoComplete="off" tabIndex={-1} /></label>
-      <button type="submit" disabled={sending} aria-disabled={sending}>{sending ? "Sending…" : "Send application ↗"}</button>
+      <button type="submit" disabled={sending} aria-disabled={sending}>{sending ? "Sending…" : "Send application ↗︎"}</button>
       {ready === false && <p className="contact-preview-note">We can’t receive applications right now. Please try again in a little while.</p>}
       <p ref={statusRef} tabIndex={-1} className={`contact-status${status === "sent" ? " is-success" : status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">{notice}</p>
     </form>

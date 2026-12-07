@@ -23,12 +23,11 @@ export function HomeFooter({ variant = "home" }: { variant?: "home" | "interior"
     <footer className="sitefooter" id="contact">
       <FooterGrid />
       <div className="footer-intro wrap">
-        <p>Buzzly builds brands through content, bringing together strategy, storytelling, and distribution for our own sub-companies and ambitious outside partners.</p>
+        <p>Media, marketing and social media, made in Hyderabad.</p>
         {home ? <a className="cta" href="#start-project">Let’s Connect</a> : <Link className="cta" href="/contact">Let’s Connect</Link>}
       </div>
       <div className="footer-main wrap">
         <a className="footer-wordmark" href="#top" aria-label="Buzzly — back to top">Buzzly<span>.</span></a>
-        <span className="footer-symbol" aria-hidden="true">✳</span>
         <p>Building brands through content. Ours and everyone else’s.</p>
         <nav aria-label="Our sub-companies">
           {companies.map(company => <Link key={company.slug} href={`/companies/${company.slug}`}>{company.name}</Link>)}

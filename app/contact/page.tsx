@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { Interior } from "@/components/Interior";
-import { LeadFaq } from "@/components/LeadFaq";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -13,7 +12,6 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <Interior
-      eyebrow="BUZZLY / START A PROJECT"
       title="Let’s build something."
       intro="Tell us what you are building and what you want content to help you achieve."
     >
@@ -32,8 +30,6 @@ export default function Contact() {
           </div>
         </div>
       </section>
-
-      <LeadFaq />
     </Interior>
   );
 }

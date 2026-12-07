@@ -77,7 +77,7 @@
   color:var(--on-red);
   border: 0;
   padding: 11px 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px
 }
 
@@ -93,7 +93,7 @@
   gap: 16px;
   padding: 12px 0;
   border-bottom: 1px solid #ffffff10;
-  font: 400 clamp(40px, 11vw, 56px)/1 'Instrument Serif', serif;
+  font: 600 clamp(40px, 11vw, 56px)/1 var(--font-display);
   letter-spacing: -.03em;
   text-decoration: none;
   color: var(--cream);
@@ -101,7 +101,7 @@
 }
 
 .mobile-drawer-nav a span {
-  font: 700 11px 'DM Sans', sans-serif;
+  font: 600 11px 'DM Sans', sans-serif;
   letter-spacing: .12em;
   color: var(--red)
 }
@@ -138,7 +138,7 @@
 .mobile-drawer-cta {
   margin-top: auto;
   padding-top: 15px;
-  font: 400 22px 'Instrument Serif', serif
+  font: 600 22px var(--font-display)
 }
 
 .mobile-drawer .cta {
@@ -228,7 +228,7 @@
   background: var(--red);
   border-color: var(--red);
   color:var(--on-red);
-  font-weight: 700
+  font-weight: 600
 }
 
 .work-filter small {
@@ -288,9 +288,9 @@
   background: var(--red);
   color: #111;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .01em;
+  
   padding: 7px 9px
 }
 
@@ -301,8 +301,8 @@
   background: #151313d9;
   color: var(--cream);
   font-size: 10px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   padding: 7px 9px
 }
 
@@ -316,7 +316,7 @@
 }
 
 .work-card-body h2 {
-  font: 400 clamp(30px, 3vw, 46px)/1 'Instrument Serif', serif;
+  font: 600 clamp(30px, 3vw, 46px)/1 var(--font-display);
   margin: 0 0 8px;
   letter-spacing: -.02em
 }
@@ -333,10 +333,9 @@
   display: block;
   margin-top: 10px;
   font-size: 11px;
-  letter-spacing: .12em;
+  letter-spacing: .01em;
   color: var(--red);
-  text-transform: uppercase
-}
+  }
 
 .work-card-arrow {
   font-size: 28px;
@@ -419,7 +418,7 @@
 
 .case-notice b {
   color: var(--red);
-  font-weight: 700
+  font-weight: 600
 }
 
 .case-chapter {
@@ -436,11 +435,11 @@
   font-size: 12px;
   letter-spacing: .14em;
   color: var(--red);
-  font-weight: 700
+  font-weight: 600
 }
 
 .case-chapter h2 {
-  font: 400 clamp(44px, 5vw, 80px)/.95 'Instrument Serif', serif;
+  font: 600 clamp(44px, 5vw, 80px)/.95 var(--font-display);
   margin: 0 0 26px;
   letter-spacing: -.03em
 }
@@ -500,7 +499,7 @@
 
 .case-stat strong {
   display: block;
-  font: 400 clamp(44px, 5vw, 76px)/1 'Instrument Serif', serif;
+  font: 600 clamp(44px, 5vw, 76px)/1 var(--font-display);
   color: var(--cream);
   letter-spacing: -.03em
 }
@@ -509,8 +508,8 @@
   display: block;
   margin-top: 12px;
   font-size: 12px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--soft)
 }
 
@@ -538,7 +537,7 @@
 
 .case-next .case-next-title {
   display: block;
-  font: 400 clamp(44px, 6vw, 96px)/.95 'Instrument Serif', serif;
+  font: 600 clamp(44px, 6vw, 96px)/.95 var(--font-display);
   letter-spacing: -.03em;
   margin-top: 12px
 }
@@ -605,14 +604,14 @@
 }
 
 .clients-logo strong {
-  font: 400 clamp(28px, 2.6vw, 42px)/1 'Instrument Serif', serif;
+  font: 600 clamp(28px, 2.6vw, 42px)/1 var(--font-display);
   letter-spacing: -.02em
 }
 
 .clients-logo span {
   font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--soft)
 }
 
@@ -643,7 +642,7 @@
   font-size: 12px;
   letter-spacing: .14em;
   color: var(--red);
-  font-weight: 700
+  font-weight: 600
 }
 
 .quote-slider-label small {
@@ -674,7 +673,7 @@
 
 .quote-card blockquote {
   margin: 0;
-  font: 400 clamp(34px, 4.2vw, 68px)/1.05 'Instrument Serif', serif;
+  font: 600 clamp(34px, 4.2vw, 68px)/1.05 var(--font-display);
   letter-spacing: -.025em
 }
 
@@ -711,8 +710,8 @@
   border: 1px dashed var(--soft);
   padding: 5px 9px;
   font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--soft)
 }
 
@@ -784,7 +783,7 @@
 }
 
 .outcome-section h2 {
-  font: 400 clamp(54px, 7vw, 110px)/.9 'Instrument Serif', serif;
+  font: 600 clamp(54px, 7vw, 110px)/.9 var(--font-display);
   margin: 12px 0 0;
   letter-spacing: -.04em
 }
@@ -838,14 +837,14 @@
 }
 
 .outcome-card strong {
-  font: 400 54px/1 'Instrument Serif', serif;
+  font: 600 54px/1 var(--font-display);
   color: var(--accent, var(--red))
 }
 
 .outcome-card span {
   font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--soft)
 }
 
@@ -955,7 +954,7 @@
 .motion-track {
   display: flex;
   width: max-content;
-  font: 400 clamp(72px, 12vw, 210px)/.9 'Instrument Serif', serif;
+  font: 600 clamp(72px, 12vw, 210px)/.9 var(--font-display);
   letter-spacing: -.045em;
   white-space: nowrap;
   color: var(--cream)
@@ -968,7 +967,7 @@
 }
 
 .motion-track em {
-  font-style: italic;
+  font-style: normal;
   color: var(--red);
   margin-left: .22em
 }
@@ -1229,7 +1228,7 @@
   opacity: 0;
   background: var(--cream);
   color: #151313;
-  font: 400 18px/1 'Instrument Serif', serif;
+  font: 600 18px/1 var(--font-display);
   padding: 10px 14px;
   border-radius: 999px;
   white-space: nowrap;
@@ -1268,7 +1267,7 @@
 }
 
 .film-title {
-  font: 400 clamp(28px, 2.8vw, 44px)/1.02 'Instrument Serif', serif;
+  font: 600 clamp(28px, 2.8vw, 44px)/1.02 var(--font-display);
   letter-spacing: -.015em;
   color: var(--soft);
   transition: color .3s
@@ -1498,14 +1497,14 @@
   background: var(--accent, var(--red));
   color: #111;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .01em;
+  
   padding: 7px 9px
 }
 
 .eco-panel-copy h3 {
-  font: 400 clamp(40px, 4vw, 64px)/.95 'Instrument Serif', serif;
+  font: 600 clamp(40px, 4vw, 64px)/.95 var(--font-display);
   margin: 0 0 16px;
   letter-spacing: -.03em
 }
@@ -1530,8 +1529,8 @@
 .eco-flow small {
   display: block;
   font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--accent, var(--red));
   margin-bottom: 8px
 }
@@ -1608,7 +1607,7 @@
 
 .clientteaser-quote blockquote {
   margin: 0;
-  font: 400 clamp(30px, 3.4vw, 52px)/1.08 'Instrument Serif', serif;
+  font: 600 clamp(30px, 3.4vw, 52px)/1.08 var(--font-display);
   letter-spacing: -.02em
 }
 
@@ -1659,7 +1658,7 @@
 }
 
 .clientteaser-outcomes strong {
-  font: 400 42px/1 'Instrument Serif', serif;
+  font: 600 42px/1 var(--font-display);
   color: var(--accent, var(--red))
 }
 
@@ -1796,16 +1795,16 @@
 .footer-building small {
   margin-left: auto;
   font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--soft)
 }
 
 .quick-inquiry label {
   display: block;
   font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: .01em;
+  
   color: var(--soft);
   margin-bottom: 10px
 }
@@ -1835,7 +1834,7 @@
   color:var(--on-red);
   border: 0;
   padding: 0 18px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
   white-space: nowrap
 }
@@ -1862,7 +1861,7 @@
 }
 
 .status-page h1 {
-  font: 400 clamp(72px, 12vw, 190px)/.86 'Instrument Serif', serif;
+  font: 600 clamp(72px, 12vw, 190px)/.86 var(--font-display);
   letter-spacing: -.05em;
   margin: 40px 0 30px;
   position: relative;
@@ -1874,7 +1873,7 @@
 }
 
 .status-page-copy {
-  font: 400 clamp(21px, 2.2vw, 30px)/1.35 'Instrument Serif', serif;
+  font: 600 clamp(21px, 2.2vw, 30px)/1.35 var(--font-display);
   color: var(--soft);
   max-width: 620px;
   position: relative;
@@ -1897,7 +1896,7 @@
 }
 
 .status-page-actions .cta {
-  font: 400 22px 'Instrument Serif', serif;
+  font: 600 22px var(--font-display);
   color: var(--on-red)
 }
 
@@ -1919,7 +1918,7 @@
   font-size: 12px;
   letter-spacing: .3em;
   color: var(--red, var(--red));
-  font-weight: 700
+  font-weight: 600
 }
 
 @keyframes staticFlicker {
@@ -1993,7 +1992,7 @@
   font-size: 11px;
   letter-spacing: .14em;
   color: var(--red);
-  font-weight: 700
+  font-weight: 600
 }
 
 .legal-toc ol {
@@ -2028,13 +2027,13 @@
   display: flex;
   align-items: baseline;
   gap: 16px;
-  font: 400 clamp(30px, 3vw, 42px)/1.05 'Instrument Serif', serif;
+  font: 600 clamp(30px, 3vw, 42px)/1.05 var(--font-display);
   margin: 0 0 18px;
   letter-spacing: -.02em
 }
 
 .legal-body h2 span {
-  font: 700 11px 'DM Sans', sans-serif;
+  font: 600 11px 'DM Sans', sans-serif;
   letter-spacing: .12em;
   color: var(--red)
 }
@@ -2133,7 +2132,7 @@
 
 .contact-form .field-error:before {
   content: "! ";
-  font-weight: 700
+  font-weight: 600
 }
 
 .contact-form input:disabled,
@@ -2176,7 +2175,7 @@
 }
 
 .faq-header h2 {
-  font: 400 clamp(36px, 5vw, 60px)/1.08 'Instrument Serif', serif;
+  font: 600 clamp(36px, 5vw, 60px)/1.08 var(--font-display);
   margin: 12px 0 0;
   letter-spacing: -.02em
 }
@@ -2200,7 +2199,7 @@
   border: none;
   color: var(--cream);
   text-align: left;
-  font: 400 clamp(20px, 2.4vw, 28px)/1.2 'Instrument Serif', serif;
+  font: 600 clamp(20px, 2.4vw, 28px)/1.2 var(--font-display);
   cursor: pointer;
   gap: 20px;
   letter-spacing: -.01em;
@@ -2244,7 +2243,7 @@
 }
 
 .contact-direct-actions h3 {
-  font: 400 24px/1.2 'Instrument Serif', serif;
+  font: 600 24px/1.2 var(--font-display);
   margin: 0 0 4px;
   color: var(--cream)
 }
@@ -2264,7 +2263,7 @@
   padding: 13px 22px;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .04em;
   text-decoration: none;
   transition: all .2s;
@@ -2341,7 +2340,7 @@
 }
 
 .audit-card h2 {
-  font: 400 clamp(32px, 4vw, 52px)/1.1 'Instrument Serif', serif;
+  font: 600 clamp(32px, 4vw, 52px)/1.1 var(--font-display);
   margin: 12px 0 14px;
   color: var(--cream);
   letter-spacing: -.02em
@@ -2361,7 +2360,7 @@
   padding: 14px 28px;
   background: var(--red);
   color:var(--on-red);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   letter-spacing: .04em;
   border-radius: 999px;
@@ -2499,17 +2498,17 @@
 .loop-node text{fill:var(--soft);animation:12s linear infinite loopText;animation-delay:inherit;font:500 11px Geist Mono,monospace}
 @keyframes loopDot{0%,12%{fill:var(--red);stroke:var(--red)}17%,to{fill:var(--bg,#151313);stroke:var(--soft)}}
 @keyframes loopText{0%,12%{fill:var(--red)}17%,to{fill:var(--soft)}}
-.loop-centre{fill:var(--cream);font:400 26px Instrument Serif,serif}
-.loop-centre.is-em{fill:var(--red);font-style:italic}
+.loop-centre{fill:var(--cream);font:600 26px var(--font-display)}
+.loop-centre.is-em{fill:var(--red);font-style: normal}
 .mechanics{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .mechanics li{border-bottom:1px solid var(--line);grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding:26px 0 28px;display:grid}
 .mechanics li:nth-child(2n){padding-left:clamp(0px,5vw,72px)}
 .mechanic-no{color:var(--red);grid-row:1/4;font:500 12px/1.9 Geist Mono,monospace}
 .mechanic-tag{color:var(--soft);font:500 11px/1.6 Geist Mono,monospace}
-.mechanics h3{letter-spacing:-.015em;color:var(--cream);margin:6px 0 8px;font:400 clamp(28px,2.6vw,40px)/1.02 Instrument Serif,serif}
+.mechanics h3{letter-spacing:-.015em;color:var(--cream);margin:6px 0 8px;font:600 clamp(28px,2.6vw,40px)/1.02 var(--font-display)}
 .contentline .mechanics p{color:var(--soft);max-width:520px;margin:0;font:400 16px/1.5 DM Sans,sans-serif}
 .mechanics li.mechanics-close{border-bottom:0;padding:32px 0 0;display:block}
-.contentline .mechanics-close p{color:var(--cream);max-width:560px;margin-bottom:24px;font:italic 400 clamp(24px,2.2vw,32px)/1.15 Instrument Serif,serif}
+.contentline .mechanics-close p{color:var(--cream);max-width:560px;margin-bottom:24px;font:600 clamp(24px,2.2vw,32px)/1.15 var(--font-display)}
 @media (max-width:900px){
   .contentline{grid-template-columns:1fr}
   .contentline-lead{position:static}

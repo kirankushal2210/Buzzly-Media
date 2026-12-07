@@ -64,7 +64,7 @@ export function WorkGrid({ initialCategory }: { initialCategory: WorkCategory | 
                   <p>{study.summary}</p>
                   <small>{study.services.slice(0, 3).join(" · ")}</small>
                 </div>
-                <span className="work-card-arrow" aria-hidden="true">↗</span>
+                <span className="work-card-arrow" aria-hidden="true">↗︎</span>
               </div>
             </Link>
           </article>

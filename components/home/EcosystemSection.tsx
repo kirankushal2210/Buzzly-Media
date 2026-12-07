@@ -14,7 +14,6 @@ export function EcosystemSection() {
   return (
     <Reveal className="ecosystem wrap" id="ecosystem" aria-labelledby="ecosystem-title">
       <div className="ecosystem-title">
-        <p className="eyebrow">THE BUZZLY ECOSYSTEM</p>
         <h2 id="ecosystem-title">Inside<br />Buzzly.</h2>
         <p className="ecosystem-lede">One content engine powering the sub-companies we own and build.</p>
       </div>
@@ -41,7 +40,7 @@ export function EcosystemSection() {
                 <span className="eco-flow-arrow" aria-hidden="true">⇄</span>
                 <div><small>Gets from Buzzly</small><ul>{gets.map(item => <li key={item}>{item}</li>)}</ul></div>
               </div>
-              <Link href={`/companies/${company.slug}`} className="plain">Explore {company.name} ↗</Link>
+              <Link href={`/companies/${company.slug}`} className="plain">Explore {company.name} ↗︎</Link>
             </div>
           </Tabs.Content>
         ))}

@@ -13,7 +13,7 @@ export default async function Work({ searchParams }: { searchParams: Promise<{ c
   const { category } = await searchParams;
   const initial = typeof category === "string" && isCategory(category) ? category : "all";
   return (
-    <Interior eyebrow="BUZZLY / WORK IN MOTION" title="Ideas made visible." intro="The brands we’re building and the stories behind them—filter by the world you care about.">
+    <Interior title="Ideas made visible." intro="The brands we’re building and the stories behind them—filter by the world you care about.">
       <WorkGrid initialCategory={initial} />
     </Interior>
   );

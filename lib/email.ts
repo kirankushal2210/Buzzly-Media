@@ -78,7 +78,7 @@ export function sendAutoReply(inquiry: Inquiry, reference: number | null) {
 <tr><td style="font-family:Georgia,serif;font-size:40px;line-height:1.05;padding-bottom:20px">We got your message.<br><em style="color:#ef342d">Talk soon.</em></td></tr>
 <tr><td style="font-size:16px;line-height:1.6;color:#d8d0c3;padding-bottom:16px">Thanks for getting in touch about ${escapeHtml(topic.toLowerCase())}. Someone from the Buzzly team will reply to you personally within ${escapeHtml(responsePromise)}.</td></tr>
 <tr><td style="font-size:16px;line-height:1.6;color:#d8d0c3;padding-bottom:28px">${escapeHtml(ref)}If you have anything to add, just reply to this email.</td></tr>
-<tr><td style="padding-bottom:32px"><a href="${siteUrl}/work" style="background:#ef342d;color:#111;text-decoration:none;font-weight:bold;padding:13px 20px;display:inline-block">See our work ↗</a></td></tr>
+<tr><td style="padding-bottom:32px"><a href="${siteUrl}/work" style="background:#ef342d;color:#111;text-decoration:none;font-weight:bold;padding:13px 20px;display:inline-block">See our work ↗︎</a></td></tr>
 <tr><td style="border-top:1px solid #403b38;padding-top:18px;font-size:12px;line-height:1.5;color:#8a847b">Buzzly — building brands through content.<br>You’re receiving this because this address was used on the Buzzly contact form. If that wasn’t you, you can ignore this email.</td></tr>
 </table></body></html>`;
   return sendViaResend({ to: [inquiry.email], reply_to: config.to, subject: "We got your message — Buzzly", text, html });

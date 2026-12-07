@@ -4,12 +4,11 @@ import { Reveal } from "@/components/Reveal";
 export function ServiceBillboard() {
   return (
     <Reveal className="servicebillboard wrap" id="services">
-      <p className="eyebrow">BUZZLY / WHAT WE DO</p>
       <h2>We know what<br />moves brands.</h2>
       <div className="servicewords">
         {["CONTENT", "SOCIAL", "DISTRIBUTION"].map(word => (
           <Link key={word} href="/services">
-            {word} <span>↗</span>
+            {word} <span>↗︎</span>
           </Link>
         ))}
       </div>

@@ -6,8 +6,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
     <html lang="en">
       <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#151313", color: "#f5efdf", fontFamily: "system-ui, sans-serif", padding: 24 }}>
         <main role="alert" style={{ maxWidth: 640 }}>
-          <p style={{ color: "#ef342d", letterSpacing: ".14em", fontSize: 12, fontWeight: 700 }}>BUZZLY / ERROR</p>
-          <h1 style={{ fontFamily: "Georgia, serif", fontWeight: 400, fontSize: "clamp(48px, 9vw, 96px)", lineHeight: 0.95, margin: "20px 0" }}>We dropped the reel.</h1>
+          <h1 style={{ fontFamily: "system-ui, sans-serif", fontWeight: 600, fontSize: "clamp(48px, 9vw, 96px)", lineHeight: 0.95, margin: "20px 0" }}>We dropped the reel.</h1>
           <p style={{ color: "#bbb5a9", fontSize: 18, lineHeight: 1.5 }}>The site hit an unexpected problem. Please try again.</p>
           <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
             <button type="button" onClick={() => reset()} style={{ background: "#ef342d", color: "#111", border: 0, padding: "14px 22px", fontWeight: 700, cursor: "pointer" }}>Try again</button>

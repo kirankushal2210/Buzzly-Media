@@ -28,7 +28,7 @@ export const playbooks: Playbook[] = [
   {
     slug: "why-production-fails-without-distribution",
     seoTitle: "Why Production Fails Without Distribution",
-    title: "Why Cinema-Grade Production Fails Without a Distribution Engine",
+    title: "Why cinema-grade production fails without a distribution engine",
     subtitle: "A beautiful film nobody sees is a cost, not an asset. How to plan distribution before the camera rolls, so every shoot keeps paying back.",
     category: "Strategy",
     readTime: "5 min read",
@@ -96,7 +96,7 @@ export const playbooks: Playbook[] = [
   {
     slug: "engineering-the-first-three-seconds",
     seoTitle: "How to Script the First 3 Seconds of a Reel",
-    title: "Engineering the First 3 Seconds: How We Script Short-Form Video for Retention",
+    title: "Engineering the first 3 seconds: how we script short-form video for retention",
     subtitle: "The opening decides whether anything else in your video is seen. A practical scripting method for hooks that hold attention.",
     category: "Content Engine",
     readTime: "6 min read",
@@ -185,7 +185,7 @@ export const playbooks: Playbook[] = [
   {
     slug: "turning-organic-views-into-b2b-pipeline",
     seoTitle: "Turn Organic Views Into B2B Pipeline",
-    title: "Turning Organic Views Into Inbound B2B Pipeline Without Paid Ad Bloat",
+    title: "Turning organic views into an inbound B2B pipeline without paid ad bloat",
     subtitle: "Organic content can bring in qualified B2B enquiries if you design the path from view to conversation. A step-by-step approach.",
     category: "Distribution",
     readTime: "5 min read",

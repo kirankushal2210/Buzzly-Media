@@ -76,7 +76,7 @@ export default async function PlaybookPage({ params }: { params: Promise<{ slug:
 
           <nav className="insight-next" aria-label="More playbooks">
             <span className="bz-mono">More playbooks</span>
-            {others.map(item => <Link key={item.slug} href={`/insights/${item.slug}`}>{item.title} <span aria-hidden="true">↗</span></Link>)}
+            {others.map(item => <Link key={item.slug} href={`/insights/${item.slug}`}>{item.title} <span aria-hidden="true">↗︎</span></Link>)}
           </nav>
         </article>
       </main>

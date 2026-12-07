@@ -10,7 +10,6 @@ export default function NotFound() {
     <div className="interior">
       <InteriorHeader />
       <main id="top" className="status-page">
-        <p className="interior-eyebrow">ERROR 404 / SIGNAL LOST</p>
         <h1>This page is<br /><em>off the air.</em></h1>
         <p className="status-page-copy">The link may be old, or the page has moved. Everything else is still broadcasting.</p>
         <div className="status-page-actions">

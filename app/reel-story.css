@@ -29,7 +29,7 @@
 .ig-status-icons{display:flex;align-items:center;gap:1.6cqw}
 .ig-signal{width:4.6cqw;height:3cqw;background:linear-gradient(90deg,currentColor 0 20%,transparent 20% 27%,currentColor 27% 47%,transparent 47% 54%,currentColor 54% 74%,transparent 74% 81%,currentColor 81%);clip-path:polygon(0 100%,100% 0,100% 100%)}
 .ig-battery{width:6.4cqw;height:3cqw;border:1px solid #1513138c;border-radius:1cqw;box-shadow:inset 0 0 0 1px #fff,inset 4.4cqw 0 0 currentColor}
-.rl-head{position:absolute;top:max(36px,14cqw);left:5.4cqw;right:5cqw;display:flex;align-items:center;gap:1cqw;font:700 16px/1 'DM Sans',sans-serif;font-size:max(11px,5.4cqw);z-index:2}
+.rl-head{position:absolute;top:max(36px,14cqw);left:5.4cqw;right:5cqw;display:flex;align-items:center;gap:1cqw;font:600 16px/1 'DM Sans',sans-serif;font-size:max(11px,5.4cqw);z-index:2}
 .rl-head svg{width:4.6cqw;height:4.6cqw;stroke-width:2.2}
 .rl-head .rl-cam{width:6.4cqw;height:6.4cqw;margin-left:auto;stroke-width:1.8}
 .rl-side{position:absolute;right:3.4cqw;bottom:max(150px,56cqw);display:flex;flex-direction:column;align-items:center;gap:5cqw;z-index:2}

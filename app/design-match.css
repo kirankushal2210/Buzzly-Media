@@ -5,11 +5,11 @@
 .interior-site-header .rightnav{justify-self:end}
 .interior-site-header .topcontact{white-space:nowrap}
 .interior .interior-hero{max-width:1480px;margin:auto;padding:125px clamp(20px,4vw,64px) 95px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr);column-gap:50px;align-items:end;border-bottom:1px solid var(--line)}
-.interior .interior-eyebrow{grid-column:1/-1;font:700 12px/1.4 'DM Sans',sans-serif!important;letter-spacing:.19em;color:var(--red);margin:0 0 18px}
-.interior .interior-hero h1{grid-column:1;font:400 clamp(70px,9vw,145px)/.88 'Instrument Serif',serif;letter-spacing:-.05em;max-width:none;margin:0;overflow-wrap:normal}
+.interior .interior-eyebrow{grid-column:1/-1;font:600 12px/1.4 'DM Sans',sans-serif!important;letter-spacing:.19em;color:var(--red);margin:0 0 18px}
+.interior .interior-hero h1{grid-column:1;font:600 clamp(70px,9vw,145px)/.88 var(--font-display);letter-spacing:-.05em;max-width:none;margin:0;overflow-wrap:normal}
 .interior .interior-intro{grid-column:2;align-self:end;font:400 15px/1.5 'DM Sans',sans-serif;max-width:330px;color:var(--soft);margin:0 0 5px}
 .work-design-match .samplework{border-top:0}
-.work-design-match .samplehead h1{font:400 clamp(70px,9vw,145px)/.88 'Instrument Serif',serif;letter-spacing:-.05em;margin:18px 0 0}
+.work-design-match .samplehead h1{font:600 clamp(70px,9vw,145px)/.88 var(--font-display);letter-spacing:-.05em;margin:18px 0 0}
 .work-design-match .samplehead h1 em{color:var(--red);font-weight:400}
 @media(max-width:1000px){.interior-site-header .leftnav{gap:14px}.interior-site-header .navlink{font-size:10px}.interior .interior-hero{grid-template-columns:1fr 250px}}
 @media(max-width:750px){.interior-site-header{grid-template-columns:1fr auto;min-height:85px}.interior-site-header .logo{justify-self:start}.interior-site-header .leftnav{display:none}.interior-site-header .leftnav.is-open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;z-index:20;top:85px;left:0;right:0;background:var(--bg);padding:28px;gap:20px;border-bottom:1px solid var(--line)}.interior-site-header .leftnav.is-open .navlink{font-size:16px}.interior .interior-hero{display:block;padding-top:80px;padding-bottom:75px}.interior .interior-hero h1{font-size:clamp(65px,12vw,100px)}.interior .interior-intro{margin-top:30px}.work-design-match .samplehead h1{font-size:clamp(65px,12vw,100px)}}
@@ -24,3 +24,239 @@
 @media (hover:hover){.clientstrip:hover .clientstrip-track.is-animated{animation-play-state:paused}}
 @keyframes clientMarquee{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.clientstrip{overflow-x:auto;scroll-snap-type:x mandatory}.clientstrip-track.is-animated{animation:none}.client-logo-card{scroll-snap-align:start}}
+
+/* Header: logo on the left, the primary links in one row beside Let's Connect (wide screens).
+   Phones keep the menu button and the drawer above. */
+@media(min-width:751px){
+  header.home-site-header,header.interior-site-header{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(18px,2.4vw,36px)}
+  header.home-site-header .logo,header.interior-site-header .logo{grid-column:1;grid-row:1;justify-self:start}
+  header.home-site-header .leftnav,header.interior-site-header .leftnav{grid-column:2;grid-row:1;justify-self:end;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:clamp(14px,1.8vw,28px);min-width:0}
+  header.home-site-header .rightnav,header.interior-site-header .rightnav{grid-column:3;grid-row:1}
+  header.home-site-header .navlink,header.interior-site-header .navlink{white-space:nowrap}
+}
+@media(min-width:751px) and (max-width:1100px){
+  header.home-site-header .navlink,header.interior-site-header .navlink{font-size:11px}
+}
+
+/* Home hero: the story film plays behind the headline on a dark stage (both themes) */
+.intro.hero-stage{position:relative;isolation:isolate;max-width:none;min-height:min(92vh,900px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:clamp(70px,10vh,120px);padding-bottom:clamp(70px,10vh,120px);background:#151313;color:#f5efdf;overflow:hidden}
+.hero-film{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-film video{width:100%;height:100%;object-fit:cover;display:block;background:#151313;filter:grayscale(1) contrast(1.08) brightness(.8)}
+.hero-film-shade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 48%,rgba(21,19,19,.72),rgba(21,19,19,.42) 70%),linear-gradient(180deg,rgba(21,19,19,.55),rgba(21,19,19,0) 22%,rgba(21,19,19,0) 78%,rgba(21,19,19,.35))}
+.intro.hero-stage h1{color:#f5efdf;text-shadow:0 2px 30px rgba(0,0,0,.45);margin:0 auto 34px}
+.intro.hero-stage h1 em{color:#ef342d}
+@media(max-width:750px){.intro.hero-stage{min-height:78vh}}
+
+/* Top header: black bar with light text in both themes (same fonts and placement) */
+header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--soft:#bbb5a9;--line:#2a2626;--logo-ink:#f5efdf;--logo-gold:#e5a93b;background:#000;color:#f5efdf;border-image:linear-gradient(#000,#000) fill 0/0/0 100vmax}
+/* Phone slide-out menu matches the black header */
+.mobile-drawer{--bg:#000;--cream:#f5efdf;--soft:#bbb5a9;--line:#2a2626;--logo-ink:#f5efdf;--logo-gold:#e5a93b;background:#000;color:#f5efdf;border-left-color:#2a2626}
+
+/* Homepage story: what we do (gist badges) and our verticals (fanned cards), in the site's own type and colours */
+.home-verticals{border-top:1px solid var(--line);padding-top:110px;padding-bottom:120px}
+.home-verticals h2{font:600 clamp(64px,7vw,120px)/.86 var(--font-display);letter-spacing:-.05em;margin:0}
+.home-verticals h2 em{color:var(--red)}
+.offering-art{width:78%;height:78%;overflow:visible}
+.art-red{fill:var(--red)}.art-gold{fill:#e5a93b}.art-ink{fill:var(--cream)}.art-paper{fill:var(--bg)}.art-soft{fill:var(--soft)}
+.art-gold-ring{stroke:#e5a93b}.art-wave{stroke:var(--red)}.art-grille{stroke:var(--bg)}
+.tone-red{background:var(--red);color:var(--text-on-red)}
+.tone-gold{background:#e5a93b;color:#171414}
+.tone-ink{background:#2b1017;color:#f5efdf;box-shadow:inset 0 0 0 1px var(--line)}
+.home-verticals{text-align:center}
+@media(max-width:900px){.home-verticals{padding-top:80px;padding-bottom:80px}}
+@media(max-width:750px){header.home-site-header,header.interior-site-header{height:auto;min-height:85px;padding-bottom:14px}}
+
+
+/* Hero → What we do: the hero stays pinned and "What we do" slides up over it like a sheet. */
+.hero-stack{position:relative}
+.hero-stack>.intro.hero-stage{position:sticky;top:0;z-index:0}
+.hero-stack>.home-whatwedo{position:relative;z-index:1;max-width:none;background:var(--bg);border-top:0;border-radius:clamp(22px,3vw,40px) clamp(22px,3vw,40px) 0 0;box-shadow:0 -34px 50px -34px rgba(0,0,0,.45);padding-left:max(clamp(20px,4vw,64px),calc((100% - 1480px)/2 + clamp(20px,4vw,64px)));padding-right:max(clamp(20px,4vw,64px),calc((100% - 1480px)/2 + clamp(20px,4vw,64px)))}
+.js .hero-stack>.home-whatwedo.reveal{opacity:1;transform:none}
+
+/* Text animation: headings rise line by line from behind a mask, then the copy and each offering follow. */
+.split-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.split-line>*{display:inline-block;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.js .reveal:not(.in-view) .split-line>*{transform:translateY(110%)}
+.split-line+.split-line>*{transition-delay:.1s}
+@media(prefers-reduced-motion:reduce){
+  .hero-stack>.intro.hero-stage{position:relative}
+  .hero-stack>.intro.hero-stage>h1,.hero-stack>.intro.hero-stage>.herooffer{animation:none}
+  .split-line>*{transition:none;transform:none!important;opacity:1!important}
+}
+
+/* What we do through a real camera lens (components/home/LensZoom.tsx; photos from tools/what-we-do/prepare.mjs).
+   The title page fades to a photographed lens; scrolling pushes through its glass onto a photographed clapperboard
+   with the six offerings on its face, and the top stick snaps shut on arrival.
+   JS writes --fade, --ls, --r, --bs, --focus, --glare and --clap. */
+.hero-stack>.home-whatwedo.lz{padding:0;overflow:clip}
+.lz{--W:min(1180px,94vw,calc(90vh * 1.5932));position:relative;height:400vh}
+.lz-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#070707}
+/* The camera photo, on a backdrop baked to the stage colour at its edges; the lens glass is cut out of the top layer. */
+.lz-lens-frame{position:absolute;left:50%;top:50%;width:98vmin;aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--ls,1));will-change:transform}
+.lz-lens-frame img{display:block;width:100%;height:100%}
+.lz-lens img{-webkit-mask:radial-gradient(circle closest-side,transparent 6.2%,#000 6.45%);mask:radial-gradient(circle closest-side,transparent 6.2%,#000 6.45%)}
+/* The glass's own reflections stay over the slate at first, then clear as you go through. */
+.lz-glass{mix-blend-mode:screen;opacity:var(--glare,1)}
+.lz-glass img{-webkit-mask:radial-gradient(circle closest-side,#000 6.25%,transparent 6.4%);mask:radial-gradient(circle closest-side,#000 6.25%,transparent 6.4%)}
+.lz-view{position:absolute;inset:0;clip-path:circle(var(--r,30vmin) at 50% 50%)}
+/* The clapperboard fills the whole screen once you are through: the photographed slate's striped sticks run across the top
+   (its hinge end sits off the left edge, the top stick still swings on it), its black face is the rest of the page. */
+.lz-board{--BW:100vw;position:absolute;inset:0;display:flex;flex-direction:column;background:#020101;transform:scale(var(--bs,.3));transform-origin:50% 50%;filter:blur(calc(var(--focus,0) * 4px));will-change:transform}
+/* A thin strip of the photographed slate's stripes, repeated edge to edge; the top stick swings shut from the left. */
+.lz-slate{position:relative;flex:none;display:flex;flex-direction:column;height:clamp(44px,4.6vw,88px)}
+.lz-slate span{flex:1;background:#000 0 0/auto 100% repeat-x}
+.lz-slate .lz-slate-stick{background-image:url(/media/what-we-do/slate-stick.webp);transform-origin:0 100%;transform:rotate(calc((1 - var(--clap,0)) * -6deg))}
+.lz-slate .lz-slate-bar{background-image:url(/media/what-we-do/slate-bar.webp)}
+/* The face: six scenes in printed white lines, each a large print of its offering. */
+.lz-face{--line:max(2px,.22vw) solid #ecebe8;flex:1;min-height:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));border-top:var(--line)}
+.lz-face li{min-height:0}
+.lz-face li:nth-child(n+4){border-top:var(--line)}
+.lz-face li:not(:nth-child(3n+1)){border-left:var(--line)}
+.lz-scene{--c:clamp(12px,1.3vw,24px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:clamp(30px,3vw,48px) clamp(14px,1.6vw,28px) clamp(12px,1.4vw,24px);color:#ecebe8;text-decoration:none;text-align:center}
+.lz-scene small{position:absolute;top:clamp(12px,1.3vw,22px);left:clamp(14px,1.6vw,28px);display:flex;align-items:center;gap:7px;font:500 clamp(11px,.9vw,15px)/1 'DM Sans',sans-serif;color:rgba(236,235,232,.7);transition:color .3s}
+.lz-scene small::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef342d;opacity:0;transition:opacity .3s}
+/* The print: a cut-out on cream paper, tilted a little. */
+.lz-photo{position:relative;display:block;flex:0 1 auto;height:64%;max-width:86%;aspect-ratio:5/4;margin:0 0 clamp(20px,2.2vw,34px);background:#f3efe6;box-shadow:0 1px 0 rgba(255,255,255,.08),0 16px 24px -14px rgba(0,0,0,.95);transform:rotate(var(--tilt,0deg));filter:brightness(.72) saturate(.85);transition:transform .6s cubic-bezier(.22,1,.36,1),filter .5s,box-shadow .5s}
+.lz-photo img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+.lz-face li:nth-child(1){--tilt:-2deg}.lz-face li:nth-child(2){--tilt:1.4deg}.lz-face li:nth-child(3){--tilt:-1.1deg}
+.lz-face li:nth-child(4){--tilt:1.8deg}.lz-face li:nth-child(5){--tilt:-1.4deg}.lz-face li:nth-child(6){--tilt:1.1deg}
+/* Red viewfinder corners around the scene in focus. */
+.lz-finder{position:absolute;inset:-7% -6%;pointer-events:none;opacity:0;transform:scale(1.14);transition:opacity .35s,transform .55s cubic-bezier(.22,1,.36,1);
+  background:linear-gradient(#ef342d,#ef342d) 0 0/var(--c) 2px,linear-gradient(#ef342d,#ef342d) 0 0/2px var(--c),linear-gradient(#ef342d,#ef342d) 100% 0/var(--c) 2px,linear-gradient(#ef342d,#ef342d) 100% 0/2px var(--c),
+    linear-gradient(#ef342d,#ef342d) 0 100%/var(--c) 2px,linear-gradient(#ef342d,#ef342d) 0 100%/2px var(--c),linear-gradient(#ef342d,#ef342d) 100% 100%/var(--c) 2px,linear-gradient(#ef342d,#ef342d) 100% 100%/2px var(--c);background-repeat:no-repeat}
+.lz-scene strong{font:600 clamp(18px,1.75vw,32px)/1.1 'DM Sans',sans-serif;letter-spacing:-.01em;color:rgba(236,235,232,.72);transition:color .3s}
+.lz-vertical{margin-top:4px;font:400 clamp(11px,.9vw,15px)/1.3 'DM Sans',sans-serif;color:rgba(236,235,232,.55)}
+/* In focus: the print straightens, lifts and comes up to full colour; the scene number gets a recording dot. */
+.lz-face li[data-active] .lz-photo{transform:rotate(0deg) scale(1.07);filter:none;box-shadow:0 1px 0 rgba(255,255,255,.1),0 26px 40px -16px rgba(0,0,0,.95),0 0 0 1px rgba(239,52,45,.25)}
+.lz-face li[data-active] .lz-finder{opacity:1;transform:none}
+.lz-face li[data-active] strong,.lz-face li[data-active] small{color:#ecebe8}
+.lz-face li[data-active] small::before{opacity:1;animation:lz-rec 1.1s steps(1) infinite}
+@keyframes lz-rec{50%{opacity:.15}}
+/* On arrival the prints develop one after another: a flash of white, then their colour comes up. */
+.lz:not([data-shut]) .lz-photo img{filter:grayscale(1) brightness(1.15) contrast(.8)}
+.lz[data-shut] .lz-photo{animation:lz-drop .8s cubic-bezier(.2,1.25,.4,1) calc(var(--k) * 110ms) both}
+.lz[data-shut] .lz-photo img{animation:lz-develop 1.2s ease-out calc(var(--k) * 110ms + 120ms) both}
+@keyframes lz-drop{0%{transform:translateY(-14px) rotate(calc(var(--tilt,0deg) * 3)) scale(.95)}}
+@keyframes lz-develop{0%{filter:grayscale(1) brightness(2.2) contrast(.4)}45%{filter:grayscale(.5) brightness(1.25) contrast(.85)}100%{filter:none}}
+.lz-scene:focus-visible{outline:2px solid #ef342d;outline-offset:-6px}
+/* The title page you start on */
+.lz-entrance{position:absolute;inset:0;z-index:2;display:grid;align-content:center;justify-items:start;gap:28px;background:var(--bg);opacity:calc(1 - var(--fade,0));
+  padding:0 max(clamp(20px,4vw,64px),calc((100% - 1480px)/2 + clamp(20px,4vw,64px)))}
+.lz[data-inside] .lz-entrance{pointer-events:none}
+.lz-entrance h2{margin:0;font:400 clamp(80px,11vw,190px)/.86 'Instrument Serif',serif;letter-spacing:-.04em;color:var(--cream)}
+.lz-entrance h2 em{color:var(--red)}
+.lz-lede{max-width:30ch;margin:0;font:600 clamp(24px,2.6vw,40px)/1.12 var(--font-display);letter-spacing:-.025em;color:var(--cream)}
+.lz-links{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0}
+.lz-links a{color:var(--red);font-weight:600;font-size:14px;text-decoration:none}
+.lz-links a:hover,.lz-links a:focus-visible{color:var(--cream)}
+.lz-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font:500 13px 'DM Sans',sans-serif;color:var(--soft)}
+/* Phones and reduced motion: no lens; the title, then the slate as a block, still and shut. */
+@media(max-width:750px),(prefers-reduced-motion:reduce){
+  .lz{height:auto}
+  .lz-stage{position:relative;height:auto;overflow:visible}
+  .lz-lens,.lz-glass,.lz-hint{display:none}
+  .lz-entrance{position:relative;opacity:1;padding-top:80px;padding-bottom:64px}
+  .lz-view{position:relative;clip-path:none;padding:56px clamp(14px,4vw,64px) 72px}
+  .lz-board{--BW:min(92vw,1100px);position:relative;inset:auto;width:var(--BW);margin:0 auto;transform:none;filter:none;border-radius:0 0 14px 14px}
+  .lz-face{grid-template-rows:none}
+  .lz-scene{padding:44px 16px 24px}
+  .lz-photo{height:auto;width:min(86%,300px)}
+  .lz{--static:1}
+  .lz-slate .lz-slate-stick{transform:none}
+  .lz.lz .lz-photo,.lz.lz .lz-photo img{animation:none}
+  .lz.lz .lz-photo img{filter:none}
+}
+@media(max-width:750px){
+  .lz-face{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lz-face li:nth-child(n+3){border-top:var(--line)}
+  .lz-face li:not(:nth-child(3n+1)){border-left:0}
+  .lz-face li:nth-child(2n){border-left:var(--line)}
+  .lz-scene{padding:38px 10px 16px}
+  .lz-scene small{top:12px;left:10px}
+  .lz-scene strong{font-size:17px}
+}
+
+/* Our verticals: a dark band with outlined words drifting behind three joined photo panels. Dark in both themes, like the hero. */
+.home-verticals{position:relative;isolation:isolate;overflow:hidden;background:#0f0d0d;color:#f5efdf;border-top:0;padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+.vx{--vx-ease:cubic-bezier(.22,1,.36,1);--vx-ease-in-out:cubic-bezier(.76,0,.24,1)}
+/* Outlined vertical names behind the band; they slide with the scroll (JS sets --drift, -1 → 1), no loop. */
+.vx-drift{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;user-select:none;overflow:hidden}
+.vx-drift-row{white-space:nowrap;font:600 clamp(80px,11vw,170px)/1 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(245,239,223,.1)}
+.vx-drift-row span{display:inline-block;transform:translate3d(calc(-25% + var(--drift,0) * -12%),0,0);will-change:transform}
+.vx-drift-row:nth-child(even) span{transform:translate3d(calc(-25% + var(--drift,0) * 12%),0,0)}
+.vx-head{max-width:880px;margin:0 auto}
+.home-verticals h2 em{color:#ef342d}
+/* Heading: each word rises out of its own mask with a small tilt that settles. */
+.vx-word{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
+.vx-word>span{display:inline-block;transform-origin:0 100%;transition:transform 1.15s var(--vx-ease) calc(var(--i,0) * 90ms)}
+.vx:not([data-in]) .vx-word>span{transform:translateY(112%) rotate(7deg)}
+/* Panels */
+.vx-panels{list-style:none;margin:64px auto 0;padding:0;max-width:1180px;display:flex}
+.vx-panel{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;min-height:clamp(480px,40vw,600px);display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 30px;transition:flex-grow .8s var(--vx-ease-in-out)}
+.vx-panel[data-active]{flex-grow:1.55}
+/* Photo: wiped in from below, settling from a slight zoom; the inner layer carries the scroll parallax (--py). */
+.vx-frame{position:absolute;inset:0;z-index:-2;overflow:hidden;clip-path:inset(0);transition:clip-path 1.3s var(--vx-ease-in-out) calc(.15s + var(--i,0) * .14s)}
+.vx:not([data-in]) .vx-frame{clip-path:inset(100% 0 0 0)}
+.vx-parallax{position:absolute;inset:-9% 0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.vx-photo{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1);transition:transform 1.8s var(--vx-ease) calc(.15s + var(--i,0) * .14s),filter .6s ease}
+.vx:not([data-in]) .vx-photo{transform:scale(1.2)}
+.vx-marketing .vx-photo{filter:grayscale(1) contrast(1.05) brightness(.68)}
+.vx-marketing .vx-photo{object-position:62% 30%}
+.vx-panel[data-active] .vx-photo{transform:scale(1.04);transition:transform 1.2s var(--vx-ease),filter .6s ease}
+/* Colour overlay arrives once the photo is in. */
+.vx-panel::before{content:"";position:absolute;inset:0;z-index:-1;transition:opacity .5s ease}
+.vx:not([data-in]) .vx-panel::before{opacity:0}
+.vx[data-in] .vx-panel::before{animation:vx-fade .9s ease backwards calc(.7s + var(--i,0) * .14s)}
+@keyframes vx-fade{from{opacity:0}}
+.vx-media::before{background:linear-gradient(180deg,rgba(15,13,13,.55),rgba(15,13,13,.82))}
+.vx-marketing::before{background:linear-gradient(180deg,rgba(15,13,13,.5),rgba(15,13,13,.84))}
+.vx-social::before{background:linear-gradient(180deg,rgba(43,16,23,.6),rgba(43,16,23,.88))}
+.vx[data-in] .vx-panel[data-active]::before{opacity:.74}
+/* Editorial dividers draw down between panels. */
+.vx-panel+.vx-panel::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(245,239,223,.32);transform-origin:50% 0;transition:transform 1.1s var(--vx-ease-in-out) calc(.5s + var(--i,0) * .14s)}
+.vx:not([data-in]) .vx-panel+.vx-panel::after{transform:scaleY(0)}
+/* Text: title and items rise from masks, after the photo. */
+.vx-body{max-width:320px}
+.vx-mask{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.vx-mask>span{display:inline-block}
+.vx-panel h3{font:600 clamp(30px,2.7vw,42px)/.95 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;margin:0}
+.vx-panel h3 i{font-style:normal;color:#ef342d}
+
+.vx-toggle{all:unset;display:block;cursor:default;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.vx-toggle:focus-visible{outline:2px solid #f5efdf;outline-offset:8px}
+.vx-panel h3 .vx-mask>span{transition:transform 1s var(--vx-ease) calc(.75s + var(--i,0) * .14s)}
+.vx:not([data-in]) .vx-panel h3 .vx-mask>span{transform:translateY(110%)}
+.vx-list-wrap{display:grid;grid-template-rows:1fr}
+.vx-list{list-style:none;margin:0;padding:22px 0 0;min-height:0;overflow:hidden;display:grid;gap:6px}
+.vx-list .vx-mask{font:600 clamp(18px,1.5vw,22px)/1.15 var(--font-display);letter-spacing:-.01em;color:rgba(245,239,223,.92)}
+.vx-list .vx-mask>span{transition:transform .9s var(--vx-ease) calc(.95s + var(--i,0) * .14s + var(--j,0) * 70ms)}
+.vx:not([data-in]) .vx-list .vx-mask>span{transform:translateY(110%)}
+/* Pointing at a panel re-runs its items. */
+.vx[data-in] .vx-panel[data-active] .vx-list .vx-mask>span{animation:vx-rise .7s var(--vx-ease) both calc(var(--j,0) * 70ms)}
+@keyframes vx-rise{from{transform:translateY(110%)}to{transform:none}}
+/* Phones: a tap-to-open list; closed panels are a photo strip with the name. */
+@media(max-width:900px){
+  .vx-panels{flex-direction:column;max-width:520px;margin-top:48px}
+  .vx-panel{flex:none;min-height:0;padding:34px 24px;transition:min-height .7s var(--vx-ease-in-out)}
+  .vx-panel[data-open]{min-height:380px}
+  .vx-panel+.vx-panel::after{left:0;right:0;top:0;bottom:auto;width:auto;height:1px;transform-origin:0 50%}
+  .vx:not([data-in]) .vx-panel+.vx-panel::after{transform:scaleX(0)}
+  .vx-toggle{cursor:pointer;padding:6px 0}
+  .vx-list-wrap{grid-template-rows:0fr;transition:grid-template-rows .7s var(--vx-ease-in-out)}
+  .vx-panel[data-open] .vx-list-wrap{grid-template-rows:1fr}
+  .vx[data-in] .vx-panel[data-open] .vx-list .vx-mask>span{animation:vx-rise .7s var(--vx-ease) both calc(.2s + var(--j,0) * 70ms)}
+  .vx-panel[data-active]{flex-grow:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .vx *,.vx *::before,.vx *::after,.vx-panel::before,.vx-panel::after{transition:none!important;animation:none!important}
+  .vx .vx-word>span,.vx .vx-mask>span,.vx .vx-photo,.vx-drift-row span,.vx-parallax{transform:none!important}
+  .vx .vx-frame{clip-path:none!important}
+  .vx-drift-row span{transform:translateX(-25%)!important}
+}
+
+/* Homepage hero and its opening splash keep the original serif headline (Instrument Serif, real italic for the tagline). */
+.intro.hero-stage h1,.intro.hero-stage h1 span,.intro.hero-stage h1 em,.splash h2,.splash h2 em{font-family:'Instrument Serif',serif;font-weight:400}
+/* The verticals heading uses the hero's serif (Instrument Serif, real italic on the accent). */
+.home-verticals h2,.home-verticals h2 em{font-family:'Instrument Serif',serif;font-weight:400}
+.home-verticals h2{font-size:clamp(72px,8vw,136px);letter-spacing:-.045em;line-height:.9}
+.footer-intro p{text-wrap:balance}

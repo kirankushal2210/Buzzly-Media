@@ -39,8 +39,8 @@ export function SiteHeader({ variant }: { variant: "home" | "interior" }) {
         {/* Client Login only appears inside the Clients section; Let's Connect on home scrolls to the in-page form. */}
         <ClientPortalLink className="clientlogin">Client Login</ClientPortalLink>
         {home
-          ? <a className="topcontact" href="#start-project">Let’s Connect ↗</a>
-          : <Link className="topcontact" href="/contact">Let’s Connect ↗</Link>}
+          ? <a className="topcontact" href="#start-project">Let’s Connect ↗︎</a>
+          : <Link className="topcontact" href="/contact">Let’s Connect ↗︎</Link>}
         <MobileNav contactHref={home ? "#start-project" : "/contact"} />
       </div>
     </header>

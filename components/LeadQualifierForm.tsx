@@ -11,7 +11,7 @@ const SIMULATED_SEND_MS = 400;
 
 function WhatsAppConnect() {
   // TODO: Wire WhatsApp Business URL in backend phase
-  return <a className="lead-whatsapp" href="#whatsapp-placeholder">Prefer WhatsApp? Message our strategy team directly ↗</a>;
+  return <a className="lead-whatsapp" href="#whatsapp-placeholder">Prefer WhatsApp? Message our strategy team directly ↗︎</a>;
 }
 
 /** Replaces the form once the request is in: confirmation, then the call-slot picker. */

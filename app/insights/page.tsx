@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Insights() {
   const items = playbooks.map(({ slug, title, subtitle, category, readTime }) => ({ slug, title, subtitle, category, readTime }));
   return (
-    <Interior eyebrow="BUZZLY / INSIGHTS" title="Inbound playbooks." intro="How we script, distribute and convert content, written down so you can use it.">
+    <Interior title="Inbound playbooks." intro="How we script, distribute and convert content, written down so you can use it.">
       <section className="insights-hub" aria-label="Playbooks">
         <PlaybookIndex items={items} />
         <InsightCta />
