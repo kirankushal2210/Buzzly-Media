@@ -8,7 +8,7 @@ export type ScenePiece = { label: string; photo: string; vertical: string; verti
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-/** Front glass radius as a fraction of camera.jpg's width (tools/what-we-do/prepare.mjs prints it). */
+/** Front glass radius as a fraction of camera.webp's width (tools/what-we-do/prepare.mjs prints it). */
 const GLASS = 0.0317;
 
 /**
@@ -19,7 +19,8 @@ const GLASS = 0.0317;
  * Photos (Pexels, props only): public/media/what-we-do/, built by tools/what-we-do/prepare.mjs.
  * Styles: .lz-* in app/design-match.css. JS only writes CSS variables from the scroll position
  * (no pinning library, no scroll hijack): --fade, --ls (lens scale), --r (visible glass radius, px),
- * --bs (board scale), --focus (blur → sharp), --glare (glass reflections), --clap (0 open → 1 shut), and data-shut.
+ * --bs (board scale), --focus (blur → sharp), --glare (glass reflections), --clap (0 open → 1 shut), and data-shut;
+ * --p (progress) moves the full-screen studio backdrop, --exit (0 → 1) settles the board back as the next section covers it.
  * Reduced motion: no lens; the title, then the slate, still and shut. Phones get the same push, sized for a tall screen.
  */
 export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
@@ -46,15 +47,19 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
     if (!node) return;
     const lens = node.querySelector<HTMLElement>(".lz-lens");
     const board = node.querySelector<HTMLElement>(".lz-board");
-    if (!lens || !board) return;
+    const stage = node.querySelector<HTMLElement>(".lz-stage");
+    if (!lens || !board || !stage) return;
     let frame = 0;
     const update = () => {
       frame = 0;
       const rect = node.getBoundingClientRect();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const travel = rect.height - vh;
+      // The last screen of the section is where "Three ways we build" slides up over the pinned board (.hero-stack + .vx).
+      const pinned = getComputedStyle(stage).position === "sticky";
+      const travel = rect.height - vh * (pinned ? 2 : 1);
       const p = travel > 0 ? clamp(-rect.top / travel) : 0;
+      const exit = pinned ? clamp((-rect.top - travel) / vh) : 0;
 
       const fade = clamp(p / 0.14);
       const zoom = clamp((p - 0.08) / 0.68);
@@ -68,7 +73,9 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       const clap = easeOut(clamp((p - 0.8) / 0.09));
 
       const s = node.style;
+      s.setProperty("--p", p.toFixed(4));
       s.setProperty("--fade", fade.toFixed(4));
+      s.setProperty("--exit", exit.toFixed(4));
       s.setProperty("--ls", ls.toFixed(4));
       s.setProperty("--r", `${radius.toFixed(1)}px`);
       s.setProperty("--bs", bs.toFixed(4));
@@ -92,6 +99,10 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
   return (
     <section ref={ref} className="home-whatwedo lz" id="what-we-do" aria-labelledby="whatwedo-title">
       <div className="lz-stage">
+        <div className="lz-backdrop" aria-hidden="true">
+          <span className="lz-beam lz-beam-a" />
+          <span className="lz-beam lz-beam-b" />
+        </div>
         <div className="lz-view">
           <div className="lz-board">
             <div className="lz-slate" aria-hidden="true">
@@ -123,12 +134,12 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
           </div>
           <div className="lz-lens-frame lz-glass" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- the lens glass's own reflections over the slate */}
-            <img src="/media/what-we-do/camera.jpg" alt="" decoding="async" />
+            <img src="/media/what-we-do/camera.webp" alt="" decoding="async" />
           </div>
         </div>
         <div className="lz-lens-frame lz-lens" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- photographed video camera (Pexels), its lens glass cut out by a mask */}
-          <img src="/media/what-we-do/camera.jpg" alt="" decoding="async" />
+          <img src="/media/what-we-do/camera.webp" alt="" decoding="async" />
         </div>
         <div className="lz-entrance">
           <h2 id="whatwedo-title">What <em>we do.</em></h2>
