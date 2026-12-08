@@ -35,7 +35,7 @@ const validInquiry = (overrides: Record<string, unknown> = {}) => ({
   name: "Test Person",
   email: `person-${Math.random().toString(36).slice(2)}@example.com`,
   company: "Example Co",
-  interest: "content",
+  interest: "social",
   message: "This is a realistic inquiry message that is long enough to pass validation.",
   ...overrides,
 });
@@ -151,7 +151,7 @@ describe("POST /api/contact delivery", () => {
     assert.equal(last.body.source, "buzzly-contact-form");
     assert.equal(last.body.email, inquiry.email);
     assert.equal(last.body.name, "Webhook <Test>");
-    assert.equal(last.body.interest, "content");
+    assert.equal(last.body.interest, "social");
     assert.equal(typeof last.body.receivedAt, "string");
   }));
 

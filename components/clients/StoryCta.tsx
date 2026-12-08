@@ -9,7 +9,7 @@ import { PREFILL_EVENT, type PrefillDetail } from "@/components/ContactForm";
 export function StoryCta({ company, before, after, className = "cta cs-story-cta", children }: { company: string; before: string; after: string; className?: string; children?: React.ReactNode }) {
   const start = () => {
     const detail: PrefillDetail = {
-      interest: "content",
+      interest: "social",
       message: `Hi Buzzly, the ${company} story sounds like us.\nWhere we are: ${before}\nWhere we want to be: ${after}\n\nAbout us: `,
     };
     window.dispatchEvent(new CustomEvent<PrefillDetail>(PREFILL_EVENT, { detail }));

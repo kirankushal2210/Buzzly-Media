@@ -88,6 +88,21 @@ header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--
    The title page fades to a photographed lens; scrolling pushes through its glass onto a photographed clapperboard
    with the six offerings on its face, and the top stick snaps shut on arrival.
    JS writes --fade, --ls, --r, --bs, --focus, --glare and --clap. */
+/* LensZoom.tsx writes these on every scroll frame, straight onto the element that uses each one. Registered as
+   non-inherited (with no initial value, so each var() fallback still applies) so a change never restyles that element's children. */
+@property --fade{syntax:"*";inherits:false}
+@property --exit{syntax:"*";inherits:false}
+@property --bs{syntax:"*";inherits:false}
+@property --focus{syntax:"*";inherits:false}
+@property --tx{syntax:"*";inherits:false}
+@property --tz{syntax:"*";inherits:false}
+@property --ls{syntax:"*";inherits:false}
+@property --twist{syntax:"*";inherits:false}
+@property --dx{syntax:"*";inherits:false}
+@property --dy{syntax:"*";inherits:false}
+@property --r{syntax:"*";inherits:false}
+@property --glare{syntax:"*";inherits:false}
+@property --clap{syntax:"*";inherits:false}
 .hero-stack>.home-whatwedo.lz{padding:0;overflow:clip}
 .lz{position:relative;height:500vh}
 .lz-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#070707}

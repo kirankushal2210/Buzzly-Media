@@ -78,7 +78,7 @@ export const entities: Record<EntityKey, Entity> = {
       { key: "email", label: "Email", type: "email", column: true },
       { key: "phone", label: "Phone", type: "tel" },
       { key: "source", label: "Source", type: "select", options: SOURCES, column: true },
-      { key: "interest", label: "Interested in", type: "select", options: ["Content and social media", "Brand strategy", "Distribution", "Partnership", "Something else"] },
+      { key: "interest", label: "Interested in", type: "select", options: ["Buzzly Media: podcasts and interviews", "Social media marketing", "Partnership", "Something else", "Content and social media", "Brand strategy", "Distribution"] },
       { key: "industry", label: "Industry", type: "select", options: INDUSTRIES },
       { key: "budget", label: "Budget", type: "select", options: BUDGETS },
       { key: "timeline", label: "Wants to start", type: "select", options: TIMELINES },

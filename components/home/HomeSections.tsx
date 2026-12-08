@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/Reveal";
-import { clientWins, type ClientWin } from "@/lib/clients";
+import { clientLogos, publishedWins, type ClientLogo, type ClientWin } from "@/lib/clients";
 import { ClientCurve } from "@/components/home/ClientCurve";
 import type { ReactNode } from "react";
 
@@ -10,35 +10,40 @@ function ConfessionCard({ win, tone }: { win: ClientWin; tone: number }) {
     <span className={`corridor-card corridor-confession tone-${tone}`}>
       <span className="corridor-field">{win.field}</span>
       <span className="corridor-shift"><s>{from}</s><em>{to}</em></span>
-      <span className="corridor-company">{win.company}{win.sample && <i> · Sample</i>}</span>
+      <span className="corridor-company">{win.company}</span>
     </span>
   );
 }
 
-/** Real production stills from public/media/reel. */
-const STILLS = [
-  "/media/reel/film-camera-rig.jpg",
-  "/media/reel/edit-timeline.jpg",
-  "/media/reel/plan-notebook.jpg",
-  "/media/reel/film-camera-operator.jpg",
-  "/media/reel/post-phone.jpg",
-  "/media/reel/edit-desk.jpg",
-];
+/** The curve needs about this many cards to fill the screen without gaps. */
+const MIN_CARDS = 10;
+
+/** One client's logo on its own card, centred with room around it. */
+function LogoCard({ client }: { client: ClientLogo }) {
+  return (
+    <span className="corridor-card corridor-logo" style={client.background ? { background: client.background } : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a logo inside a CSS 3D scene, sized by CSS */}
+      <img src={client.logo} alt="" loading="lazy" decoding="async" />
+    </span>
+  );
+}
+
 /**
  * Client Confessions and Wins as a curved carousel: client before → after
- * story cards and real production stills curve in from the right edge,
+ * story cards and the logos of clients we work with (lib/clients.ts) curve in from the right edge,
  * flatten out in the centre and fade away round the left, with the headline
  * above and the caption below (components/home/ClientCurve.tsx).
  * Stories stay in the page text for screen readers and search.
  */
 export function ClientProof() {
-  // every story and every still once, alternating while both last
-  const deck: ReactNode[] = [];
-  for (let i = 0; i < Math.max(clientWins.length, STILLS.length); i++) {
-    if (i < clientWins.length) deck.push(<ConfessionCard key={`s${i}`} win={clientWins[i]} tone={i % 4} />);
-    // eslint-disable-next-line @next/next/no-img-element -- decorative stills inside a CSS 3D scene
-    if (i < STILLS.length) deck.push(<img key={`p${i}`} className="corridor-card corridor-still" src={STILLS[i]} alt="" loading="lazy" decoding="async" />);
+  // every real story and every logo, alternating while both last; the round repeats until the curve is full
+  const round: ((pass: number) => ReactNode)[] = [];
+  for (let i = 0; i < Math.max(publishedWins.length, clientLogos.length); i++) {
+    if (i < publishedWins.length) round.push(pass => <ConfessionCard key={`s${pass}-${i}`} win={publishedWins[i]} tone={i % 4} />);
+    if (i < clientLogos.length) round.push(pass => <LogoCard key={`l${pass}-${i}`} client={clientLogos[i]} />);
   }
+  const deck: ReactNode[] = [];
+  for (let pass = 0; round.length && (pass === 0 || deck.length < MIN_CARDS); pass++) deck.push(...round.map(card => card(pass)));
 
   return (
     <Reveal className="clientproof curve-section" id="clients" aria-labelledby="clients-title">
@@ -47,9 +52,10 @@ export function ClientProof() {
       </div>
       <ClientCurve items={deck} />
       <ul className="sr-only">
-        {clientWins.map(win => (
-          <li key={win.company}>{win.company}{win.sample ? " (sample)" : ""}: {win.story.before} {win.story.move} {win.story.after}</li>
+        {publishedWins.map(win => (
+          <li key={win.company}>{win.company}: {win.story.before} {win.story.move} {win.story.after}</li>
         ))}
+        <li>Clients we are working with: {clientLogos.map(client => client.name).join(", ")}.</li>
       </ul>
     </Reveal>
   );

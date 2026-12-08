@@ -40,9 +40,9 @@ export const testimonials: Testimonial[] = [
 ];
 
 /**
- * Client wins shown on the homepage and /clients until real client stories
- * are approved. These brands are FICTIONAL samples (as are the quotes above);
- * every place that shows them labels them as samples. Buzzly's own
+ * Client stories for the homepage carousel and /clients. The four below are FICTIONAL
+ * samples (as are their quotes), kept only as a template: pages show `publishedWins`,
+ * which leaves every sample out. Buzzly's own
  * sub-companies are never listed here: they are owned ventures, not clients.
  * Replace each entry with a real, approved client story, then drop `sample`.
  */
@@ -66,11 +66,21 @@ export const clientWins: ClientWin[] = [
     story: { before: "Polished ads people scrolled straight past.", move: "Local creators sharing honest routines.", after: "Paid support only behind the posts people saved.", shift: ["Ads people skipped", "routines people saved"] } },
 ];
 
-export type ClientLogo = { name: string; field: string; href?: string };
+/** The stories the site shows: real, approved client stories only. The fictional samples above never appear on a page. */
+export const publishedWins = clientWins.filter(win => !win.sample);
+
+/**
+ * Real clients Buzzly works with, shown as logo cards in the homepage carousel (components/home/HomeSections.tsx).
+ * Logos are supplied by Buzzly: originals in media-source/clients/, web copies (trimmed, 640 x 400 at most, WebP)
+ * in public/media/clients/. `background` is the card colour behind the logo: white unless the logo has its own.
+ */
+export type ClientLogo = { name: string; logo: string; background?: string };
 
 export const clientLogos: ClientLogo[] = [
-  { name: "Hospitality & Dining", field: "Partner Category", href: "/contact" },
-  { name: "Health & Wellness", field: "Partner Category", href: "/contact" },
-  { name: "Real Estate & Living", field: "Partner Category", href: "/contact" },
-  { name: "Your Brand", field: "Next Partner", href: "/contact" },
+  { name: "AnTe", logo: "/media/clients/ante.webp" },
+  { name: "Dr. Shashank, Bariatric and Robotics", logo: "/media/clients/dr-shashank.webp" },
+  { name: "MAMS Hospitals", logo: "/media/clients/mams-hospitals.webp" },
+  { name: "Pakka Telangana", logo: "/media/clients/pakka-telangana.webp" },
+  { name: "The Ortho Family", logo: "/media/clients/the-ortho-family.webp" },
+  { name: "Mastaru Gari Military Hotel", logo: "/media/clients/mastaru-gari.webp", background: "#702014" },
 ];

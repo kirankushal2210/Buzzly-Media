@@ -45,14 +45,18 @@ export function ClientCurve({ items }: { items: ReactNode[] }) {
     resize.observe(el);
 
     let visible = true;
-    const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-    seen.observe(el);
+    // Off screen the carousel coasts to a stop and then stops drawing; it starts again when it comes back.
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    });
 
     // on touch screens there is no hover: a tap outside the carousel lets it carry on
     const release = (e: PointerEvent) => { if (!el.contains(e.target as Node)) focus.current = -1; };
     document.addEventListener("pointerdown", release);
 
     let offset = 0, last = performance.now(), frame = 0, speed = 0;
+    const shown: boolean[] = [];
     const SPEED = 70; // px per second along the curve
     const lift = new Array<number>(items.length).fill(0); // how far each card has come forward (0..1)
     const draw = (now: number) => {
@@ -69,15 +73,16 @@ export function ClientCurve({ items }: { items: ReactNode[] }) {
         s = ((s % total) + total * 1.5) % total - total / 2;
         const angle = s / r;                             // radians
         const hidden = Math.abs(angle) > 1.25;
-        card.style.visibility = hidden ? "hidden" : "visible";
+        if (shown[i] !== !hidden) { shown[i] = !hidden; card.style.visibility = hidden ? "hidden" : "visible"; }
         lift[i] += ((focus.current === i ? 1 : 0) - lift[i]) * (still ? 1 : ease);
         // a focused card comes forward a fifth of the way to the viewer: about 25% larger
         if (!hidden) card.style.transform = `translateZ(${p}px) rotateY(${-angle}rad) translateZ(${-r + lift[i] * r * 0.2}px)`;
         card.classList.toggle("is-focus", focus.current === i);
       });
-      frame = requestAnimationFrame(draw);
+      frame = !visible && speed < 0.5 ? 0 : requestAnimationFrame(draw);
     };
     frame = requestAnimationFrame(draw);
+    seen.observe(el);
     return () => { cancelAnimationFrame(frame); resize.disconnect(); seen.disconnect(); document.removeEventListener("pointerdown", release); };
   }, [items.length]);
 

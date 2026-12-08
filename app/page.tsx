@@ -3,8 +3,6 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import { HomeContact } from "@/components/home/HomeContact";
 import { ClientProof } from "@/components/home/HomeSections";
 import { OurVerticals, WhatWeDo } from "@/components/home/HomeStory";
-import { ResultsShowcase } from "@/components/home/ResultsShowcase";
-import { results } from "@/lib/results";
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -14,7 +12,7 @@ export const metadata = {
 
 /**
  * Homepage, in this order: header → hero (story film behind the headline) →
- * what we do → our verticals → results → our work (the curved client carousel) → let's collaborate → footer.
+ * what we do → our verticals → our work (the curved client carousel) → let's collaborate → footer.
  * Every CTA scrolls to the in-page form (#start-project).
  */
 export default function Home() {
@@ -30,8 +28,6 @@ export default function Home() {
             <WhatWeDo />
           </div>
           <OurVerticals />
-          {/* Placeholder figures stay off the live site: the band shows in production only once lib/results.ts has real ones. */}
-          {(!results.sample || process.env.NODE_ENV !== "production") && <ResultsShowcase />}
           <ClientProof />
           <HomeContact
             title={<>Let’s<br /><em>collaborate.</em></>}

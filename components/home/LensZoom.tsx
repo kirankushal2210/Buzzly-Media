@@ -21,7 +21,7 @@ function Land({ words, from }: { words: string; from: number }) {
   ));
 }
 
-/** Front glass radius as a fraction of camera-lens.jpg's width (tools/what-we-do/prepare.mjs prints it). */
+/** Front glass radius as a fraction of camera-lens.webp's width (tools/what-we-do/prepare.mjs prints it). */
 const GLASS = 0.1031;
 
 /**
@@ -31,7 +31,9 @@ const GLASS = 0.1031;
  * a red viewfinder then moves from scene to scene (hover or focus picks one; reduced motion keeps it still).
  * Photos: public/media/what-we-do/, built by tools/what-we-do/prepare.mjs.
  * Styles: .lz-* in app/design-match.css. JS only writes CSS variables from the scroll position
- * (no pinning library, no scroll hijack): --fade, --ls (lens scale), --r (visible glass radius, px),
+ * (no pinning library, no scroll hijack), each straight onto the element that uses it and only when it changes
+ * (they are registered as non-inherited in the CSS, so a change never restyles the board's contents):
+ * --fade, --ls (lens scale), --r (visible glass radius, px),
  * --bs (board scale), --focus (blur → sharp), --glare (glass reflections), --clap (0 open → 1 shut), and data-shut;
  * --id/--iw open and swirl the iris blades, --twist turns the camera as you push in, --tx/--tz swing the board up
  * from a tilt, --dx/--dy move the camera as the operator walks the gimbal in; data-hit runs the impact as it meets the screen;
@@ -63,7 +65,33 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
     const lens = node.querySelector<HTMLElement>(".lz-lens");
     const board = node.querySelector<HTMLElement>(".lz-board");
     const stage = node.querySelector<HTMLElement>(".lz-stage");
-    if (!lens || !board || !stage) return;
+    const view = node.querySelector<HTMLElement>(".lz-view");
+    const glassLayer = node.querySelector<HTMLElement>(".lz-glass");
+    const iris = node.querySelector<HTMLElement>(".lz-iris");
+    if (!lens || !board || !stage || !view || !glassLayer || !iris) return;
+    const frames = [...node.querySelectorAll<HTMLElement>(".lz-lens-frame")];
+    const faders = [...node.querySelectorAll<HTMLElement>(".lz-entrance, .lz-hint")];
+    const stick = node.querySelector<HTMLElement>(".lz-slate-stick");
+
+    // Each value goes only on the elements that use it, and only when it changes.
+    const last = new Map<HTMLElement, Record<string, string>>();
+    const put = (targets: (HTMLElement | null)[], name: string, value: string) => {
+      for (const el of targets) {
+        if (!el) continue;
+        const seen = last.get(el) ?? {};
+        if (seen[name] === value) continue;
+        seen[name] = value;
+        last.set(el, seen);
+        el.style.setProperty(name, value);
+      }
+    };
+
+    // Sizes that only change on resize, read once instead of on every frame.
+    let size = { pinned: true, lensW: 0, boardW: 0, boardH: 0 };
+    const measure = () => {
+      size = { pinned: getComputedStyle(stage).position === "sticky", lensW: lens.offsetWidth, boardW: board.offsetWidth, boardH: board.offsetHeight };
+    };
+
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -71,22 +99,22 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       // The last screen of the section is where "Three ways we build" slides up over the pinned board (.hero-stack + .vx).
-      const pinned = getComputedStyle(stage).position === "sticky";
+      const pinned = size.pinned;
       const travel = rect.height - vh * (pinned ? 2 : 1);
       const p = travel > 0 ? clamp(-rect.top / travel) : 0;
       const exit = pinned ? clamp((-rect.top - travel) / vh) : 0;
 
       const fade = clamp(p / 0.14);
       const zoom = clamp((p - 0.08) / 0.68);
-      const glass = lens.offsetWidth * GLASS * 2; // glass diameter at scale 1
+      const glass = size.lensW * GLASS * 2; // glass diameter at scale 1
       const cover = (Math.hypot(vw, vh) * 1.08) / Math.max(1, glass);
       const ls = 1 + (cover - 1) * Math.pow(zoom, 2.4);
       const radius = (glass / 2) * ls;
       // Fit the board inside the glass by its longer side (its height on a phone).
-      const fit = (glass * 1.15) / Math.max(1, board.offsetWidth, board.offsetHeight * 1.2);
+      const fit = (glass * 1.15) / Math.max(1, size.boardW, size.boardH * 1.2);
       const bs = Math.min(1, fit * ls);
       const clap = easeOut(clamp((p - 0.8) / 0.09));
-      const iris = easeInOut(clamp((p - 0.11) / 0.2));
+      const open = easeInOut(clamp((p - 0.11) / 0.2));
       const settle = 1 - easeOut(clamp((zoom - 0.25) / 0.75));
       // The operator walks the gimbal in: it drifts side to side, bobs with each step and rolls a little, then lines up
       // dead centre just before it hits the screen. Held back wherever it would pull the photo's edge into view.
@@ -94,7 +122,7 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       let dx = Math.sin(zoom * Math.PI * 3.2) * sway * 0.045 * vw;
       let dy = Math.sin(zoom * Math.PI * 5.1 + 1) * sway * 0.03 * vh;
       let roll = Math.sin(zoom * Math.PI * 2.4 + 0.6) * sway * 5;
-      const half = (lens.offsetWidth * ls) / 2;
+      const half = (size.lensW * ls) / 2;
       for (const k of [1, 0.75, 0.5, 0.25, 0]) {
         const a = (-roll * k * Math.PI) / 180;
         const fits = [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([sx, sy]) => {
@@ -105,23 +133,22 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
         if (fits) { dx *= k; dy *= k; roll *= k; break; }
       }
 
-      const s = node.style;
-      s.setProperty("--fade", fade.toFixed(4));
-      s.setProperty("--exit", exit.toFixed(4));
-      s.setProperty("--ls", ls.toFixed(4));
-      s.setProperty("--r", `${radius.toFixed(1)}px`);
-      s.setProperty("--bs", bs.toFixed(4));
-      s.setProperty("--focus", (1 - easeOut(zoom)).toFixed(4));
-      s.setProperty("--glare", (1 - clamp(zoom / 0.75)).toFixed(4));
-      s.setProperty("--clap", clap.toFixed(4));
-      s.setProperty("--id", (4 + iris * 104).toFixed(2));
-      s.setProperty("--iw", ((1 - iris) * -28).toFixed(2));
-      s.setProperty("--twist", roll.toFixed(3));
-      s.setProperty("--dx", `${dx.toFixed(1)}px`);
-      s.setProperty("--dy", `${dy.toFixed(1)}px`);
-      s.setProperty("--tx", (24 * settle).toFixed(3));
-      s.setProperty("--tz", (6 * settle).toFixed(3));
-      node.toggleAttribute("data-open", iris > 0.999);
+      put(faders, "--fade", fade.toFixed(4));
+      put([board], "--exit", exit.toFixed(4));
+      put([board], "--bs", bs.toFixed(4));
+      put([board], "--focus", (1 - easeOut(zoom)).toFixed(4));
+      put([board], "--tx", (24 * settle).toFixed(3));
+      put([board], "--tz", (6 * settle).toFixed(3));
+      put(frames, "--ls", ls.toFixed(4));
+      put(frames, "--twist", roll.toFixed(3));
+      put([...frames, view], "--dx", `${dx.toFixed(1)}px`);
+      put([...frames, view], "--dy", `${dy.toFixed(1)}px`);
+      put([view], "--r", `${radius.toFixed(1)}px`);
+      put([glassLayer], "--glare", (1 - clamp(zoom / 0.75)).toFixed(4));
+      put([stick], "--clap", clap.toFixed(4));
+      put([iris], "--id", (4 + open * 104).toFixed(2));
+      put([iris], "--iw", ((1 - open) * -28).toFixed(2));
+      node.toggleAttribute("data-open", open > 0.999);
       // The camera meets the screen: a shake and a shock ring, then the clapperboard. Re-arms once you back off.
       if (zoom > 0.985) node.setAttribute("data-hit", "");
       else if (zoom < 0.9) node.removeAttribute("data-hit");
@@ -132,12 +159,19 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       else if (rect.top > vh * 0.9) node.removeAttribute("data-landed");
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const onResize = () => { measure(); onScroll(); };
+    measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
+    // The board's size also changes when fonts or photos finish loading.
+    const resized = new ResizeObserver(onResize);
+    resized.observe(board);
+    resized.observe(lens);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      resized.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
@@ -195,12 +229,12 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
           </div>
           <div className="lz-lens-frame lz-glass" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- the lens glass's own reflections over the slate */}
-            <img src="/media/what-we-do/camera-lens.jpg" alt="" decoding="async" />
+            <img src="/media/what-we-do/camera-lens.webp" alt="" decoding="async" />
           </div>
         </div>
         <div className="lz-lens-frame lz-lens" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- the camera photo, its lens glass cut out by a mask */}
-          <img src="/media/what-we-do/camera-lens.jpg" alt="" decoding="async" />
+          <img src="/media/what-we-do/camera-lens.webp" alt="" decoding="async" />
         </div>
         <div className="lz-impact" aria-hidden="true">
           <span className="lz-ring" />

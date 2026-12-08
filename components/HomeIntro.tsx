@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BuzzlyLogo } from "@/components/BuzzlyLogo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { hasAnchorTarget, scrollToTopNow } from "@/lib/scroll";
@@ -61,9 +61,26 @@ const STORY_POSTER = "/media/hero/story-film.webp?v=2";
 /**
  * The story film behind the headline. The poster shows first; the film loads only
  * after the page has loaded, and never for reduced motion or data saver.
+ * It pauses while it can't be seen: scrolled away, or covered by "What we do" sliding over the pinned hero.
  */
 function StoryFilm() {
   const [src, setSrc] = useState<string | null>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const film = video.current;
+    const cover = document.getElementById("what-we-do");
+    if (!film || !src || !("IntersectionObserver" in window)) return;
+    let seen = true;
+    let covered = false;
+    const sync = () => { if (seen && !covered) void film.play().catch(() => {}); else film.pause(); };
+    const onScreen = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); });
+    // The section above covers the whole screen once its top passes the top edge of the screen.
+    const over = new IntersectionObserver(([entry]) => { covered = entry.isIntersecting; sync(); }, { rootMargin: "0px 0px -100% 0px" });
+    onScreen.observe(film);
+    if (cover) over.observe(cover);
+    return () => { onScreen.disconnect(); over.disconnect(); };
+  }, [src]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +94,7 @@ function StoryFilm() {
 
   return (
     <div className="hero-film" aria-hidden="true">
-      <video src={src ?? undefined} poster={STORY_POSTER} autoPlay={!!src} muted loop playsInline preload="none" tabIndex={-1} />
+      <video ref={video} src={src ?? undefined} poster={STORY_POSTER} autoPlay={!!src} muted loop playsInline preload="none" tabIndex={-1} />
       <span className="hero-film-shade" />
     </div>
   );

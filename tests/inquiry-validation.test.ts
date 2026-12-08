@@ -6,7 +6,7 @@ const valid = {
   name: "  Asha   Rao ",
   email: "Asha@Brand.COM",
   company: "Brand Co",
-  interest: "content",
+  interest: "social",
   message: "We want a content engine for our restaurant launch next quarter.",
 };
 

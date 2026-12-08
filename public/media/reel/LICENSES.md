@@ -13,3 +13,5 @@ They are mood photography, never presented as Buzzly's team, clients or premises
 | post-phone.jpg | https://www.pexels.com/photo/3850266/ | ready made |
 
 Downloaded 15 Nov 2026 as 1600 px-tall JPEGs from images.pexels.com.
+
+Each photo also has a .webp copy, 800 px wide at quality 80, which the homepage client carousel uses (components/home/HomeSections.tsx). The .jpg originals stay for the phone-reel animation and tools/hero-film.

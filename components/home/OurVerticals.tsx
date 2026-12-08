@@ -32,22 +32,22 @@ const verticals = [
     ms: SLIDE_MS,
     // Free Pexels videos (licence and sources: public/media/verticals/LICENSES.md).
     photos: [
-      { src: "/media/verticals/media-podcast.jpg", video: "/media/verticals/media-podcast.mp4", label: "Podcasts" },
-      { src: "/media/verticals/media-interview.jpg", video: "/media/verticals/media-interview.mp4", focus: "34% 50%", label: "Interviews" },
+      { src: "/media/verticals/media-podcast.webp", video: "/media/verticals/media-podcast.mp4", label: "Podcasts" },
+      { src: "/media/verticals/media-interview.webp", video: "/media/verticals/media-interview.mp4", focus: "34% 50%", label: "Interviews" },
     ] as Slide[],
   },
   {
     id: "social",
     title: "Social Media Marketing",
     line: "We run your Instagram.",
-    items: ["Hospitals", "Restaurants & Cafés", "Real Estate"],
+    items: ["Buzzly Food", "Buzzly Health Care", "Buzzly Real Estate"],
     ms: SLIDE_MS,
-    // Hospital and restaurant: free Pexels stand-ins until Buzzly's own videos arrive; the home is AI-generated
+    // Restaurant and hospital: free Pexels stand-ins until Buzzly's own videos arrive; the home is AI-generated
     // (a fictional house). Sources: public/media/verticals/LICENSES.md.
     photos: [
-      { src: "/media/verticals/social-hospital.jpg", video: "/media/verticals/social-hospital.mp4", label: "Hospitals" },
-      { src: "/media/verticals/social-restaurant.jpg", video: "/media/verticals/social-restaurant.mp4", label: "Restaurants & Cafés" },
-      { src: "/media/verticals/social-real-estate.jpg", video: "/media/verticals/social-real-estate.mp4", label: "Real Estate" },
+      { src: "/media/verticals/social-restaurant.webp", video: "/media/verticals/social-restaurant.mp4", label: "Buzzly Food" },
+      { src: "/media/verticals/social-hospital.webp", video: "/media/verticals/social-hospital.mp4", label: "Buzzly Health Care" },
+      { src: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4", label: "Buzzly Real Estate" },
     ] as Slide[],
   },
 ];
@@ -60,27 +60,34 @@ export function OurVerticals() {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
+  // The clips and their posters load only once the section is within a screen of view, not with the page.
+  const [near, setNear] = useState(false);
   const [slides, setSlides] = useState(() => verticals.map(() => 0));
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !("IntersectionObserver" in window)) { setInView(true); return; }
+    if (still || !("IntersectionObserver" in window)) { setInView(true); setNear(true); return; }
+    const approach = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setNear(true); approach.disconnect(); }
+    }, { rootMargin: "100% 0px" });
+    approach.observe(node);
     const entrance = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) { setInView(true); entrance.disconnect(); }
     }, { threshold: 0.15 });
     const visible = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
     entrance.observe(node);
     visible.observe(node);
-    return () => { entrance.disconnect(); visible.disconnect(); };
+    return () => { approach.disconnect(); entrance.disconnect(); visible.disconnect(); };
   }, []);
 
-  // Videos play only while the section is on screen.
+  // Only the clip showing in each half plays, and only while the section is on screen; the rest wait, paused.
   useEffect(() => {
-    const videos = ref.current?.querySelectorAll("video") ?? [];
-    videos.forEach(video => { if (onScreen) void video.play().catch(() => {}); else video.pause(); });
-  }, [onScreen]);
+    ref.current?.querySelectorAll<HTMLVideoElement>("video").forEach(video => {
+      if (!onScreen || !video.hasAttribute("data-on")) video.pause();
+    });
+  }, [slides, onScreen]);
 
   // On each cut the incoming clip starts from its first frame, like the next shot of an edit.
   useEffect(() => {
@@ -128,10 +135,10 @@ export function OurVerticals() {
               <div className="vx-frame" aria-hidden="true">
                 {vertical.photos.map((slide, photoIndex) =>
                   slide.video ? (
-                    <video key={slide.src} className="vx-photo" style={slide.focus ? { objectPosition: slide.focus } : undefined} src={slide.video} poster={slide.src} muted loop playsInline preload="metadata" data-on={photoIndex === current || undefined} />
+                    <video key={slide.src} className="vx-photo" style={slide.focus ? { objectPosition: slide.focus } : undefined} src={near ? slide.video : undefined} poster={near ? slide.src : undefined} muted loop playsInline preload="metadata" data-on={photoIndex === current || undefined} />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element -- a still shot behind the panel
-                    <img key={slide.src} className="vx-photo" src={slide.src} alt="" loading="lazy" decoding="async" data-on={photoIndex === current || undefined} />
+                    <img key={slide.src} className="vx-photo" src={near ? slide.src : undefined} alt="" loading="lazy" decoding="async" data-on={photoIndex === current || undefined} />
                   ),
                 )}
               </div>

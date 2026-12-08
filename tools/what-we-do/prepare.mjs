@@ -5,7 +5,7 @@
 //
 //   node tools/what-we-do/prepare.mjs
 //
-// camera-lens.jpg the camera photo, a square centred on its lens glass (radius printed below as a
+// camera-lens.webp the camera photo, a square centred on its lens glass (radius printed below as a
 //                 fraction of the width). LensZoom.tsx cuts that circle out with a mask.
 // slate-stick.webp one repeat of the slate's top clapper stick (white chevrons on black), tiled across the band.
 // slate-bar.webp   one repeat of the striped bar under it. The band in LensZoom.tsx repeats both edge to edge,
@@ -26,8 +26,8 @@ const CAM = { cx: 881, cy: 1465, glass: 165, half: 800 };
   const side = CAM.half * 2;
   await sharp(src("camera-photo.jpg"))
     .extract({ left: CAM.cx - CAM.half, top: CAM.cy - CAM.half, width: side, height: side })
-    .jpeg({ quality: 88, mozjpeg: true }).toFile(out("camera-lens.jpg"));
-  console.log("camera-lens.jpg, glass radius", (CAM.glass / side).toFixed(4), "of the width,", (CAM.glass / CAM.half * 100).toFixed(1) + "% of the half-width");
+    .webp({ quality: 82, effort: 6 }).toFile(out("camera-lens.webp"));
+  console.log("camera-lens.webp, glass radius", (CAM.glass / side).toFixed(4), "of the width,", (CAM.glass / CAM.half * 100).toFixed(1) + "% of the half-width");
 }
 
 // Slate stripes: the chevrons repeat every 453 px; x 1420 to 1873 starts and ends in black on both rows.

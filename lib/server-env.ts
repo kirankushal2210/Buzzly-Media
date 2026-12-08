@@ -1,7 +1,7 @@
 import { getEnvVar } from "@/lib/runtime-env";
 
 type StringVar =
-  | "RESEND_API_KEY" | "CONTACT_TO_EMAIL" | "CONTACT_FROM_EMAIL"
+  | "RESEND_API_KEY" | "CONTACT_TO_EMAIL" | "CAREERS_TO_EMAIL" | "CONTACT_FROM_EMAIL"
   | "SLACK_WEBHOOK_URL" | "DISCORD_WEBHOOK_URL"
   | "TELEGRAM_BOT_TOKEN" | "TELEGRAM_CHAT_ID"
   | "LEAD_WEBHOOK_URL" | "LEAD_WEBHOOK_SECRET"
@@ -15,7 +15,8 @@ export function emailConfig() {
   const apiKey = serverVar("RESEND_API_KEY");
   const to = serverVar("CONTACT_TO_EMAIL");
   const from = serverVar("CONTACT_FROM_EMAIL");
-  return apiKey && to && from ? { apiKey, to, from } : null;
+  // Job applications go to their own inbox when one is set, otherwise to the same one as leads.
+  return apiKey && to && from ? { apiKey, to, from, careersTo: serverVar("CAREERS_TO_EMAIL") || to } : null;
 }
 
 /** Only real Slack/Discord webhook hosts are accepted (plus localhost outside production, for testing). */

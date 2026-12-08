@@ -176,9 +176,8 @@ export function ContactForm() {
       <label><span className="field-label">What would you like to build? <span className="field-required" aria-hidden="true">*</span></span>
         <select {...fieldProps("interest")} required defaultValue="">
           <option value="" disabled>Select one</option>
-          <option value="content">Content and social media</option>
-          <option value="brand">Brand strategy</option>
-          <option value="distribution">Distribution</option>
+          <option value="media">Buzzly Media: podcasts and interviews</option>
+          <option value="social">Social media marketing: we run your Instagram</option>
           <option value="partnership">Partnership</option>
           <option value="careers">Joining the team</option>
           <option value="other">Something else</option>

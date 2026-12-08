@@ -12,16 +12,16 @@ import { LensZoom, type ScenePiece } from "@/components/home/LensZoom";
 /**
  * The gist: one picture per thing people most often come to us for. Set `photo` to a
  * photo in public/media/offerings/ (free Pexels photos, sources in its LICENSES.md),
- * e.g. "/media/offerings/podcast.jpg"; while it is null the drawing shows instead.
+ * e.g. "/media/offerings/podcast.webp"; while it is null the drawing shows instead.
  * (A plain list, not a file check: the site runs on Cloudflare, which has no disk to look at.)
  */
 const offerings: { label: string; photo: string | null; Art: () => ReactNode; vertical: string }[] = [
-  { label: "Podcasts", photo: "/media/offerings/podcast.jpg", Art: PodcastMic, vertical: "media" },
-  { label: "Interviews", photo: "/media/offerings/interview.jpg", Art: InterviewMic, vertical: "media" },
-  { label: "Influencer marketing", photo: "/media/offerings/influencer.jpg", Art: RingLight, vertical: "social" },
-  { label: "Brand campaigns", photo: "/media/offerings/campaign.jpg", Art: Megaphone, vertical: "social" },
-  { label: "Instagram management", photo: "/media/offerings/instagram.jpg", Art: ProfilePhone, vertical: "social" },
-  { label: "Shoots & reels", photo: "/media/offerings/reels.jpg", Art: CinemaCamera, vertical: "social" },
+  { label: "Podcasts", photo: "/media/offerings/podcast.webp", Art: PodcastMic, vertical: "media" },
+  { label: "Interviews", photo: "/media/offerings/interview.webp", Art: InterviewMic, vertical: "media" },
+  { label: "Influencer marketing", photo: "/media/offerings/influencer.webp", Art: RingLight, vertical: "social" },
+  { label: "Brand campaigns", photo: "/media/offerings/campaign.webp", Art: Megaphone, vertical: "social" },
+  { label: "Instagram management", photo: "/media/offerings/instagram.webp", Art: ProfilePhone, vertical: "social" },
+  { label: "Shoots & reels", photo: "/media/offerings/reels.webp", Art: CinemaCamera, vertical: "social" },
 ];
 
 const verticalNames: Record<string, string> = {

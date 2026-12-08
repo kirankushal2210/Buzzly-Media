@@ -3,13 +3,24 @@ import { discordWebhook, leadWebhook, slackWebhook, telegramConfig } from "@/lib
 import { siteUrl } from "@/lib/site";
 
 export const interestLabels: Record<string, string> = {
-  content: "Content and social media",
-  brand: "Brand strategy",
-  distribution: "Distribution",
+  media: "Buzzly Media: podcasts and interviews",
+  social: "Social media marketing",
   partnership: "Partnership",
   careers: "Joining the team",
   other: "Something else",
+  // Topics the form offered before the two verticals; kept so older inquiries still read well.
+  content: "Content and social media",
+  brand: "Brand strategy",
+  distribution: "Distribution",
 };
+
+/** Job applications from /careers travel the same channels as leads, but are always marked as applications, never leads. */
+export const isApplication = (inquiry: Pick<Inquiry, "interest">) => inquiry.interest === "careers";
+
+/** The heading every channel uses, so applications and leads are told apart at a glance. */
+export function inquiryTitle(inquiry: Pick<Inquiry, "interest">, reference: number | null) {
+  return `${isApplication(inquiry) ? "New job application" : "New Buzzly inquiry"}${reference ? ` #${reference}` : ""}`;
+}
 
 function clip(value: string, max: number) {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
@@ -60,7 +71,7 @@ export function sendSlack(inquiry: Inquiry, reference: number | null): Promise<S
   const url = slackWebhook();
   if (!url) return Promise.resolve({ status: "skipped" });
   const { name, email, company, interest, message } = inquiry;
-  const title = `New Buzzly inquiry${reference ? ` #${reference}` : ""}`;
+  const title = inquiryTitle(inquiry, reference);
   return postJson(url, {
     text: `${title} from ${escapeSlack(clip(name, 100))}`,
     blocks: [
@@ -91,7 +102,7 @@ export function sendDiscord(inquiry: Inquiry, reference: number | null): Promise
     // Never ping @everyone/@here/roles/users, whatever the visitor typed.
     allowed_mentions: { parse: [] },
     embeds: [{
-      title: clip(`New Buzzly inquiry${reference ? ` #${reference}` : ""}`, 256),
+      title: clip(inquiryTitle(inquiry, reference), 256),
       color: 0xef342d,
       description: clip(escapeDiscord(message), 4000),
       fields: [
@@ -111,7 +122,7 @@ export function sendTelegram(inquiry: Inquiry, reference: number | null): Promis
   const config = telegramConfig();
   if (!config) return Promise.resolve({ status: "skipped" });
   const { name, email, company, interest, message } = inquiry;
-  const title = `New Buzzly inquiry${reference ? ` #${reference}` : ""}`;
+  const title = inquiryTitle(inquiry, reference);
   const text = [
     `<b>${escapeTelegram(title)}</b>`,
     "",
@@ -144,6 +155,7 @@ export function sendLeadWebhook(inquiry: Inquiry, reference: number | null): Pro
   if (!config) return Promise.resolve({ status: "skipped" });
   const payload = {
     source: "buzzly-contact-form",
+    kind: isApplication(inquiry) ? "application" : "lead",
     reference,
     receivedAt: new Date().toISOString(),
     name: inquiry.name,

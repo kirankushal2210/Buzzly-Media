@@ -10,7 +10,7 @@ import { anyLeadChannel, autoReplyEnabled, ipSalt } from "@/lib/server-env";
 import { crmConfigured, getCrm } from "@/db/crm";
 
 const CRM_INTEREST: Record<string, string> = {
-  content: "Content and social media", brand: "Brand strategy", distribution: "Distribution", partnership: "Partnership", other: "Something else",
+  media: "Buzzly Media: podcasts and interviews", social: "Social media marketing", partnership: "Partnership", other: "Something else",
 };
 
 /** Saves a sales enquiry as a new CRM lead. Job applications are not leads. Never throws. */

@@ -1,6 +1,6 @@
 import { emailConfig } from "@/lib/server-env";
 import { responsePromise, siteUrl } from "@/lib/site";
-import { interestLabels } from "@/lib/notify";
+import { inquiryTitle, interestLabels, isApplication } from "@/lib/notify";
 
 export type Inquiry = { name: string; email: string; company: string; interest: string; message: string };
 
@@ -38,13 +38,14 @@ async function sendViaResend(payload: Record<string, unknown>): Promise<SendResu
   }
 }
 
-/** Internal notification to the Buzzly inbox, with reply-to set to the sender. */
+/** Internal notification to the Buzzly inbox (applications to the careers inbox when set), with reply-to set to the sender. */
 export function sendInboxNotification(inquiry: Inquiry, reference: number | null) {
   const config = emailConfig();
   if (!config) return Promise.resolve<SendResult>({ status: "skipped" });
   const { name, email, company, interest, message } = inquiry;
-  const html = `<h1>New Buzzly inquiry${reference ? ` #${reference}` : ""}</h1><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Email:</b> ${escapeHtml(email)}</p><p><b>Company:</b> ${escapeHtml(company)}</p><p><b>Interest:</b> ${escapeHtml(interestLabels[interest] ?? interest)}</p><p><b>Message:</b><br>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`;
-  return sendViaResend({ to: [config.to], reply_to: email, subject: `Buzzly inquiry: ${name}`, html });
+  const application = isApplication(inquiry);
+  const html = `<h1>${escapeHtml(inquiryTitle(inquiry, reference))}</h1><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Email:</b> ${escapeHtml(email)}</p><p><b>Company:</b> ${escapeHtml(company)}</p><p><b>Interest:</b> ${escapeHtml(interestLabels[interest] ?? interest)}</p><p><b>Message:</b><br>${escapeHtml(message).replace(/\n/g, "<br>")}</p>`;
+  return sendViaResend({ to: [application ? config.careersTo : config.to], reply_to: email, subject: `${application ? "Job application" : "Buzzly inquiry"}: ${name}`, html });
 }
 
 /**
