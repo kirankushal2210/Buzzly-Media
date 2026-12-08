@@ -7,20 +7,35 @@ export type ScenePiece = { label: string; photo: string; vertical: string; verti
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-/** Front glass radius as a fraction of camera.webp's width (tools/what-we-do/prepare.mjs prints it). */
-const GLASS = 0.0317;
+const LEDE = "Buzzly is a new-age media company. We make content, market brands and run their social media, for our own brands and everyone else’s.";
+
+/** Each word as its own span, so the words can land on the page one after another (--w is its place in the order). */
+function Land({ words, from }: { words: string; from: number }) {
+  return words.split(" ").map((word, i) => (
+    <span key={i}>
+      {i > 0 && " "}
+      <span className="lz-w" style={{ "--w": from + i } as CSSProperties}>{word}</span>
+    </span>
+  ));
+}
+
+/** Front glass radius as a fraction of camera-lens.jpg's width (tools/what-we-do/prepare.mjs prints it). */
+const GLASS = 0.1031;
 
 /**
- * "What we do" through a real camera lens: the title page gives way to a photographed video camera,
+ * "What we do" through a real camera lens: the title page gives way to a full-screen photo of a camera held front on,
  * scrolling pushes you through its lens, and behind it is a real clapperboard with the six
  * offerings on its face. The top stick snaps shut as you arrive, the six prints develop one by one, and
  * a red viewfinder then moves from scene to scene (hover or focus picks one; reduced motion keeps it still).
- * Photos (Pexels, props only): public/media/what-we-do/, built by tools/what-we-do/prepare.mjs.
+ * Photos: public/media/what-we-do/, built by tools/what-we-do/prepare.mjs.
  * Styles: .lz-* in app/design-match.css. JS only writes CSS variables from the scroll position
  * (no pinning library, no scroll hijack): --fade, --ls (lens scale), --r (visible glass radius, px),
  * --bs (board scale), --focus (blur → sharp), --glare (glass reflections), --clap (0 open → 1 shut), and data-shut;
- * --p (progress) moves the full-screen studio backdrop, --exit (0 → 1) settles the board back as the next section covers it.
+ * --id/--iw open and swirl the iris blades, --twist turns the camera as you push in, --tx/--tz swing the board up
+ * from a tilt, --dx/--dy move the camera as the operator walks the gimbal in; data-hit runs the impact as it meets the screen;
+ * --exit (0 → 1) settles the board back as the next section covers it.
  * Reduced motion: no lens; the title, then the slate, still and shut. Phones get the same push, sized for a tall screen.
  */
 export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
@@ -71,9 +86,26 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       const fit = (glass * 1.15) / Math.max(1, board.offsetWidth, board.offsetHeight * 1.2);
       const bs = Math.min(1, fit * ls);
       const clap = easeOut(clamp((p - 0.8) / 0.09));
+      const iris = easeInOut(clamp((p - 0.11) / 0.2));
+      const settle = 1 - easeOut(clamp((zoom - 0.25) / 0.75));
+      // The operator walks the gimbal in: it drifts side to side, bobs with each step and rolls a little, then lines up
+      // dead centre just before it hits the screen. Held back wherever it would pull the photo's edge into view.
+      const sway = Math.sin(Math.PI * clamp(zoom / 0.92));
+      let dx = Math.sin(zoom * Math.PI * 3.2) * sway * 0.045 * vw;
+      let dy = Math.sin(zoom * Math.PI * 5.1 + 1) * sway * 0.03 * vh;
+      let roll = Math.sin(zoom * Math.PI * 2.4 + 0.6) * sway * 5;
+      const half = (lens.offsetWidth * ls) / 2;
+      for (const k of [1, 0.75, 0.5, 0.25, 0]) {
+        const a = (-roll * k * Math.PI) / 180;
+        const fits = [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([sx, sy]) => {
+          const x = (sx * vw) / 2 - dx * k;
+          const y = (sy * vh) / 2 - dy * k;
+          return Math.abs(x * Math.cos(a) - y * Math.sin(a)) <= half && Math.abs(x * Math.sin(a) + y * Math.cos(a)) <= half;
+        });
+        if (fits) { dx *= k; dy *= k; roll *= k; break; }
+      }
 
       const s = node.style;
-      s.setProperty("--p", p.toFixed(4));
       s.setProperty("--fade", fade.toFixed(4));
       s.setProperty("--exit", exit.toFixed(4));
       s.setProperty("--ls", ls.toFixed(4));
@@ -82,8 +114,22 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
       s.setProperty("--focus", (1 - easeOut(zoom)).toFixed(4));
       s.setProperty("--glare", (1 - clamp(zoom / 0.75)).toFixed(4));
       s.setProperty("--clap", clap.toFixed(4));
+      s.setProperty("--id", (4 + iris * 104).toFixed(2));
+      s.setProperty("--iw", ((1 - iris) * -28).toFixed(2));
+      s.setProperty("--twist", roll.toFixed(3));
+      s.setProperty("--dx", `${dx.toFixed(1)}px`);
+      s.setProperty("--dy", `${dy.toFixed(1)}px`);
+      s.setProperty("--tx", (24 * settle).toFixed(3));
+      s.setProperty("--tz", (6 * settle).toFixed(3));
+      node.toggleAttribute("data-open", iris > 0.999);
+      // The camera meets the screen: a shake and a shock ring, then the clapperboard. Re-arms once you back off.
+      if (zoom > 0.985) node.setAttribute("data-hit", "");
+      else if (zoom < 0.9) node.removeAttribute("data-hit");
       node.toggleAttribute("data-inside", fade > 0.6);
       node.toggleAttribute("data-shut", clap > 0.97);
+      // The title and intro land word by word once most of the sheet is on screen, and land again after you scroll back above it.
+      if (rect.top < vh * 0.5) node.setAttribute("data-landed", "");
+      else if (rect.top > vh * 0.9) node.removeAttribute("data-landed");
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -99,10 +145,6 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
   return (
     <section ref={ref} className="home-whatwedo lz" id="what-we-do" aria-labelledby="whatwedo-title">
       <div className="lz-stage">
-        <div className="lz-backdrop" aria-hidden="true">
-          <span className="lz-beam lz-beam-a" />
-          <span className="lz-beam lz-beam-b" />
-        </div>
         <div className="lz-view">
           <div className="lz-board">
             <div className="lz-slate" aria-hidden="true">
@@ -122,7 +164,7 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
                     <small>Scene {String(index + 1).padStart(2, "0")}</small>
                     <span className="lz-photo">
                       <span className="lz-finder" aria-hidden="true" />
-                      {/* eslint-disable-next-line @next/next/no-img-element -- cut-out on a print, sized by CSS */}
+                      {/* eslint-disable-next-line @next/next/no-img-element -- photo on a print, sized by CSS */}
                       <img src={piece.photo} alt="" loading="lazy" decoding="async" />
                     </span>
                     <strong>{piece.label}</strong>
@@ -132,24 +174,46 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
               ))}
             </ul>
           </div>
+          <div className="lz-lens-frame lz-iris" aria-hidden="true">
+            <svg viewBox="-100 -100 200 200">
+              <defs>
+                <clipPath id="lz-iris-clip"><circle r="100" /></clipPath>
+                <linearGradient id="lz-blade-metal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#2a2a2c" />
+                  <stop offset=".55" stopColor="#141415" />
+                  <stop offset="1" stopColor="#060606" />
+                </linearGradient>
+              </defs>
+              <g clipPath="url(#lz-iris-clip)">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <g key={i} className="lz-blade" style={{ "--i": i } as CSSProperties}>
+                    <path d="M-46 0 L170 0 L170 -240 L-46 -240 Z" fill="url(#lz-blade-metal)" stroke="rgba(255,255,255,.16)" strokeWidth="1.2" />
+                  </g>
+                ))}
+              </g>
+            </svg>
+          </div>
           <div className="lz-lens-frame lz-glass" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- the lens glass's own reflections over the slate */}
-            <img src="/media/what-we-do/camera.webp" alt="" decoding="async" />
+            <img src="/media/what-we-do/camera-lens.jpg" alt="" decoding="async" />
           </div>
         </div>
         <div className="lz-lens-frame lz-lens" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- photographed video camera (Pexels), its lens glass cut out by a mask */}
-          <img src="/media/what-we-do/camera.webp" alt="" decoding="async" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- the camera photo, its lens glass cut out by a mask */}
+          <img src="/media/what-we-do/camera-lens.jpg" alt="" decoding="async" />
+        </div>
+        <div className="lz-impact" aria-hidden="true">
+          <span className="lz-ring" />
         </div>
         <div className="lz-entrance">
-          <h2 id="whatwedo-title">What <em>we do.</em></h2>
-          <p className="lz-lede">Buzzly is a new-age media company. We make content, market brands and run their social media, for our own brands and everyone else’s.</p>
+          <h2 id="whatwedo-title"><Land words="What" from={0} /> <em><Land words="we do." from={1} /></em></h2>
+          <p className="lz-lede"><Land words={LEDE} from={3} /></p>
           <p className="lz-links">
             <Link href="/about">About Buzzly ↗︎</Link>
             <Link href="/team">Meet the team ↗︎</Link>
           </p>
-          <span className="lz-hint">Scroll to look through the lens</span>
         </div>
+        <span className="lz-hint" aria-hidden="true">Scroll to look through the lens</span>
       </div>
     </section>
   );

@@ -3,103 +3,111 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
- * Three ways we build: the three verticals as joined photo panels on a dark band.
+ * Our verticals: the two verticals as full-height halves of the screen, side by side (stacked on phones).
+ * Each half plays like one edited film: full-bleed videos (a podcast and an interview for Media; a hospital, a restaurant
+ * and a home for Social) with hard cuts from one shot to the next, and a big title with what sits inside it at the bottom left.
  * Content is exactly the confirmed list below; nothing else is shown.
  *
  * Motion (styles: .vx-* in app/design-match.css), no libraries:
- *  - on entering view (data-in): heading words rise from masks, photos are wiped in from below
- *    and settle from a slight zoom, dividers draw down, titles and items rise one after another;
- *  - while on screen: photos drift a little against the scroll, the outlined names behind
- *    slide with the scroll (no autoplay loop);
- *  - desktop: pointing at or focusing a panel widens it and re-runs its items;
- *    phones: the panels are a tap-to-open list (first one open). Reduced motion: all still and open.
+ *  - on entering view (data-in): heading words rise from masks, both halves wipe in from below,
+ *    the titles and items rise one after another;
+ *  - while on screen: each half cuts to its next shot every few seconds, the incoming clip starting from its first
+ *    frame (the two halves are out of step). Off screen or with reduced motion they hold still.
  * Panel ids (vertical-*) are the targets of the What we do prints.
  */
+const SLIDE_MS = 7000;
+
+/**
+ * A slide is a photo, or a muted looping video with its first frame as the poster. `label` names the item it shows
+ * (one of the vertical's items): that pill lights up while the slide is on screen.
+ */
+type Slide = { src: string; video?: string; focus?: string; label?: string };
+
 const verticals = [
-  { id: "media", title: "Buzzly Media", tone: "media", photo: "/media/reel/film-camera-rig.jpg", items: ["Podcasts", "Interviews"] },
-  { id: "marketing", title: "Buzzly Marketing", tone: "marketing", photo: "/media/verticals/marketing-ring-light.jpg", items: ["Marketing Campaigns", "Influencer Marketing", "Brand Promotions"] },
-  { id: "social", title: "Buzzly Social Media Management", tone: "social", photo: "/media/reel/post-phone.jpg", items: ["Hospitals", "Restaurants & Cafés", "Real Estate"] },
+  {
+    id: "media",
+    title: "Buzzly Media",
+    line: "We make the content.",
+    items: ["Podcasts", "Interviews"],
+    ms: SLIDE_MS,
+    // Free Pexels videos (licence and sources: public/media/verticals/LICENSES.md).
+    photos: [
+      { src: "/media/verticals/media-podcast.jpg", video: "/media/verticals/media-podcast.mp4", label: "Podcasts" },
+      { src: "/media/verticals/media-interview.jpg", video: "/media/verticals/media-interview.mp4", focus: "34% 50%", label: "Interviews" },
+    ] as Slide[],
+  },
+  {
+    id: "social",
+    title: "Social Media Marketing",
+    line: "We run your Instagram.",
+    items: ["Hospitals", "Restaurants & Cafés", "Real Estate"],
+    ms: SLIDE_MS,
+    // Hospital and restaurant: free Pexels stand-ins until Buzzly's own videos arrive; the home is AI-generated
+    // (a fictional house). Sources: public/media/verticals/LICENSES.md.
+    photos: [
+      { src: "/media/verticals/social-hospital.jpg", video: "/media/verticals/social-hospital.mp4", label: "Hospitals" },
+      { src: "/media/verticals/social-restaurant.jpg", video: "/media/verticals/social-restaurant.mp4", label: "Restaurants & Cafés" },
+      { src: "/media/verticals/social-real-estate.jpg", video: "/media/verticals/social-real-estate.mp4", label: "Real Estate" },
+    ] as Slide[],
+  },
 ];
 
-const heading: { word: string; accent?: boolean }[] = [
-  { word: "Three" }, { word: "ways" }, { word: "we", accent: true }, { word: "build.", accent: true },
-];
+const heading: { word: string; accent?: boolean }[] = [{ word: "Our" }, { word: "verticals.", accent: true }];
 
-const driftLine = verticals.map(v => `${v.title}. `).join("");
-
-const vars = (values: Record<string, number>) => values as unknown as CSSProperties;
+const vars = (values: Record<string, number | string>) => values as unknown as CSSProperties;
 
 export function OurVerticals() {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
-  const [compact, setCompact] = useState(false);
-  const [active, setActive] = useState<number | null>(null);
+  const [onScreen, setOnScreen] = useState(false);
+  const [slides, setSlides] = useState(() => verticals.map(() => 0));
 
-  // Phone layout switch; the first panel starts open there.
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 900px)");
-    const apply = () => { setCompact(query.matches); setActive(query.matches ? 0 : null); };
-    apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
-  }, []);
-
-  // Entrance (once), then scroll-linked drift and parallax only while the section is on screen.
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still || !("IntersectionObserver" in window)) { setInView(true); return; }
-
-    let frame = 0;
-    let listening = false;
-    const photos = Array.from(node.querySelectorAll<HTMLElement>(".vx-parallax"));
-    const update = () => {
-      frame = 0;
-      const rect = node.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = (vh - rect.top) / (vh + rect.height); // 0 entering → 1 leaving
-      node.style.setProperty("--drift", (progress * 2 - 1).toFixed(4));
-      const depth = window.innerWidth <= 900 ? 0.04 : 0.08;
-      for (const photo of photos) {
-        const box = photo.parentElement!.getBoundingClientRect();
-        const offset = (box.top + box.height / 2 - vh / 2) * -depth;
-        photo.style.setProperty("--py", `${offset.toFixed(1)}px`);
-      }
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-
     const entrance = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) { setInView(true); entrance.disconnect(); }
-    }, { threshold: 0.18 });
-    const visible = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !listening) {
-        listening = true; update();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-      } else if (!entry.isIntersecting && listening) {
-        listening = false;
-        window.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
-      }
-    });
+    }, { threshold: 0.15 });
+    const visible = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
     entrance.observe(node);
     visible.observe(node);
-    return () => {
-      entrance.disconnect(); visible.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    return () => { entrance.disconnect(); visible.disconnect(); };
   }, []);
 
+  // Videos play only while the section is on screen.
+  useEffect(() => {
+    const videos = ref.current?.querySelectorAll("video") ?? [];
+    videos.forEach(video => { if (onScreen) void video.play().catch(() => {}); else video.pause(); });
+  }, [onScreen]);
+
+  // On each cut the incoming clip starts from its first frame, like the next shot of an edit.
+  useEffect(() => {
+    if (!onScreen) return;
+    ref.current?.querySelectorAll<HTMLVideoElement>("video[data-on]").forEach(video => {
+      video.currentTime = 0;
+      void video.play().catch(() => {});
+    });
+  }, [slides, onScreen]);
+
+  // The cuts, only while the section is on screen; the second half changes half a beat after the first.
+  useEffect(() => {
+    if (!onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timers = verticals.map((vertical, index) => {
+      let interval = 0;
+      const start = window.setTimeout(() => {
+        interval = window.setInterval(() => {
+          setSlides(current => current.map((slide, i) => (i === index ? (slide + 1) % vertical.photos.length : slide)));
+        }, vertical.ms);
+      }, index * (SLIDE_MS / 2));
+      return () => { window.clearTimeout(start); window.clearInterval(interval); };
+    });
+    return () => timers.forEach(stop => stop());
+  }, [onScreen]);
+
   return (
-    <section ref={ref} className="home-verticals vx" id="services" aria-labelledby="verticals-title" data-in={inView || undefined}>
-      <div className="vx-drift" aria-hidden="true">
-        {[0, 1, 2].map(row => (
-          <div key={row} className="vx-drift-row"><span>{driftLine.repeat(3)}</span></div>
-        ))}
-      </div>
+    <section ref={ref} className="home-verticals vx" id="services" aria-labelledby="verticals-title" data-in={inView || undefined} data-playing={onScreen || undefined}>
       <div className="vx-head">
         <h2 id="verticals-title">
           {heading.map(({ word, accent }, index) => (
@@ -112,47 +120,29 @@ export function OurVerticals() {
           ))}
         </h2>
       </div>
-      <ol className="vx-panels" onPointerLeave={event => { if (!compact && event.pointerType === "mouse") setActive(null); }}>
+      <ol className="vx-panels">
         {verticals.map((vertical, index) => {
-          const open = compact ? active === index : true;
+          const current = slides[index];
           return (
-            <li
-              key={vertical.id}
-              id={`vertical-${vertical.id}`}
-              className={`vx-panel vx-${vertical.tone}`}
-              style={vars({ "--i": index })}
-              data-active={active === index || undefined}
-              data-open={open || undefined}
-              onPointerEnter={event => { if (!compact && event.pointerType === "mouse") setActive(index); }}
-            >
+            <li key={vertical.id} id={`vertical-${vertical.id}`} className={`vx-panel vx-${vertical.id}`} style={vars({ "--i": index })}>
               <div className="vx-frame" aria-hidden="true">
-                <div className="vx-parallax">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- decorative mood photo behind the panel */}
-                  <img className="vx-photo" src={vertical.photo} alt="" loading="lazy" decoding="async" />
-                </div>
+                {vertical.photos.map((slide, photoIndex) =>
+                  slide.video ? (
+                    <video key={slide.src} className="vx-photo" style={slide.focus ? { objectPosition: slide.focus } : undefined} src={slide.video} poster={slide.src} muted loop playsInline preload="metadata" data-on={photoIndex === current || undefined} />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element -- a still shot behind the panel
+                    <img key={slide.src} className="vx-photo" src={slide.src} alt="" loading="lazy" decoding="async" data-on={photoIndex === current || undefined} />
+                  ),
+                )}
               </div>
               <div className="vx-body">
-                <h3>
-                  <button
-                    type="button"
-                    className="vx-toggle"
-                    aria-expanded={open}
-                    aria-controls={`vx-list-${vertical.id}`}
-                    onFocus={() => { if (!compact) setActive(index); }}
-                    onClick={() => setActive(current => (compact && current === index ? null : index))}
-                  >
-                    <span className="vx-mask"><span>{vertical.title}<i>.</i></span></span>
-                  </button>
-                </h3>
-                <div className="vx-list-wrap" id={`vx-list-${vertical.id}`}>
-                  <ul className="vx-list">
-                    {vertical.items.map((item, itemIndex) => (
-                      <li key={item}>
-                        <span className="vx-mask"><span style={vars({ "--j": itemIndex })}>{item}</span></span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h3><span className="vx-mask"><span>{vertical.title}<i>.</i></span></span></h3>
+                <p className="vx-line vx-mask"><span>{vertical.line}</span></p>
+                <ul className="vx-list">
+                  {vertical.items.map((item, itemIndex) => (
+                    <li key={item} data-on={vertical.photos[current]?.label === item || undefined}><span className="vx-mask"><span style={vars({ "--j": itemIndex })}>{item}</span></span></li>
+                  ))}
+                </ul>
               </div>
             </li>
           );

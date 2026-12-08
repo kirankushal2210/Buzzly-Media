@@ -11,23 +11,22 @@ import { LensZoom, type ScenePiece } from "@/components/home/LensZoom";
 
 /**
  * The gist: one picture per thing people most often come to us for. Set `photo` to a
- * cut-out in public/media/offerings/ (prompts in docs/site-guide/offering-photo-prompts.md),
- * e.g. "/media/offerings/podcast.png"; while it is null the drawing shows instead.
+ * photo in public/media/offerings/ (free Pexels photos, sources in its LICENSES.md),
+ * e.g. "/media/offerings/podcast.jpg"; while it is null the drawing shows instead.
  * (A plain list, not a file check: the site runs on Cloudflare, which has no disk to look at.)
  */
 const offerings: { label: string; photo: string | null; Art: () => ReactNode; vertical: string }[] = [
-  { label: "Podcasts", photo: "/media/offerings/podcast.png", Art: PodcastMic, vertical: "media" },
-  { label: "Interviews", photo: "/media/offerings/interview.png", Art: InterviewMic, vertical: "media" },
-  { label: "Influencer marketing", photo: "/media/offerings/ring-light.png", Art: RingLight, vertical: "marketing" },
-  { label: "Brand campaigns", photo: "/media/offerings/campaign.png", Art: Megaphone, vertical: "marketing" },
-  { label: "Instagram management", photo: "/media/offerings/instagram-phone.png", Art: ProfilePhone, vertical: "social" },
-  { label: "Shoots & reels", photo: "/media/offerings/camera.png", Art: CinemaCamera, vertical: "social" },
+  { label: "Podcasts", photo: "/media/offerings/podcast.jpg", Art: PodcastMic, vertical: "media" },
+  { label: "Interviews", photo: "/media/offerings/interview.jpg", Art: InterviewMic, vertical: "media" },
+  { label: "Influencer marketing", photo: "/media/offerings/influencer.jpg", Art: RingLight, vertical: "social" },
+  { label: "Brand campaigns", photo: "/media/offerings/campaign.jpg", Art: Megaphone, vertical: "social" },
+  { label: "Instagram management", photo: "/media/offerings/instagram.jpg", Art: ProfilePhone, vertical: "social" },
+  { label: "Shoots & reels", photo: "/media/offerings/reels.jpg", Art: CinemaCamera, vertical: "social" },
 ];
 
 const verticalNames: Record<string, string> = {
   media: "Buzzly Media",
-  marketing: "Buzzly Marketing",
-  social: "Social Media Management",
+  social: "Social Media Marketing",
 };
 
 /** What we do: a push through a camera lens onto a clapperboard of the six offerings (components/home/LensZoom.tsx). */

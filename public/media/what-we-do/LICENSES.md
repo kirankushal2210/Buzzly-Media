@@ -1,11 +1,11 @@
 # "What we do" photos
 
-Both originals are from Pexels and used under the Pexels licence (free for commercial use, no attribution required): https://www.pexels.com/license/
-They are props for the lens-and-clapperboard section, never presented as Buzzly's own equipment or work.
+The slate photo is from Pexels and used under the Pexels licence (free for commercial use, no attribution required): https://www.pexels.com/license/
+The slate photo is a prop for the lens-and-clapperboard section, never presented as Buzzly's own equipment or work.
 
-| File | Pexels photo | Notes |
+| File | Source | Notes |
 |---|---|---|
-| camera.webp | https://www.pexels.com/photo/6664776/ | background removed (Adobe), transparent square centred on the lens |
-| slate-base.webp, slate-stick.webp | https://www.pexels.com/photo/918281/ | slate cut out of its desk, printed fields painted out, top stick split off |
+| camera-lens.jpg | supplied by Buzzly (tools/what-we-do/source/camera-photo.jpg) | square crop centred on the lens |
+| slate-stick.webp, slate-bar.webp | https://www.pexels.com/photo/918281/ | one repeat each of the slate's clapper stick and striped bar, tiled across the band |
 
 Originals: tools/what-we-do/source/. Rebuild with `node tools/what-we-do/prepare.mjs`. Downloaded 7 Dec 2026 from images.pexels.com.

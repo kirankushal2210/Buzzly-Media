@@ -3,6 +3,7 @@ import { ClientPortalLink } from "@/components/ClientPortalLink";
 import { companies } from "@/lib/content";
 import { socialChannels } from "@/lib/site";
 import { SocialIcon } from "@/components/SocialIcon";
+import { FooterGlobe } from "@/components/home/FooterGlobe";
 
 const fanLines = Array.from({ length: 21 }, (_, i) => -400 + i * 100);
 const arcLines = [12, 47, 91, 134, 171];
@@ -22,6 +23,7 @@ export function HomeFooter({ variant = "home" }: { variant?: "home" | "interior"
   return (
     <footer className="sitefooter" id="contact">
       <FooterGrid />
+      <FooterGlobe />
       <div className="footer-intro wrap">
         <p>Media, marketing and social media, made in Hyderabad.</p>
         {home ? <a className="cta" href="#start-project">Let’s Connect</a> : <Link className="cta" href="/contact">Let’s Connect</Link>}
