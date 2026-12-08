@@ -454,10 +454,9 @@
 @media(max-width:900px){.bp-ideas{grid-template-columns:1fr}}
 
 /* ==========================================================================
-   Client Confessions and Wins: a curved carousel (HomeSections ClientProof +
-   components/home/ClientCurve.tsx). Cards ride the inside of a cylinder from
-   right to left: tall at the edges, flat in the centre, fading out at both
-   sides. Headline above, caption below, in normal flow.
+   Our Clients: a curved carousel (HomeSections ClientProof +
+   components/home/ClientCurve.tsx). Tall cards ride the inside of a cylinder
+   from left to right: small in the centre, about twice as tall at the edges. Headline above, caption below, in normal flow.
    ========================================================================== */
 .clientproof.curve-section{position:relative;padding:96px 0 80px;overflow:hidden;background:var(--bg)}
 .curve-head,.curve-caption{width:min(640px,calc(100% - 32px));margin:0 auto;text-align:center}
@@ -467,20 +466,20 @@
 .curve-caption p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
 .curve-caption .corridor-note{font-size:13px;color:var(--muted,var(--soft))}
 
-.curve{--curve-w:400px;--curve-h:256px;position:relative;height:calc(var(--curve-h) * 1.6);margin:12px 0 8px;
+.curve{--curve-w:180px;--curve-h:288px;position:relative;height:calc(var(--curve-h) * 1.75);margin:20px 0 8px;
   perspective:600px;perspective-origin:50% 50%;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%);
-          mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
 .curve-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .curve-slot{position:absolute;left:calc(var(--curve-w) / -2);top:calc(var(--curve-h) / -2);width:var(--curve-w);height:var(--curve-h);
   backface-visibility:hidden;will-change:transform}
-.curve-slot .corridor-card{border-radius:16px;box-shadow:none}
+.curve-slot .corridor-card{border-radius:12px;box-shadow:none}
 
 /* the same card designs as before, laid out landscape */
 .corridor-card{display:block;width:100%;height:100%;border-radius:14px;overflow:hidden}
 .corridor-still{object-fit:cover;background:#1d1a19}
 /* A client's logo, whole and centred on a Buzzly-cream card in both themes (or the logo's own colour, set inline). */
-.corridor-logo{display:grid;place-items:center;padding:9% 12%;background:#f5efdf;box-shadow:inset 0 0 0 1px rgb(23 20 20 / 8%)}
+.corridor-logo{display:grid;place-items:center;padding:14% 12%;background:#f5efdf;box-shadow:inset 0 0 0 1px rgb(23 20 20 / 8%)}
 .corridor-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .corridor-confession{display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;color:#f5efdf;font-family:'DM Sans',sans-serif}
 .corridor-confession.tone-0{background:#c8261e}

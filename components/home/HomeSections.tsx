@@ -16,7 +16,7 @@ function ConfessionCard({ win, tone }: { win: ClientWin; tone: number }) {
 }
 
 /** The curve needs about this many cards to fill the screen without gaps. */
-const MIN_CARDS = 10;
+const MIN_CARDS = 14;
 
 /** One client's logo on its own card, centred with room around it. */
 function LogoCard({ client }: { client: ClientLogo }) {
@@ -29,7 +29,7 @@ function LogoCard({ client }: { client: ClientLogo }) {
 }
 
 /**
- * Client Confessions and Wins as a curved carousel: client before → after
+ * Our Clients as a curved carousel: client before → after
  * story cards and the logos of clients we work with (lib/clients.ts) curve in from the right edge,
  * flatten out in the centre and fade away round the left, with the headline
  * above and the caption below (components/home/ClientCurve.tsx).
@@ -48,7 +48,7 @@ export function ClientProof() {
   return (
     <Reveal className="clientproof curve-section" id="clients" aria-labelledby="clients-title">
       <div className="curve-head">
-        <h2 id="clients-title">Client <em>Confessions</em><br />and Wins.</h2>
+        <h2 id="clients-title">Our <em>Clients.</em></h2>
       </div>
       <ClientCurve items={deck} />
       <ul className="sr-only">

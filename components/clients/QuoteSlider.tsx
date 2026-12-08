@@ -37,7 +37,7 @@ export function QuoteSlider({ testimonials }: { testimonials: Testimonial[] }) {
       }}
     >
       <p className="quote-slider-label">
-        CLIENT CONFESSIONS
+        OUR CLIENTS
         {testimonials.some(t => !t.approved) && <small>Quotes marked “awaiting approval” are layout samples and will be replaced with approved partner words.</small>}
       </p>
       <div>

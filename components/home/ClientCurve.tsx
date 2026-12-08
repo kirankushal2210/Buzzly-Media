@@ -3,9 +3,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * A curved carousel: cards travel right to left across the inside of a
- * cylinder, so they curve in tall at one edge, flatten out in the centre and
- * fade away round the other. Geometry is worked out from the stage width; the
+ * A curved carousel: tall cards travel left to right across the inside of a
+ * cylinder, like a wall of screens curving round the viewer: small in the
+ * centre, growing taller towards both edges, about one card every two seconds. Geometry is worked out from the stage width; the
  * loop pauses off-screen and stands still for reduced motion. Hovering a card
  * (or tapping it on touch screens) eases the loop to a stop and brings that
  * card forward, zoomed in; moving away lets it carry on.
@@ -20,7 +20,7 @@ export function ClientCurve({ items }: { items: ReactNode[] }) {
     const el = stage.current;
     if (!el) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let geo = { p: 600, r: 760, w: 380, step: 396, total: 396 * items.length };
+    let geo = { p: 600, r: 760, step: 190, total: 190 * items.length };
     // Only the width matters. Setting the card size changes the stage's height,
     // so ignore height-only resizes (otherwise the observer loops on itself).
     let measuredWidth = -1;
@@ -29,15 +29,16 @@ export function ClientCurve({ items }: { items: ReactNode[] }) {
       measuredWidth = el.clientWidth;
       const half = el.clientWidth / 2;
       const narrow = el.clientWidth < 600;
-      // the edge of the screen sits 55° round the curve (45° on phones, so cards stay readable)
-      const p = half / Math.tan(((narrow ? 45 : 55) * Math.PI) / 180);
+      // The edge of the screen sits 62° round the curve, so edge cards stand about twice as tall as the centre one
+      // (50° on phones). Each card takes 15° of the curve, about nine in view; 34° on phones so logos stay readable.
+      const p = half / Math.tan(((narrow ? 50 : 62) * Math.PI) / 180);
       const r = p / 0.8;                                // centre card shown at 80% size
-      const w = Math.min(290, el.clientWidth * (narrow ? 0.52 : 0.24)) / 0.8;  // centre card about 290px wide on desktop, half the screen on phones
-      const step = w * 1.045;
-      geo = { p, r, w, step, total: step * items.length };
+      const step = (((narrow ? 34 : 15) * Math.PI) / 180) * r;
+      const w = step / 1.04;                            // a thin gap between neighbours
+      geo = { p, r, step, total: step * items.length };
       el.style.perspective = `${p}px`;
       el.style.setProperty("--curve-w", `${w}px`);
-      el.style.setProperty("--curve-h", `${w * 0.64}px`);
+      el.style.setProperty("--curve-h", `${w * 1.6}px`); // portrait cards
     };
     measure();
     // apply size changes on the next frame, outside the observer's own pass
@@ -57,15 +58,14 @@ export function ClientCurve({ items }: { items: ReactNode[] }) {
 
     let offset = 0, last = performance.now(), frame = 0, speed = 0;
     const shown: boolean[] = [];
-    const SPEED = 70; // px per second along the curve
     const lift = new Array<number>(items.length).fill(0); // how far each card has come forward (0..1)
     const draw = (now: number) => {
       const dt = Math.min(64, now - last);
       last = now;
       const ease = 1 - Math.exp(-dt / 140);              // smooth, frame-rate independent
-      const target = visible && !still && focus.current < 0 ? SPEED : 0;
+      const target = visible && !still && focus.current < 0 ? geo.step / 2 : 0; // one card every two seconds
       speed += (target - speed) * ease;
-      offset = (offset + (speed * dt) / 1000) % geo.total;
+      offset = (((offset - (speed * dt) / 1000) % geo.total) + geo.total) % geo.total; // left to right
       const { p, r, step, total } = geo;
       cards.current.forEach((card, i) => {
         if (!card) return;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { results } from "@/lib/results";
 
 /**
- * The results band between Our verticals and Client Confessions: one client account's numbers set big on dark,
+ * The results band between Our verticals and Our Clients: one client account's numbers set big on dark,
  * slowly moving silk, then the clients we are working with. Figures come from lib/results.ts. While they are still
  * samples the page only renders this band outside production (app/page.tsx), so placeholder numbers never go live.
  *
