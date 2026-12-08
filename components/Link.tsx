@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { markFreshPage } from "@/lib/scroll";
 import { useRef, type AnchorHTMLAttributes, type MouseEvent, type Ref } from "react";
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
@@ -28,6 +29,7 @@ function isClientRoutable(href: string) {
  */
 export default function Link({ href, replace = false, scroll = true, prefetch = true, onClick, onMouseEnter, onFocus, onTouchStart, target, ref, ...rest }: LinkProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const prefetched = useRef(false);
   const routable = isClientRoutable(href);
 
@@ -45,7 +47,12 @@ export default function Link({ href, replace = false, scroll = true, prefetch = 
       (target && target !== "_self")
     ) return;
     event.preventDefault();
-    if (replace) router.replace(href, { scroll }); else router.push(href, { scroll });
+    // Another page opens at its top (or its #anchor) at once: the site's smooth scrolling would otherwise make
+    // it glide up from wherever the last page was (app/template.tsx settles it). Same-page #links still glide.
+    const otherPage = new URL(href, window.location.href).pathname !== pathname;
+    if (otherPage && scroll) markFreshPage();
+    const options = { scroll: otherPage ? false : scroll };
+    if (replace) router.replace(href, options); else router.push(href, options);
   };
 
   return (

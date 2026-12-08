@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { settleFreshPage } from "@/lib/scroll";
 
 // Module-level: false for the first page a visitor loads, true after any client navigation.
 let hasMounted = false;
@@ -13,5 +14,7 @@ let hasMounted = false;
 export default function Template({ children }: { children: React.ReactNode }) {
   const animate = hasMounted;
   useEffect(() => { hasMounted = true; }, []);
+  // A page opened by <Link> starts at its top (or #anchor) before it is painted.
+  useLayoutEffect(() => { settleFreshPage(); }, []);
   return <div className={animate ? "page-transition" : undefined}>{children}</div>;
 }

@@ -7,6 +7,8 @@ import { INTERESTS, validateInquiry, type InquiryErrors, type InquiryField } fro
 
 const SUCCESS_MESSAGE = "Thanks! Your message has reached Buzzly. Our team will review your project and get back to you shortly.";
 const UNAVAILABLE_MESSAGE = "We can’t receive messages right now. Please try again in a little while.";
+const SEND_FAILED_MESSAGE = "We couldn’t send your message just now. Please try again in a moment.";
+const OFFLINE_MESSAGE = "We couldn’t reach Buzzly. Please check your connection and try again.";
 const FIELD_ORDER: InquiryField[] = ["name", "email", "company", "interest", "message"];
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -123,16 +125,27 @@ export function ContactForm() {
     inFlight.current = true;
     setStatus("sending");
     setNotice("");
+    let response: Response;
     try {
-      const response = await fetch("/api/contact", {
+      response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...result.value, website: data.website ?? "" }),
       });
-      const body = await response.json().catch(() => ({})) as { error?: string; fields?: InquiryErrors };
+    } catch {
+      // The request never reached the server (offline, blocked): never show the browser's raw error.
+      setStatus("error");
+      setNotice(OFFLINE_MESSAGE);
+      inFlight.current = false;
+      return;
+    }
+    try {
+      // Any reply that isn't a JSON object (an error page, "null") counts as no details.
+      const parsed: unknown = await response.json().catch(() => null);
+      const body = (parsed && typeof parsed === "object" ? parsed : {}) as { error?: unknown; fields?: InquiryErrors };
       if (!response.ok) {
-        if (body.fields) { setErrors(body.fields); focusFirstError(body.fields); }
-        throw new Error(body.error || "We couldn’t send your message just now. Please try again in a moment.");
+        if (body.fields && typeof body.fields === "object") { setErrors(body.fields); focusFirstError(body.fields); }
+        throw new Error(typeof body.error === "string" && body.error ? body.error : SEND_FAILED_MESSAGE);
       }
       formRef.current?.reset();
       setErrors({});
@@ -142,7 +155,7 @@ export function ContactForm() {
       requestAnimationFrame(() => statusRef.current?.focus());
     } catch (error) {
       setStatus("error");
-      setNotice(error instanceof Error ? error.message : "Please try again.");
+      setNotice(error instanceof Error && error.message ? error.message : SEND_FAILED_MESSAGE);
     } finally {
       inFlight.current = false;
     }
@@ -176,8 +189,8 @@ export function ContactForm() {
       <label><span className="field-label">What would you like to build? <span className="field-required" aria-hidden="true">*</span></span>
         <select {...fieldProps("interest")} required defaultValue="">
           <option value="" disabled>Select one</option>
-          <option value="media">Buzzly Media: podcasts and interviews</option>
-          <option value="social">Social media marketing: we run your Instagram</option>
+          <option value="media">Buzzly Media: podcasts, interviews</option>
+          <option value="social">Social media marketing (Instagram)</option>
           <option value="partnership">Partnership</option>
           <option value="careers">Joining the team</option>
           <option value="other">Something else</option>

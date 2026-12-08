@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { initials, roleGroups, team, type RoleGroupId } from "@/lib/team";
 
 type Face = { key: string; name: string; role: string; group: RoleGroupId; photo?: string; placeholder: boolean };
@@ -18,13 +18,16 @@ export function TeamCrew() {
     : roleGroups.map(group => ({ key: group.id, name: "Profile coming soon", role: group.title, group: group.id, placeholder: true }));
   const [group, setGroup] = useState<RoleGroupId | null>(null);
   const [face, setFace] = useState<string | null>(null);
+  // The role a click chose. Hovering lights a role too, so a click must select it, not toggle off what the hover lit;
+  // a second click on the role it chose clears it.
+  const pinned = useRef<RoleGroupId | null>(null);
   const scattered = faces.length <= 8;
 
   const isLit = (item: Face) => (face ? item.key === face : group ? item.group === group : false);
   const dimming = Boolean(face || group);
 
   return (
-    <div className="crew" onMouseLeave={() => { setFace(null); setGroup(null); }}>
+    <div className="crew" onMouseLeave={() => { setFace(null); setGroup(null); pinned.current = null; }}>
       <div className="crew-lead">
         <h2 className="crew-title">Behind your brand<br />there are <em>experts</em></h2>
         <ul className="crew-roles" aria-label="Who is on the team">
@@ -34,7 +37,12 @@ export function TeamCrew() {
                 type="button"
                 className={group === item.id ? "is-active" : undefined}
                 aria-pressed={group === item.id}
-                onClick={() => { setFace(null); setGroup(current => (current === item.id ? null : item.id)); }}
+                onClick={() => {
+                  setFace(null);
+                  const clear = pinned.current === item.id;
+                  pinned.current = clear ? null : item.id;
+                  setGroup(clear ? null : item.id);
+                }}
                 onMouseEnter={() => { setFace(null); setGroup(item.id); }}
                 onFocus={() => { setFace(null); setGroup(item.id); }}
               >

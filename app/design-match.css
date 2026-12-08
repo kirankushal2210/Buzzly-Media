@@ -117,6 +117,8 @@ header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--
 .lz-view{position:absolute;inset:0;clip-path:circle(var(--r,30vmin) at calc(50% + var(--dx,0px)) calc(50% + var(--dy,0px)));perspective:1400px}
 /* The lens's iris: eight blades shut over the glass, which swirl open to show the slate behind it. */
 .lz-iris{pointer-events:none}
+/* The lens photo is scaled far past the screen as the camera pushes in; its see-through middle must never catch the clicks meant for the scenes. */
+.lz-lens-frame{pointer-events:none}
 .lz-iris svg{position:absolute;left:50%;top:50%;width:20.9%;height:20.9%;transform:translate(-50%,-50%);overflow:visible}
 .lz-iris .lz-blade{transform:rotate(calc(var(--i) * 45deg + var(--iw,-28) * 1deg)) translateY(calc(var(--id,4) * -1px))}
 .lz[data-open] .lz-iris{visibility:hidden}
@@ -343,3 +345,8 @@ header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--
 }
 @media(max-width:560px){.rs-stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rs-clients li{transition:none}.rs-clients:not([data-in]) li{opacity:1;transform:none}}
+/* Touch screens: iPhones zoom the page into any field whose text is under 16px, so the form fields
+   (contact, home, /clients and careers forms) use 16px there. Labels and layout are unchanged. */
+@media(hover:none) and (pointer:coarse){.contact-form :is(input,select,textarea){font-size:16px}}
+/* Our verticals: each item pill is a link to its page; it keeps the pill look. */
+.vx-list .vx-item{display:block;color:inherit;text-decoration:none}.vx-list .vx-item:focus-visible{outline:2px solid #ef342d;outline-offset:3px;border-radius:999px}

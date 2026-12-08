@@ -3,7 +3,8 @@
 import Link from "@/components/Link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-export type ScenePiece = { label: string; photo: string; vertical: string; verticalName: string };
+/** One scene on the clapperboard; `href` is the page it opens (/what-we-do/<slug>). */
+export type ScenePiece = { label: string; photo: string; href: string; verticalName: string };
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -188,9 +189,9 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
             <ul className="lz-face" onPointerLeave={() => setHeld(false)}>
               {pieces.map((piece, index) => (
                 <li key={piece.label} style={{ "--k": index } as CSSProperties} data-active={index === active ? "" : undefined}>
-                  <a
+                  <Link
                     className="lz-scene"
-                    href={`#vertical-${piece.vertical}`}
+                    href={piece.href}
                     onPointerEnter={() => { setActive(index); setHeld(true); }}
                     onFocus={() => { setActive(index); setHeld(true); }}
                     onBlur={() => setHeld(false)}
@@ -203,7 +204,7 @@ export function LensZoom({ pieces }: { pieces: ScenePiece[] }) {
                     </span>
                     <strong>{piece.label}</strong>
                     <span className="lz-vertical">{piece.verticalName}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

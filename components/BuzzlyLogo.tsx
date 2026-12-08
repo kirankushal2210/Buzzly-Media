@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 interface BuzzlyLogoProps {
   variant?: "horizontal" | "vertical" | "mark";
   theme?: "dark" | "light";
@@ -14,6 +16,10 @@ export function BuzzlyMark({
   className?: string;
 }) {
   const dim = typeof size === "number" ? `${size}px` : size;
+  // Each mark on a page gets its own gradient and filter ids (the splash, header and footer can show it at once).
+  const uid = useId();
+  const glow = `hexGlow${uid}`;
+  const soft = `markSoft${uid}`;
 
   return (
     <svg
@@ -26,13 +32,13 @@ export function BuzzlyMark({
       role="img"
     >
       <defs>
-        <radialGradient id="hexGlowGradient" cx="70%" cy="25%" r="65%">
+        <radialGradient id={glow} cx="70%" cy="25%" r="65%">
           <stop offset="0%" stopColor="#FFF7D1" />
           <stop offset="35%" stopColor="#FFC01E" />
           <stop offset="75%" stopColor="#F59300" />
           <stop offset="100%" stopColor="#C96E00" />
         </radialGradient>
-        <filter id="markSoftGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <filter id={soft} x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="3.5" result="blur" />
           <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
@@ -43,7 +49,7 @@ export function BuzzlyMark({
         points="50,7 86,28 86,72 50,93 14,72 14,28"
         fill="#FFB703"
         opacity="0.45"
-        filter="url(#markSoftGlow)"
+        filter={`url(#${soft})`}
       />
 
       {/* Rounded Honeycomb Hexagon */}
@@ -55,7 +61,7 @@ export function BuzzlyMark({
            C 47,92 17,74.5 15.5,72
            C 14,69.5 14,30.5 15.5,28
            C 17,25.5 47,8 50,8 Z"
-        fill="url(#hexGlowGradient)"
+        fill={`url(#${glow})`}
         stroke="#FFEAA0"
         strokeWidth="1.2"
       />
@@ -76,7 +82,7 @@ export function BuzzlyMark({
       />
 
       {/* Play button triangle inside 'b' bowl */}
-      <polygon points="51.5,50 51.5,66 64.5,58" fill="url(#hexGlowGradient)" />
+      <polygon points="51.5,50 51.5,66 64.5,58" fill={`url(#${glow})`} />
     </svg>
   );
 }

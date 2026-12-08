@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "@/components/Link";
+import { sceneByLabel, scenePath } from "@/lib/scenes";
 
 /**
  * Our verticals: the two verticals as full-height halves of the screen, side by side (stacked on phones).
@@ -40,14 +42,14 @@ const verticals = [
     id: "social",
     title: "Social Media Marketing",
     line: "We run your Instagram.",
-    items: ["Buzzly Food", "Buzzly Health Care", "Buzzly Real Estate"],
+    items: ["Buzzly Food", "Buzzly Health Care", "Buzzly Properties"],
     ms: SLIDE_MS,
     // Restaurant and hospital: free Pexels stand-ins until Buzzly's own videos arrive; the home is AI-generated
     // (a fictional house). Sources: public/media/verticals/LICENSES.md.
     photos: [
       { src: "/media/verticals/social-restaurant.webp", video: "/media/verticals/social-restaurant.mp4", label: "Buzzly Food" },
       { src: "/media/verticals/social-hospital.webp", video: "/media/verticals/social-hospital.mp4", label: "Buzzly Health Care" },
-      { src: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4", label: "Buzzly Real Estate" },
+      { src: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4", label: "Buzzly Properties" },
     ] as Slide[],
   },
 ];
@@ -68,7 +70,7 @@ export function OurVerticals() {
     const node = ref.current;
     if (!node) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !("IntersectionObserver" in window)) { setInView(true); setNear(true); return; }
+    if (still || !("IntersectionObserver" in window)) { setInView(true); setNear(true); return; } // eslint-disable-line react-hooks/set-state-in-effect -- one-time fallback when motion is off or observers are missing
     const approach = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) { setNear(true); approach.disconnect(); }
     }, { rootMargin: "100% 0px" });
@@ -146,9 +148,16 @@ export function OurVerticals() {
                 <h3><span className="vx-mask"><span>{vertical.title}<i>.</i></span></span></h3>
                 <p className="vx-line vx-mask"><span>{vertical.line}</span></p>
                 <ul className="vx-list">
-                  {vertical.items.map((item, itemIndex) => (
-                    <li key={item} data-on={vertical.photos[current]?.label === item || undefined}><span className="vx-mask"><span style={vars({ "--j": itemIndex })}>{item}</span></span></li>
-                  ))}
+                  {vertical.items.map((item, itemIndex) => {
+                    // Each item opens its page (/what-we-do/<slug>), the same one its clapperboard scene opens.
+                    const scene = sceneByLabel(item);
+                    const pill = <span className="vx-mask"><span style={vars({ "--j": itemIndex })}>{item}</span></span>;
+                    return (
+                      <li key={item} data-on={vertical.photos[current]?.label === item || undefined}>
+                        {scene ? <Link className="vx-item" href={scenePath(scene)}>{pill}</Link> : pill}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </li>

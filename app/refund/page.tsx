@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "contact",
+    id: "refund-contact",
     title: "4. Contact & Inquiries",
     body: (
       <p>
