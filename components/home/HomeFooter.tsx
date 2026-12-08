@@ -57,7 +57,6 @@ export function HomeFooter({ variant = "home" }: { variant?: "home" | "interior"
         <nav className="footer-legal" aria-label="Legal and company">
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
-          <Link href="/refund">Refund Policy</Link>
         </nav>
       </div>
     </footer>

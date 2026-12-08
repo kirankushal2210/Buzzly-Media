@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // Buzzly gives no refunds and takes no payments on the site, so the old refund policy page is gone; old links land on the homepage.
+  async redirects() {
+    return [{ source: "/refund", destination: "/", permanent: true }];
+  },
   async headers() {
     const security = Object.entries(baseHeaders).map(([key, value]) => ({ key, value }));
     if (production) {
