@@ -10,6 +10,7 @@ import { anyLeadChannel, autoReplyEnabled, ipSalt } from "@/lib/server-env";
 import { crmConfigured, getCrm } from "@/db/crm";
 
 const CRM_INTEREST: Record<string, string> = {
+  ecosystem: "Build my brand’s channels", distribution: "Feature on an industry channel", founder: "Founder brand", unsure: "Not sure yet",
   media: "Buzzly Media: podcasts and interviews", social: "Social media marketing", partnership: "Partnership", other: "Something else",
 };
 

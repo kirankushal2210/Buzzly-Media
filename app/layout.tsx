@@ -1,31 +1,16 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
-import "./globals.css";
-import "./prototype.css";
-import "./interior.css";
-import "./clients.css";
-import "./companies.css";
-import "./services.css";
-import "./about.css";
-import "./careers.css";
-import "./company-detail.css";
-import "./design-match.css";
-import "./react-sections.css";
-import "./ui.css";
-import "./lead.css";
-import "./growth.css";
-import "./theme.css";
-import "./motion.css";
+import "./site.css";
 import { siteDescription, siteName, siteTitle, siteUrl, socialLinks } from "@/lib/site";
 import { ScrollReset } from "@/components/ScrollReset";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
-import { companies } from "@/lib/content";
+import { industries, oneLiner, tagline } from "@/lib/media";
 
-const shareDescription = "We build brands through content—our own sub-companies and ambitious outside partners’ businesses.";
+const shareDescription = `${oneLiner} Podcasts, interviews, story series and explainers on your own channels and on Buzzly’s industry channels.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: siteTitle, template: "%s | Buzzly" },
+  title: { default: siteTitle, template: "%s | Buzzly Media" },
   description: siteDescription,
   openGraph: { title: siteTitle, description: shareDescription, type: "website", siteName, url: siteUrl, locale: "en_US" },
   twitter: { card: "summary_large_image", title: siteTitle, description: shareDescription },
@@ -54,13 +39,13 @@ const structuredData = {
       logo: { "@type": "ImageObject", url: `${siteUrl}/logo/buzzly-logo-card.png`, width: 270, height: 265 },
       image: `${siteUrl}/opengraph-image`,
       description: siteDescription,
-      slogan: "Building brands through content.",
+      slogan: tagline,
       ...(socialLinks.length ? { sameAs: socialLinks } : {}),
       contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${siteUrl}/contact`, availableLanguage: ["en"] },
       address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
       areaServed: "IN",
-      knowsAbout: ["Brand strategy", "Content production", "Short-form video", "Social media management", "Content distribution", "Creator marketing", "Web and AI technology for marketing"],
-      subOrganization: companies.map(company => ({ "@type": "Organization", "@id": `${siteUrl}/companies/${company.slug}#organization`, name: company.name, url: `${siteUrl}/companies/${company.slug}` })),
+      knowsAbout: ["Business content", "Content distribution", "Founder personal branding", "Podcasts and video programs", "Social media management", "Healthcare marketing", "Real estate marketing", "Restaurant marketing"],
+      subOrganization: industries.map(industry => ({ "@type": "Organization", "@id": `${siteUrl}/industries/${industry.slug}#organization`, name: industry.name, url: `${siteUrl}/industries/${industry.slug}` })),
     },
     {
       "@type": "WebSite",
@@ -74,7 +59,7 @@ const structuredData = {
   ],
 };
 
-const fonts = ["dm-sans-latin", "instrument-serif-latin", "instrument-serif-italic-latin"];
+const fonts = ["geist-latin", "instrument-serif-italic-latin"];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // One preload hint per critical font (React dedupes these; <link> tags were emitted twice).

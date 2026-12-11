@@ -24,7 +24,7 @@ describe("validateInquiry", () => {
     const result = validateInquiry({});
     assert.equal(result.ok, false);
     if (result.ok) return;
-    assert.deepEqual(Object.keys(result.errors).sort(), ["email", "interest", "message", "name"]);
+    assert.deepEqual(Object.keys(result.errors).sort(), ["company", "email", "interest", "name"]);
   });
 
   it("rejects bad emails and unknown interests", () => {
@@ -36,13 +36,37 @@ describe("validateInquiry", () => {
     assert.equal(result.errors.name, undefined);
   });
 
-  it("enforces message length limits", () => {
-    const short = validateInquiry({ ...valid, message: "too short" });
-    assert.equal(short.ok, false);
-    const long = validateInquiry({ ...valid, message: "x".repeat(LIMITS.message[1] + 1) });
-    assert.equal(long.ok, false);
-    const exact = validateInquiry({ ...valid, message: "x".repeat(LIMITS.message[0]) });
-    assert.equal(exact.ok, true);
+  it("enforces message length limits for job applications", () => {
+    const application = { ...valid, interest: "careers" };
+    assert.equal(validateInquiry({ ...application, message: "" }).ok, false);
+    assert.equal(validateInquiry({ ...application, message: "too short" }).ok, false);
+    assert.equal(validateInquiry({ ...application, message: "x".repeat(LIMITS.message[1] + 1) }).ok, false);
+    assert.equal(validateInquiry({ ...application, message: "x".repeat(LIMITS.message[0]) }).ok, true);
+  });
+
+  it("makes the message optional for enquiries, but caps its length", () => {
+    assert.equal(validateInquiry({ ...valid, interest: "ecosystem", message: "" }).ok, true);
+    assert.equal(validateInquiry({ ...valid, message: "x".repeat(LIMITS.message[1] + 1) }).ok, false);
+  });
+
+  it("requires a business name for enquiries but not for applications", () => {
+    assert.equal(validateInquiry({ ...valid, company: "" }).ok, false);
+    assert.equal(validateInquiry({ ...valid, company: "", interest: "careers" }).ok, true);
+  });
+
+  it("folds industry and phone into the start of the message", () => {
+    const result = validateInquiry({ ...valid, industry: "healthcare", phone: "+91 98765 43210", message: "Two clinics." });
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    assert.equal(result.value.message, "Industry: Healthcare\nPhone / WhatsApp: +91 98765 43210\n\nTwo clinics.");
+  });
+
+  it("rejects unknown industries and malformed phone numbers", () => {
+    const result = validateInquiry({ ...valid, industry: "casino", phone: "call me" });
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.ok(result.errors.industry);
+    assert.ok(result.errors.phone);
   });
 
   it("strips control characters but keeps newlines", () => {

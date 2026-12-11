@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../legacy-styles";
 import "./portal.css";
 
 /**

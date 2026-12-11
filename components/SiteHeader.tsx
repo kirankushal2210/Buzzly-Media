@@ -20,7 +20,7 @@ export function SiteHeader({ variant }: { variant: "home" | "interior" }) {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <Link key={item.href} className="navlink" href={item.href} aria-current={active ? "page" : undefined}>
-              {item.label}{item.caret && <> <span className="navcaret">⌄</span></>}
+              {item.label}
             </Link>
           );
         })}

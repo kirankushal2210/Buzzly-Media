@@ -28,20 +28,25 @@ export const siteUrl = resolvedSite.url;
 export const siteUrlSource = resolvedSite.source;
 
 export const siteName = "Buzzly";
-export const siteTitle = "Buzzly — Building Brands Through Content";
+export const siteTitle = "Buzzly Media — Every company can be a media company";
 export const siteDescription =
-  "Buzzly is a technology-led company builder. We build brands through content—our own sub-companies and ambitious outside partners’ businesses.";
+  "Buzzly Media builds a content ecosystem for businesses in healthcare, real estate and food: podcasts, expert interviews, story series and explainers on your own channels and on Buzzly’s industry channels.";
 
-export type NavLink = { href: string; label: string; caret?: boolean };
+export type NavLink = { href: string; label: string };
 
+/** Header navigation (reference mockup, 11 Dec 2026). "Book a call" is the separate button. */
 export const primaryNav: NavLink[] = [
+  { href: "/what-we-do", label: "What we do" },
+  { href: "/industries", label: "Industries" },
+  { href: "/founders", label: "Founders" },
   { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services", caret: true },
-  { href: "/companies", label: "Our sub-companies" },
-  { href: "/clients", label: "Clients" },
-  { href: "/team", label: "Team" },
+];
+
+export const footerNav: NavLink[] = [
+  ...primaryNav,
+  { href: "/insights", label: "Insights" },
   { href: "/careers", label: "Careers" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /**
@@ -106,3 +111,17 @@ export const whatsappNumber: string | null = (() => {
 export function whatsappLink(message = "Hi Buzzly Media, I would like to discuss a project for my brand.") {
   return whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : null;
 }
+
+/**
+ * Public contact email from NEXT_PUBLIC_CONTACT_EMAIL, shown beside the enquiry
+ * form. Hidden while unset: the owner has no business mailbox yet.
+ */
+export const contactEmail: string | null = (() => {
+  const raw = trimmed(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
+  return raw && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw) ? raw : null;
+})();
+
+/** "+91 98765 43210"-style display of the WhatsApp number, or null. */
+export const whatsappDisplay: string | null = whatsappNumber
+  ? `+${whatsappNumber.slice(0, whatsappNumber.length - 10)} ${whatsappNumber.slice(-10, -5)} ${whatsappNumber.slice(-5)}`
+  : null;

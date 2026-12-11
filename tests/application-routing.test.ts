@@ -5,7 +5,7 @@ import { inquiryTitle, interestLabels, isApplication } from "../lib/notify.ts";
 
 describe("form topics and job applications", () => {
   it("offers the two verticals first, and every topic has a label", () => {
-    assert.deepEqual(INTERESTS.slice(0, 2), ["media", "social"]);
+    assert.deepEqual(INTERESTS.slice(0, 4), ["ecosystem", "distribution", "founder", "unsure"]);
     for (const interest of INTERESTS) assert.ok(interestLabels[interest], `missing label for ${interest}`);
   });
 

@@ -25,16 +25,16 @@ export const openRoles: OpenRole[] = [];
 
 /** The kinds of work Buzzly does, so candidates can see where they would fit. */
 export const careerAreas = [
-  { number: "01", title: "Content & film", copy: "Directors, editors, motion designers, photographers and writers: the people who make the films, reels, images and stories our brands run on." },
+  { number: "01", title: "Content & film", copy: "Directors, editors, motion designers, photographers and writers: the people who make the podcasts, interviews, reels and story series our programs run on." },
   { number: "02", title: "Social & community", copy: "People who run channels day to day — planning, publishing, replying, reading the numbers and adjusting the next week’s work." },
   { number: "03", title: "Strategy", copy: "Brand and content strategists who find the idea, audience, message and formats before anything is produced." },
   { number: "04", title: "Distribution & growth", copy: "Organic and paid distribution specialists who get strong work in front of the people it is made for." },
-  { number: "05", title: "Technology", copy: "Engineers and designers building the sites, tools and systems behind a technology-first agency and its sub-companies." },
+  { number: "05", title: "Technology", copy: "Engineers and designers building the sites, tools and systems behind Buzzly’s channels and client ecosystems." },
 ];
 
 /** Why the work here is different — each point maps to something the site already says about Buzzly. */
 export const whyBuzzly = [
-  { title: "Brands we own, not only briefs.", copy: "De Food Kampney, Buzzly Health and Buzzly Properties are sub-companies founded and operated by Buzzly. You build for them as well as for outside partners." },
+  { title: "Channels we own, not only briefs.", copy: "Buzzly Food, Buzzly Homes and Buzzly Health are Buzzly’s own industry channels. You build them as well as the media ecosystems we run for clients." },
   { title: "Content with a point of view.", copy: "We would rather make one thing people want to watch than ten things they scroll past. Taste and judgement matter as much as speed." },
   { title: "Technology is part of the craft.", copy: "Tools, data and systems sit next to cameras and copy. Curiosity about how things work is expected in every role." },
 ];

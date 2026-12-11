@@ -10,14 +10,17 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <div className="interior">
-      <main id="top" className="status-page" role="alert">
-        <h1>We dropped<br /><em>the reel.</em></h1>
-        <p className="status-page-copy">Something went wrong while loading this page. Try again, or head back home.</p>
-        {error.digest && <p className="status-page-ref">Reference: {error.digest}</p>}
-        <div className="status-page-actions">
-          <button className="cta" type="button" onClick={() => reset()}>Try again</button>
-          <Link className="outlinecta" href="/">Return Home</Link>
+    <div className="bm">
+      <main id="main" className="bm-status" role="alert">
+        <div className="bm-wrap">
+          <p className="bm-eyebrow">Something went wrong</p>
+          <h1 className="bm-h1">We dropped <em>the take.</em></h1>
+          <p className="bm-lede">Something went wrong while loading this page. Try again, or head back home.</p>
+          {error.digest && <p className="bm-small bm-gap">Reference: {error.digest}</p>}
+          <div className="bm-actions">
+            <button className="bm-btn" type="button" onClick={() => reset()}>Try again</button>
+            <Link className="bm-btn is-white" href="/">Home</Link>
+          </div>
         </div>
       </main>
     </div>
