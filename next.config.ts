@@ -15,23 +15,9 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
-  // Old addresses from before the business-media redesign (docs/RESTRUCTURE-PLAN.md) land on their new pages.
-  // Buzzly gives no refunds and takes no payments on the site, so /refund goes home.
+  // Buzzly gives no refunds and takes no payments on the site, so the old refund policy page is gone; old links land on the homepage.
   async redirects() {
-    return [
-      { source: "/refund", destination: "/", permanent: true },
-      { source: "/services", destination: "/what-we-do", permanent: true },
-      { source: "/what-we-do/:slug", destination: "/what-we-do", permanent: true },
-      { source: "/about", destination: "/what-we-do", permanent: true },
-      { source: "/companies", destination: "/industries", permanent: true },
-      { source: "/companies/de-food-kampney", destination: "/industries/food", permanent: true },
-      { source: "/companies/buzzly-properties", destination: "/industries/homes", permanent: true },
-      { source: "/companies/buzzly-health", destination: "/industries/health", permanent: true },
-      { source: "/companies/:slug", destination: "/industries", permanent: true },
-      { source: "/clients", destination: "/work", permanent: true },
-      { source: "/work/:slug", destination: "/work", permanent: true },
-      { source: "/team", destination: "/careers", permanent: true },
-    ];
+    return [{ source: "/refund", destination: "/", permanent: true }];
   },
   async headers() {
     const security = Object.entries(baseHeaders).map(([key, value]) => ({ key, value }));

@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
+import { InteriorHeader } from "@/components/InteriorHeader";
+import { HomeFooter } from "@/components/home/HomeFooter";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (
-    <div className="bm">
-      <Header />
-      <main id="main" className="bm-status">
-        <div className="bm-wrap">
-          <p className="bm-eyebrow">404</p>
-          <h1 className="bm-h1">This page is <em>off air.</em></h1>
-          <p className="bm-lede">The link may be old, or the page has moved. Our site has a new structure, so start from one of these.</p>
-          <div className="bm-actions">
-            <Link className="bm-btn" href="/">Home</Link>
-            <Link className="bm-btn is-white" href="/what-we-do">What we do</Link>
-            <Link className="bm-btn is-white" href="/industries">Industries</Link>
-          </div>
+    <div className="interior">
+      <InteriorHeader />
+      <main id="top" className="status-page">
+        <h1>This page is<br /><em>off the air.</em></h1>
+        <p className="status-page-copy">The link may be old, or the page has moved. Everything else is still broadcasting.</p>
+        <div className="status-page-actions">
+          <Link className="cta" href="/">Return Home</Link>
+          <Link className="outlinecta" href="/work">See our work</Link>
         </div>
+        <div className="status-page-static" aria-hidden="true"><span>NO SIGNAL</span></div>
       </main>
-      <Footer />
+      <HomeFooter variant="interior" />
     </div>
   );
 }

@@ -3,10 +3,6 @@ import { discordWebhook, leadWebhook, slackWebhook, telegramConfig } from "@/lib
 import { siteUrl } from "@/lib/site";
 
 export const interestLabels: Record<string, string> = {
-  ecosystem: "Build my brand’s channels",
-  distribution: "Feature on an industry channel",
-  founder: "Founder brand",
-  unsure: "Not sure yet",
   media: "Buzzly Media: podcasts and interviews",
   social: "Social media marketing",
   partnership: "Partnership",
@@ -15,6 +11,7 @@ export const interestLabels: Record<string, string> = {
   // Topics the form offered before the two verticals; kept so older inquiries still read well.
   content: "Content and social media",
   brand: "Brand strategy",
+  distribution: "Distribution",
 };
 
 /** Job applications from /careers travel the same channels as leads, but are always marked as applications, never leads. */

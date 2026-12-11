@@ -115,7 +115,7 @@ describe("POST /api/contact request hygiene", () => {
     const res = await post({ name: "A", email: "nope", interest: "zzz", message: "short" });
     assert.equal(res.status, 400);
     const body = await res.json() as { fields: Record<string, string> };
-    assert.deepEqual(Object.keys(body.fields).sort(), ["company", "email", "interest", "name"]);
+    assert.deepEqual(Object.keys(body.fields).sort(), ["email", "interest", "message", "name"]);
   });
 
   it("silently accepts honeypot submissions without delivering anything", () => withWebhook("/lead", async () => {
@@ -142,7 +142,7 @@ describe("POST /api/contact delivery", () => {
   });
 
   it("delivers to the generic webhook with the shared secret and answers 200", () => withWebhook("/lead", async () => {
-    const inquiry = validInquiry({ name: "Webhook <Test>" });
+    const inquiry = validInquiry({ name: "Webhook <Test>", company: "" });
     const res = await post(inquiry);
     assert.equal(res.status, 200, await res.text());
     const last = received.at(-1);
