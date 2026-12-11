@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
-  // Old addresses from before the business-media redesign (docs/RESTRUCTURE-PLAN.md) land on their new pages.
+  // Old addresses from before the business-media redesign (December-11.md) land on their new pages.
   // Buzzly gives no refunds and takes no payments on the site, so /refund goes home.
   async redirects() {
     return [

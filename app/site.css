@@ -1,6 +1,6 @@
 /*
  * Buzzly Media public site: design system and page styles.
- * Reference: "Buzzly Media website.pdf" (11 Dec 2026). Plan: docs/RESTRUCTURE-PLAN.md.
+ * Reference: "Buzzly Media website.pdf" (11 Dec 2026). Plan: December-11.md.
  *
  * Everything is prefixed `bm-` (classes) / `--bm-` (tokens) and scoped under `.bm`,
  * so it can load next to the pre-redesign styles that /portal and /admin still use.
