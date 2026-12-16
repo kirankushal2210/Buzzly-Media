@@ -42,14 +42,14 @@ const verticals = [
     id: "social",
     title: "Social Media Marketing",
     line: "We run your Instagram.",
-    items: ["Buzzly Food", "Buzzly Health Care", "Buzzly Properties"],
+    items: ["Food Stories by Aravind", "Buzzly Health Care", "Buzzly Homes"],
     ms: SLIDE_MS,
     // Restaurant and hospital: free Pexels stand-ins until Buzzly's own videos arrive; the home is AI-generated
     // (a fictional house). Sources: public/media/verticals/LICENSES.md.
     photos: [
-      { src: "/media/verticals/social-restaurant.webp", video: "/media/verticals/social-restaurant.mp4", label: "Buzzly Food" },
+      { src: "/media/verticals/food-stories-by-aravind.webp", video: "/media/verticals/food-stories-by-aravind.mp4", label: "Food Stories by Aravind" },
       { src: "/media/verticals/social-hospital.webp", video: "/media/verticals/social-hospital.mp4", label: "Buzzly Health Care" },
-      { src: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4", label: "Buzzly Properties" },
+      { src: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4", label: "Buzzly Homes" },
     ] as Slide[],
   },
 ];

@@ -1,7 +1,5 @@
-import { companies, services } from "@/lib/content";
-import { engagementTiers } from "@/lib/engagements";
+import { industries } from "@/lib/industries";
 import { playbooks } from "@/data/insights";
-import { faqs } from "@/components/home/LandingSections";
 import { siteDescription, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -18,20 +16,8 @@ export function GET() {
     "",
     `> ${siteDescription} Based in Hyderabad, Telangana, India.`,
     "",
-    "Buzzly brings strategy, content production, social media and distribution under one roof, with web, AI and technology built into the workflow. It builds and runs its own sub-companies with the same approach it offers to outside brands.",
-    "",
-    "## Services",
-    ...services.map(service => `- **${service.title}:** ${service.copy}`),
-    "",
-    "## Engagement options",
-    ...engagementTiers.map(tier => `- **${tier.name}:** ${tier.summary}`),
-    `- Details: [Services](${url("/services")})`,
-    "",
-    "## Sub-companies (owned and operated by Buzzly, not clients)",
-    ...companies.map(company => `- [${company.name}](${url(`/companies/${company.slug}`)}): ${company.field}. ${company.intro}`),
-    "",
-    "## Frequently asked questions",
-    ...faqs.flatMap(item => [`### ${item.question}`, item.answer, ""]),
+    "## Our verticals",
+    ...industries.map(item => "- [" + item.name + "](" + url("/" + item.slug) + ") " + item.intro),
     "## Insights",
     ...playbooks.map(playbook => `- [${playbook.title}](${url(`/insights/${playbook.slug}`)}): ${playbook.subtitle}`),
     "",

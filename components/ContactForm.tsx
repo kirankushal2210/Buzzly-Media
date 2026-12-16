@@ -9,7 +9,7 @@ const SUCCESS_MESSAGE = "Thanks! Your message has reached Buzzly. Our team will 
 const UNAVAILABLE_MESSAGE = "We can’t receive messages right now. Please try again in a little while.";
 const SEND_FAILED_MESSAGE = "We couldn’t send your message just now. Please try again in a moment.";
 const OFFLINE_MESSAGE = "We couldn’t reach Buzzly. Please check your connection and try again.";
-const FIELD_ORDER: InquiryField[] = ["name", "email", "company", "interest", "message"];
+const FIELD_ORDER: InquiryField[] = ["name", "phone", "email", "company", "industry", "message"];
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -42,6 +42,8 @@ export function ContactForm() {
   // ?scope= (a tier's "Select This Scope") and ?audit= (the Content Engine Score diagnostic).
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const industry = formRef.current?.elements.namedItem("industry") as HTMLSelectElement | null;
+    if(industry) industry.value=params.get("industry")??"";
     const email = params.get("email");
     const input = formRef.current?.elements.namedItem("email") as HTMLInputElement | null;
     if (email && input && !input.value) input.value = email.slice(0, 200);
@@ -130,7 +132,7 @@ export function ContactForm() {
       response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...result.value, website: data.website ?? "" }),
+        body: JSON.stringify({ ...data, website: data.website ?? "" }),
       });
     } catch {
       // The request never reached the server (offline, blocked): never show the browser's raw error.
@@ -173,8 +175,8 @@ export function ContactForm() {
     : null;
 
   return (
-    <form ref={formRef} className="contact-form" onSubmit={submit} onBlur={onBlur} onChange={onChange} noValidate aria-busy={sending}>
-      <label><span className="field-label">Your name <span className="field-required" aria-hidden="true">*</span></span>
+    <form method="post" action="/api/contact" ref={formRef} className="contact-form" onSubmit={submit} onBlur={onBlur} onChange={onChange} noValidate aria-busy={sending}>
+      <label><span className="field-label">Full name <span className="field-required" aria-hidden="true">*</span></span>
         <input {...fieldProps("name")} autoComplete="name" required maxLength={100} />
         {fieldError("name")}
       </label>
@@ -182,28 +184,30 @@ export function ContactForm() {
         <input {...fieldProps("email")} type="email" inputMode="email" autoComplete="email" required maxLength={200} />
         {fieldError("email")}
       </label>
-      <label><span className="field-label">Company or brand <span className="field-optional">(optional)</span></span>
-        <input {...fieldProps("company")} autoComplete="organization" maxLength={120} />
+      <label><span className="field-label">Business name *</span>
+        <input {...fieldProps("company")} required autoComplete="organization" maxLength={120} />
         {fieldError("company")}
       </label>
-      <label><span className="field-label">What would you like to build? <span className="field-required" aria-hidden="true">*</span></span>
-        <select {...fieldProps("interest")} required defaultValue="">
-          <option value="" disabled>Select one</option>
-          <option value="media">Buzzly Media: podcasts, interviews</option>
-          <option value="social">Social media marketing (Instagram)</option>
-          <option value="partnership">Partnership</option>
-          <option value="careers">Joining the team</option>
-          <option value="other">Something else</option>
-        </select>
-        {fieldError("interest")}
+      <label><span className="field-label">Phone number *</span>
+        <input {...fieldProps("phone")} required type="tel" autoComplete="tel" maxLength={24}/>
+        {fieldError("phone")}
       </label>
-      <label><span className="field-label">Tell us more <span className="field-required" aria-hidden="true">*</span></span>
+      <label><span className="field-label">Industry *</span>
+        <select {...fieldProps("industry")} required defaultValue="">
+          <option value="" disabled>Select industry</option>
+          <option value="food">Food</option><option value="health">Healthcare</option>
+          <option value="properties">Real estate</option><option value="other">Other</option>
+        </select>
+        {fieldError("industry")}
+      </label>
+      <input type="hidden" name="interest" value="other"/>
+      <label><span className="field-label">What would you like to create? <span className="field-required" aria-hidden="true">*</span></span>
         <textarea {...fieldProps("message")} required maxLength={5000} />
         {fieldError("message")}
       </label>
       {/* Honeypot: hidden from people and assistive tech; bots fill it in. */}
       <label className="honeypot" aria-hidden="true">Leave this blank<input name="website" autoComplete="off" tabIndex={-1} /></label>
-      <button type="submit" disabled={sending} aria-disabled={sending}>{sending ? "Sending…" : "Send inquiry ↗︎"}</button>
+      <button type="submit" disabled={sending} aria-disabled={sending}>{sending ? "Sending…" : "Send enquiry ↗︎"}</button>
       {deliveryReady === false && <p className="contact-preview-note">{UNAVAILABLE_MESSAGE}</p>}
       <p ref={statusRef} tabIndex={-1} className={`contact-status${status === "sent" ? " is-success" : status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">{notice}</p>
     </form>

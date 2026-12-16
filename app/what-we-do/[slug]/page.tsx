@@ -36,8 +36,12 @@ export default async function ScenePage({ params }: { params: Promise<{ slug: st
     <Interior title={scene.label} intro={scene.intro}>
       <JsonLd data={breadcrumbs([{ name: "What we do", path: "/#what-we-do" }, { name: scene.label, path: scenePath(scene) }])} />
       <section className="company-detail-film scene-detail-photo">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 900×720 photo, the page's opening picture */}
-        <img src={scene.photo} alt="" width={900} height={720} fetchPriority="high" decoding="async" />
+        {scene.video ? (
+          <video controls playsInline preload="metadata" poster={scene.poster ?? scene.photo} src={scene.video} aria-label={scene.label} style={{ objectFit: "contain", background: "#100e0e" }} />
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element -- a fixed 900×720 photo, the page's opening picture */
+          <img src={scene.photo} alt="" width={900} height={720} fetchPriority="high" decoding="async" />
+        )}
         <span>{vertical.toUpperCase()}</span>
       </section>
       <section className="company-detail-story">

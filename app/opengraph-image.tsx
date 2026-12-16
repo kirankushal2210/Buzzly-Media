@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
-    <OgCard eyebrow="Buzzly / Company builder" title="We build brands through content." subtitle="Ours and everyone else’s." />,
+    <OgCard eyebrow="Buzzly Media" title="We build brands through content." subtitle="Ours and everyone else’s" />,
     size,
   );
 }

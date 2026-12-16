@@ -1,7 +1,7 @@
+import {approvedProjects} from "@/lib/projects";
 import type { MetadataRoute } from "next";
-import { companies } from "@/lib/content";
+import { industries } from "@/lib/industries";
 import { siteUrl } from "@/lib/site";
-import { caseStudies } from "@/lib/work";
 import { playbooks } from "@/data/insights";
 import { scenePath, scenes } from "@/lib/scenes";
 
@@ -13,13 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("", 1, "weekly"),
     ...scenes.map(scene => page(scenePath(scene), 0.8)),
+    ...approvedProjects.filter(p=>p.story).map(p=>page("/work/"+p.slug,0.8)),
     page("/work", 0.9, "weekly"),
-    ...caseStudies.map(study => page(`/work/${study.slug}`, 0.8)),
     page("/clients", 0.8),
     page("/services", 0.8),
     page("/about", 0.7),
-    page("/companies", 0.7),
-    ...companies.map(company => page(`/companies/${company.slug}`, 0.6)),
+    ...industries.map(item=>page("/"+item.slug,0.9)),
     page("/contact", 0.9),
     page("/insights", 0.7, "weekly"),
     ...playbooks.map(playbook => page(`/insights/${playbook.slug}`, 0.6)),

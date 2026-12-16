@@ -1,48 +1,21 @@
 "use client";
-
 import Link from "@/components/Link";
-import { usePathname } from "next/navigation";
-import { BuzzlyLogo } from "@/components/BuzzlyLogo";
-import { MobileNav } from "@/components/MobileNav";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { ClientPortalLink } from "@/components/ClientPortalLink";
-import { primaryNav } from "@/lib/site";
+import {BuzzlyLogo} from "@/components/BuzzlyLogo";
+import {HeaderWire} from "@/components/HeaderWire";
+import {MobileNav} from "@/components/MobileNav";
+import {ThemeToggle} from "@/components/ThemeToggle";
+import {primaryNav} from "@/lib/site";
+import {usePathname} from "next/navigation";
+import {ArrowUpRight} from "lucide-react";
 
-/** Shared header for the homepage and interior pages. */
-export function SiteHeader({ variant }: { variant: "home" | "interior" }) {
-  const pathname = usePathname();
-  const home = variant === "home";
-
-  return (
-    <header className={`wrap ${home ? "home-site-header" : "interior-site-header"}`}>
-      <nav className="leftnav" aria-label="Primary">
-        {primaryNav.map(item => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <Link key={item.href} className="navlink" href={item.href} aria-current={active ? "page" : undefined}>
-              {item.label}{item.caret && <> <span className="navcaret">⌄</span></>}
-            </Link>
-          );
-        })}
-      </nav>
-      {home ? (
-        <a className="logo buzzly-header-logo" href="#top" aria-label="Buzzly Media Home">
-          <BuzzlyLogo variant="horizontal" theme="dark" size="sm" />
-        </a>
-      ) : (
-        <Link className="logo buzzly-header-logo" href="/" aria-label="Buzzly Media Home">
-          <BuzzlyLogo variant="horizontal" theme="dark" size="sm" />
-        </Link>
-      )}
-      <div className="rightnav">
-        <ThemeToggle showLabel={false} />
-        {/* Client Login only appears inside the Clients section; Let's Connect on home scrolls to the in-page form. */}
-        <ClientPortalLink className="clientlogin">Client Login</ClientPortalLink>
-        {home
-          ? <a className="topcontact" href="#start-project">Let’s Connect ↗︎</a>
-          : <Link className="topcontact" href="/contact">Let’s Connect ↗︎</Link>}
-        <MobileNav contactHref={home ? "#start-project" : "/contact"} />
-      </div>
-    </header>
-  );
+export function SiteHeader({variant}:{variant:"home"|"interior"}){
+ const path=usePathname();
+ return <>
+  <HeaderWire variant={variant}/>
+  <header className={"v-header "+variant}>
+   <Link href="/" className="v-brand"><span aria-hidden="true"><BuzzlyLogo variant="horizontal" theme="dark" size="md"/></span><span className="sr-only">Buzzly Media home</span></Link>
+   <nav aria-label="Primary">{primaryNav.map(item=><Link key={item.href} href={item.href} aria-current={!item.href.includes("#") && path===item.href?"page":undefined}>{item.label}</Link>)}</nav>
+   <ThemeToggle showLabel={false}/><Link className="v-button" href="/contact">Feature your business <ArrowUpRight size={18} aria-hidden="true"/></Link><MobileNav contactHref="/contact"/>
+  </header>
+ </>;
 }

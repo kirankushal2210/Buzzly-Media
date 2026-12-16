@@ -30,19 +30,11 @@ export const siteUrlSource = resolvedSite.source;
 export const siteName = "Buzzly";
 export const siteTitle = "Buzzly — Building Brands Through Content";
 export const siteDescription =
-  "Buzzly is a technology-led company builder. We build brands through content—our own sub-companies and ambitious outside partners’ businesses.";
+  "Buzzly is a digital-first media company creating content and growing business brands on their own social channels.";
 
 export type NavLink = { href: string; label: string; caret?: boolean };
 
-export const primaryNav: NavLink[] = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services", caret: true },
-  { href: "/companies", label: "Our sub-companies" },
-  { href: "/clients", label: "Clients" },
-  { href: "/team", label: "Team" },
-  { href: "/careers", label: "Careers" },
-];
+export const primaryNav: NavLink[] = [{href:"/#verticals",label:"Channels"},{href:"/#why",label:"Why Buzzly"},{href:"/#what-we-do",label:"For businesses"},{href:"/#founder",label:"Founder"}];
 
 /**
  * The one response-time promise shown everywhere (contact page, footer, FAQ,

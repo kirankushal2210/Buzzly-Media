@@ -13,6 +13,9 @@ export type Scene = {
   vertical: SceneVertical;
   /** The scene's photo (900×720, sources in public/media/offerings/LICENSES.md). */
   photo: string;
+  /** Optional showcase video and poster frame for this scene. */
+  video?: string;
+  poster?: string;
   /** The contact form topic this scene's "start a project" link selects. */
   interest: "media" | "social";
   intro: string;
@@ -103,26 +106,28 @@ export const scenes: Scene[] = [
   },
   {
     slug: "buzzly-properties",
-    label: "Buzzly Properties",
+    label: "Buzzly Homes",
     vertical: "social",
     photo: "/media/offerings/properties.webp",
     interest: "social",
     intro: "Social media marketing for real estate. We run the Instagram for property businesses, so buyers can walk through a project before they visit.",
     headline: ["Every project.", "On every feed."],
-    story: "Buzzly Properties is our social media marketing for real estate. We plan, make and post the content for property businesses, from walkthrough reels to photos of every space, and grow the audience that follows them.",
+    story: "Buzzly Homes is our social media marketing for real estate. We plan, make and post the content for property businesses, from walkthrough reels to photos of every space, and grow the audience that follows them.",
     includesTitle: "What we take care of.",
     includes: instagramWork,
     cta: "Talk to us about your property",
   },
   {
     slug: "buzzly-food",
-    label: "Buzzly Food",
+    label: "Food Stories by Aravind",
     vertical: "social",
     photo: "/media/offerings/food.webp",
+    video: "/media/verticals/food-stories-by-aravind.mp4",
+    poster: "/media/verticals/food-stories-by-aravind.webp",
     interest: "social",
     intro: "Social media marketing for restaurants and cafés. We run their Instagram, so people can taste the place before they walk in.",
     headline: ["The kitchen.", "On camera."],
-    story: "Buzzly Food is our social media marketing for restaurants and cafés. We plan, make and post the content, from reels of the kitchen to photos of every plate, and grow the audience that follows them.",
+    story: "Food Stories by Aravind is our social media marketing for restaurants and cafés. We plan, make and post the content, from reels of the kitchen to photos of every plate, and grow the audience that follows them.",
     includesTitle: "What we take care of.",
     includes: instagramWork,
     cta: "Talk to us about your restaurant",
