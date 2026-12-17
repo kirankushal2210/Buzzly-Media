@@ -1,7 +1,8 @@
 @media (max-width: 899px), (pointer: coarse) and (max-height: 600px) {
   .shell { width: 100%; max-width: 100%; overflow-x: clip; }
   .shell :global(header.v-header) { box-sizing: border-box; padding-inline: 16px; gap: 8px; }
-  .shell :global(header.v-header .v-button) { font: 700 12px/1.2 "DM Sans", sans-serif; padding: 12px; min-height: 44px; transform: none; white-space: nowrap; }
+  /* Phones keep the desktop header button style (serif, tilted). */
+  .shell :global(header.v-header .v-button) { min-height: 44px; white-space: nowrap; }
   .shell :global(header.v-header .v-button svg) { width: 14px; height: 14px; }
   .shell :global(header.v-header .v-brand) { margin-right: auto; min-width: 0; }
   .hero.hero {
@@ -13,33 +14,10 @@
     overflow: hidden;
   }
   .hero > div:nth-child(2) { width: 100%; min-width: 0; }
-  .hero.hero h1 {
-    font: 700 clamp(38px, 11.5vw, 80px)/1.02 "DM Sans", sans-serif;
-    letter-spacing: -.055em;
-    overflow-wrap: normal;
-  }
-  .hero.hero em {
-    font: 500 clamp(24px, 6.5vw, 44px)/1.15 "DM Sans", sans-serif;
-    margin-top: 18px;
-    letter-spacing: -.035em;
-  }
-  .hero.hero > div:nth-child(2) > div {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    max-width: 340px;
-    margin: 32px auto 0;
-  }
-  .hero.hero > div:nth-child(2) a {
-    box-sizing: border-box;
-    justify-content: center;
-    width: 100%;
-    min-height: 48px;
-    padding: 14px 18px;
-    font: 700 15px/1.25 "DM Sans", sans-serif;
-  }
-  .hero > small { max-width: calc(100% - 88px); font: 500 11px/1.4 "DM Sans", sans-serif; }
+  /* Headline, accent line and buttons keep the desktop type and side-by-side buttons (app/v3.css). */
+  .hero.hero h1 { overflow-wrap: normal; }
+  .hero.hero > div:nth-child(2) a { min-height: 48px; }
+  .hero > small { max-width: calc(100% - 88px); }
   .hero :global(.v-poster-wall) { width: 180%; left: -40%; height: 100%; }
   .hero :global(.v-poster-column) { height: 100%; }
   .hero :global(.v-poster-group) { height: 100%; display: flex; padding: 0; }
@@ -52,8 +30,5 @@
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero.hero { padding-top: 98px; padding-bottom: 52px; }
-  .hero.hero h1 { font-size: clamp(30px, 6vw, 48px); }
-  .hero.hero em { font-size: 23px; margin-top: 10px; }
-  .hero.hero > div:nth-child(2) > div { flex-direction: row; max-width: 580px; margin-top: 20px; }
 }
 
