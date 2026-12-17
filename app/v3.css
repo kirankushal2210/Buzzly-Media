@@ -578,6 +578,7 @@ header.v-header.home { background: linear-gradient(to bottom, rgba(16,14,14,.82)
 @media(max-width:767px){
   .v-stm-header{
     flex-direction:column;
+    flex-wrap:nowrap; /* stacked on phones: wrapping here pushed the hint into a second column off-screen */
     align-items:flex-start;
     gap:8px;
   }
