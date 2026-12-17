@@ -15,10 +15,10 @@ export default function Home(){
  return <Shell home><Hero/>
  <NetworkStrip/>
  <WhatBuzzlyDoes/>
- <Positioning/>
+ <FeaturedWork/>
  <IndustryShowcases/>
  <Founder/>
- <FeaturedWork/>
+ <Positioning/>
  <Clients/>
  <WhyBuzzly/>
  <Closing/></Shell>

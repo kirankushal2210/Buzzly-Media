@@ -1,8 +1,9 @@
 import styles from "./Founder.module.css";
 
 const brands = [
+  { name: "Telugu Aromas", followers: "36.6K", handle: "telugu_aromas", avatar: "/media/clients/telugu-aromas-profile.png" },
   { name: "Pakka Telangana", followers: "50.7K", handle: "pakkka_telangana", avatar: "/media/clients/pakka-telangana.webp" },
-  { name: "Telangana Dhaba", followers: "23.9K", handle: "telanganadhaba", avatar: null },
+  { name: "Telangana Dhaba", followers: "23.9K", handle: "telanganadhaba", avatar: "/media/clients/telangana-dhaba.png" },
 ];
 
 function InstagramIcon() {
@@ -34,17 +35,15 @@ export function Founder() {
           <blockquote>
             “I grew my own restaurant brands through content. Now we build that same reach for business owners.”
           </blockquote>
-          <p>Buzzly started inside real businesses, not an agency deck. Before building Buzzly Media, Aravind built and scaled Pakka Telangana and Telangana Dhaba organically through consistent, story-led content.</p>
+          <p>Buzzly started inside real businesses, not an agency deck. Before building Buzzly Media, Aravind built and scaled Telugu Aromas, Pakka Telangana, and Telangana Dhaba organically through consistent, story-led content.</p>
           <p><strong>Aravind</strong> — Founder, Buzzly Media</p>
           <div className={styles.brands}>
             {brands.map(({ name, followers, handle, avatar }) => (
               <a key={handle} className={styles.card} href={`https://www.instagram.com/${handle}/`}
                 target="_blank" rel="noopener noreferrer">
-                <span className={styles.avatar} aria-hidden="true">
-                  {avatar ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- supplied local brand mark
-                    <img src={avatar} alt="" loading="lazy" />
-                  ) : <span>Telangana<br/>Dhaba</span>}
+                <span className={styles.avatar} data-brand={handle} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- supplied local brand mark */}
+                  <img src={avatar} alt="" loading="lazy" />
                 </span>
                 <span className={styles.profile}>
                   <strong className={styles.handle}>@{handle}<span aria-hidden="true">↗</span></strong>

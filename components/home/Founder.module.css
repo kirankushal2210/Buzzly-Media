@@ -61,11 +61,12 @@
   color: var(--muted);
 }
 
+.copy { container-type: inline-size; }
 .copy strong, .card b { color: var(--paper); font-weight: 700; }
 .brands {
   margin-top: 32px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -82,8 +83,17 @@
 
 .avatar { display: grid; place-items: center; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; background: #ead4b4; color: #954528; }
 .avatar img { display: block; width: 85%; height: 85%; object-fit: contain; }
-.avatar > span { text-align: center; font-size: 11px; line-height: 1.1; font-weight: 800; }
-.card:nth-child(2) .avatar { background: #f6f2ea; color: #9c4937; }
+.avatar[data-brand="telanganadhaba"] { background: white; }
+/* Frame the profile photo within the supplied 790 x 335 Instagram screenshot. */
+.avatar[data-brand="telugu_aromas"] { position: relative; background: #193d32; }
+.avatar[data-brand="telugu_aromas"] img {
+  position: absolute;
+  width: calc(790 / 186 * 100%);
+  height: auto;
+  max-width: none;
+  left: calc(-64 / 186 * 100%);
+  top: calc(-74 / 186 * 100%);
+}
 .profile { display: grid; gap: 5px; min-width: 0; }
 .card .handle { display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-wrap: anywhere; font-size: 15px; }
 .handle span { flex: none; font-size: 20px; }
@@ -107,6 +117,13 @@
   .layout { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
   .portrait { max-width: 420px; justify-self: center; }
 }
-@media (max-width: 560px) {
-  .brands { grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 594px) {
+  .brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .brands .card { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .card .handle { font-size: 14px; gap: 4px; }
+}
+@container (max-width: 315px) {
+  .brands .card { padding: 12px; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+  .avatar { width: 48px; height: 48px; }
+  .card .handle { font-size: 13px; gap: 4px; }
 }

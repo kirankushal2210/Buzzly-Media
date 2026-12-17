@@ -8,9 +8,10 @@ import {clientLogos} from "@/lib/clients";
 import {ArrowUpRight} from "lucide-react";
 import {approvedProjects,type Project} from "@/lib/projects";
 import type {ReactNode} from "react";
+import mobile from "./home/mobileHomepage.module.css";
 
 export function Shell({children,home=false}:{children:ReactNode;home?:boolean}){
- return <div id="top"><SiteHeader variant={home?"home":"interior"}/><main className="v3">{children}</main><HomeFooter variant="interior"/></div>
+ return <div id="top" className={mobile.shell}><SiteHeader variant={home?"home":"interior"}/><main className="v3">{children}</main><HomeFooter variant="interior"/></div>
 }
 export function Actions(){
  return <div className="v-actions"><Link className="v-button" href="/work">Explore Our Work <ArrowUpRight size={18}/></Link><Link className="v-outline" href={discovery}>Book a Discovery Call</Link></div>
@@ -57,7 +58,7 @@ export function VerticalPage({item}:{item:Industry}){
  <Link className="v-button" href={"/contact?industry="+item.slug+"#lead-form"}>Book a Discovery Call ↗</Link></div></section><Approach/><Verticals/><Closing/></Shell>
 }
 export function Hero(){
- return <section className="v-hero"><Background/>
+ return <section className={"v-hero "+mobile.hero}><Background/>
  <div className="v-story"><h1>We build brands<br/> through content.</h1><em>Ours and everyone else’s</em><Actions/></div>
  </section>
 }

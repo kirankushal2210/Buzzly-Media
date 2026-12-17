@@ -204,3 +204,72 @@
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+/* Phone canvas keeps the full landscape action visible inside a full-height stage. */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .stage {
+    box-sizing: border-box;
+    height: 100svh;
+    height: 100dvh;
+    min-height: 640px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(20px, env(safe-area-inset-left, 0px));
+  }
+  .intro {
+    position: static;
+    display: block;
+    padding: 28px 0 0;
+    transform: none;
+    opacity: 1;
+  }
+  .eyebrow { font-size: 10px; letter-spacing: .12em; }
+  .copy .headline {
+    font-size: clamp(27px, 7.7vw, 46px);
+    line-height: 1.03;
+    letter-spacing: -.045em;
+    margin-top: 10px;
+    width: auto;
+    white-space: normal;
+    transform: none;
+  }
+  .copy .subcopy { font-size: 14px; line-height: 1.45; margin-top: 12px; }
+  .tabs { max-width: 100%; margin-top: 14px; gap: 12px; }
+  .tabs .tab { min-height: 44px; font-size: 13px; }
+  .video {
+    position: static;
+    align-self: center;
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-inline: -20px;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+  .scenes {
+    box-sizing: border-box;
+    min-height: 200px;
+    padding: 12px 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .beat { display: none; border: 0; padding: 0; }
+  .beat[data-active="true"] { display: block; }
+  .beat .title { font-size: clamp(23px, 6.2vw, 30px); line-height: 1.08; }
+  .beat .summary { font-size: 14px; line-height: 1.4; margin-top: 8px; }
+  .tag { font-size: 10px; letter-spacing: .08em; }
+  .scenes .contact { min-height: 44px; box-sizing: border-box; margin: 0; font-size: 12px; padding: 12px 18px; }
+  .stage[data-caption="false"] .scenes { visibility: hidden; }
+}
+@media (max-width: 380px) {
+  .stage { min-height: 680px; }
+  .copy .subcopy { font-size: 13px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .stage { height: auto; min-height: 100svh; }
+  .video { height: auto; aspect-ratio: 16 / 9; max-height: 75svh; }
+}
+
