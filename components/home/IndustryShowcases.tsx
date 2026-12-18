@@ -46,7 +46,7 @@ function YouTubeGlyph() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor" />
-      <path d="M10 8L16 12L10 16Z" fill="#151313" />
+      <path d="M10 8L16 12L10 16Z" fill="var(--reel-ink)" />
     </svg>
   );
 }

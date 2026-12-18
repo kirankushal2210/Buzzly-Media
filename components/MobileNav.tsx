@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Dialog } from "radix-ui";
 import { BuzzlyLogo } from "@/components/BuzzlyLogo";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { primaryNav } from "@/lib/site";
 import { industries } from "@/lib/industries";
 
@@ -58,7 +58,7 @@ export function MobileNav({ contactHref }: { contactHref: string }) {
           {contactHref.startsWith("#")
             ? <a className="cta mobile-drawer-cta" href={contactHref} onClick={() => setOpen(false)}>Feature your business ↗︎</a>
             : <Link className="cta mobile-drawer-cta" href={contactHref} onClick={() => setOpen(false)}>Feature your business ↗︎</Link>}
-          <ThemeToggle />
+          <ThemeSwitch label="Dark mode" />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

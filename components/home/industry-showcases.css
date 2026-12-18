@@ -2,14 +2,17 @@
   display: grid;
   gap: clamp(20px, 2vw, 32px);
   padding: clamp(36px, 5vw, 88px) var(--edge);
-  background: #151313;
+  --reel-bg: #151313; --reel-card: #f5efdf; --reel-ink: #151313; --reel-soft: #514841; --reel-accent: #c8261e;
+  background: var(--reel-bg);
   font-family: "DM Sans", sans-serif;
 }
+[data-theme="light"] .v3 .industry-reels { --reel-bg: #f6f2ea; --reel-card: #fff; }
+[data-theme="dark"] .v3 .industry-reels { --reel-card: #221f1e; --reel-ink: #f5efdf; --reel-soft: #bbb5a9; --reel-accent: #ff5149; }
 .industry-reels article {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 38%, 420px);
-  background: #f5efdf;
-  color: #151313;
+  background: var(--reel-card);
+  color: var(--reel-ink);
   border-radius: 22px;
   overflow: hidden;
 }
@@ -27,7 +30,7 @@
 }
 .industry-script dl { margin: clamp(24px, 2.4vw, 44px) 0; }
 .industry-script dl div {
-  border-top: 1px solid #15131338;
+  border-top: 1px solid color-mix(in srgb, var(--reel-ink) 22%, transparent);
   display: grid;
   grid-template-columns: 32% 1fr;
   gap: 16px;
@@ -36,7 +39,7 @@
   line-height: 1.45;
 }
 .industry-script dt { font-weight: 700; }
-.industry-script dd { margin: 0; color: #514841; }
+.industry-script dd { margin: 0; color: var(--reel-soft); }
 .industry-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
 .industry-links :is(a, button) {
   display: inline-flex;
@@ -47,12 +50,12 @@
   font-size: 16px;
   font-weight: 700;
 }
-.industry-links .industry-primary { background: #151313; color: #f5efdf; padding: 10px 18px; border: 0; border-radius: 6px; }
+.industry-links .industry-primary { background: var(--reel-ink); color: var(--reel-card); padding: 10px 18px; border: 0; border-radius: 6px; }
 .industry-links .industry-secondary { text-decoration: underline; text-underline-offset: 5px; }
-.industry-links .industry-primary:not(:disabled):hover { background: #c8261e; }
+.industry-links .industry-primary:not(:disabled):hover { background: #c8261e; color: #fffaf0; }
 .industry-links .industry-primary:disabled { cursor: not-allowed; opacity: .65; }
-.industry-links .industry-secondary:hover { color: #c8261e; }
-.v3 .industry-links :is(a, button):focus-visible { outline-color: #c8261e; }
+.industry-links .industry-secondary:hover { color: var(--reel-accent); }
+.v3 .industry-links :is(a, button):focus-visible { outline-color: var(--reel-accent); }
 .industry-screen { position: relative; background: #100e0e; color: #f5efdf; }
 .industry-screen video, .industry-screen button {
   position: absolute;

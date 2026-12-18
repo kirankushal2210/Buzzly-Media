@@ -3,11 +3,13 @@
   grid-template-columns: 4fr 5fr;
   gap: clamp(40px, 7vw, 140px);
   padding: clamp(64px, 7vw, 136px) var(--edge);
-  background: #f5efdf;
-  color: #151313;
+  --why-bg: #f5efdf; --why-ink: #151313; --why-soft: #514841;
+  background: var(--why-bg);
+  color: var(--why-ink);
   font-family: "DM Sans", sans-serif;
   --why-accent: #b6221b;
 }
+[data-theme="dark"] .v3 .why-buzzly { --why-bg: #191817; --why-ink: #f5efdf; --why-soft: #bbb5a9; --why-accent: #ff5149; }
 .v3 .why-buzzly h2 {
   font: 700 clamp(48px, 6vw, 96px)/1 "DM Sans", sans-serif;
   letter-spacing: -.04em;
@@ -16,7 +18,7 @@
   color: var(--why-accent);
 }
 .v3 .why-buzzly p {
-  color: #514841;
+  color: var(--why-soft);
   font-size: clamp(16px, 1.25vw, 21px);
   line-height: 1.5;
   max-width: 43ch;
@@ -39,8 +41,8 @@
   text-decoration-color: var(--why-accent);
   text-underline-offset: 6px;
 }
-.why-questions { border-top: 1px solid #15131355; }
-.why-questions details { border-bottom: 1px solid #15131355; }
+.why-questions { border-top: 1px solid color-mix(in srgb, var(--why-ink) 33%, transparent); }
+.why-questions details { border-bottom: 1px solid color-mix(in srgb, var(--why-ink) 33%, transparent); }
 .why-questions summary {
   display: grid;
   grid-template-columns: 1fr 28px;

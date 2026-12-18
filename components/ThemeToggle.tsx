@@ -12,7 +12,7 @@ const DESCRIBE: Record<ThemeMode, string> = {
 };
 
 /** Applies a theme, fading colours briefly so the change never snaps. */
-function applyTheme(mode: ThemeMode, animate: boolean) {
+export function applyTheme(mode: ThemeMode, animate: boolean) {
   const root = document.documentElement;
   const theme = resolveTheme(mode);
   if (root.dataset.theme === theme && root.dataset.themeMode === mode) return;
@@ -24,7 +24,7 @@ function applyTheme(mode: ThemeMode, animate: boolean) {
   root.dataset.theme = theme;
 }
 
-function readMode(): ThemeMode {
+export function readMode(): ThemeMode {
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     return isThemeMode(stored) ? stored : "auto";

@@ -1,0 +1,37 @@
+/* Light mode for the header, ticker, hero and verticals strip. Their dark colours are fixed in app/v3.css and
+   network-strip.css; the other homepage sections carry their light/dark colours in their own stylesheets. */
+.site { display: block; }
+:global([data-theme="light"]) .site :global(:is(.v-wire.home, .v-header.home, .v-hero, .network-strip)) {
+  --cream: #171414;
+  --bg: #f6f2ea;
+  --surface: #ece6da;
+  --wire-bg: #ece6da;
+  --soft: #5e5750;
+  --line: #d6ccba;
+  --red: #c8261e;
+  --on-red: #fffaf0;
+  --logo-ink: #171414;
+  --logo-gold: #8a5e10;
+  color: var(--cream);
+}
+:global([data-theme="light"]) .site :global(.network-strip) { background: #fff; }
+:global([data-theme="light"]) .site :global(header.v-header.home) {
+  background: linear-gradient(to bottom, rgb(246 242 234 / 94%), rgb(246 242 234 / 72%));
+}
+/* Hero: the same poster wall under a cream wash instead of a dark one. */
+:global([data-theme="light"]) .site :global(:is(.v-poster-wall, .v-poster)) { background: #e4dccd; }
+:global([data-theme="light"]) .site :global(.v-back)::after {
+  background:
+    radial-gradient(ellipse at 50% 49%, rgb(246 242 234 / 95%) 0%, rgb(246 242 234 / 86%) 50%, rgb(246 242 234 / 42%) 88%),
+    linear-gradient(transparent 69%, rgb(246 242 234 / 88%));
+}
+:global([data-theme="light"]) .site :global(.v-story > em) { color: #c8261e; }
+:global([data-theme="light"]) .site :global(.v-story .v-outline) { background: rgb(246 242 234 / 78%); }
+:global([data-theme="light"]) .site :global(.v-back button) { background: rgb(246 242 234 / 82%); border-color: rgb(23 20 20 / 55%); }
+:global([data-theme="light"]) .site :global(.v-back button:hover) { background: #171414; color: #f6f2ea; }
+:global([data-theme="light"]) .site :global(.v-hero .v-actions a:focus-visible) { outline-color: #171414; }
+@media (max-width: 750px) {
+  :global([data-theme="light"]) .site :global(.v-back)::after {
+    background: linear-gradient(rgb(246 242 234 / 45%), rgb(246 242 234 / 62%) 21%, rgb(246 242 234 / 93%) 38%, rgb(246 242 234 / 92%) 66%, rgb(246 242 234 / 50%) 84%, rgb(246 242 234 / 85%));
+  }
+}

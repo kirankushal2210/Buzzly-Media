@@ -2,6 +2,7 @@
   --paper: #f6f2ea;
   --red: #e03a2e;
   --ink: #141414;
+  --frame: #191817;
   --type: "DM Sans", sans-serif;
   background: var(--ink);
   color: var(--paper);
@@ -9,6 +10,10 @@
   padding: clamp(44px, 5vw, 80px) 24px;
   overflow: clip;
 }
+
+/* Light mode. The lens stays a dark object, so the words on it keep their own light colours. */
+:global([data-theme="light"]) .section { --paper: #141414; --ink: #f6f2ea; --red: #c8261e; --frame: #ece6da; }
+:global([data-theme="light"]) .node:not([aria-pressed="true"], :focus-visible, :hover) { opacity: .62; }
 
 .header, .strip, .filters, .controls {
   display: flex;
@@ -61,7 +66,7 @@
 }
 
 .section :is(button, a):focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-.filters button { border-bottom: 2px solid transparent; color: rgb(246 242 234 / 68%); }
+.filters button { border-bottom: 2px solid transparent; color: color-mix(in srgb, var(--paper) 68%, transparent); }
 .filters button[aria-pressed="true"], .filters button:hover {
   border-color: var(--red);
   color: var(--paper);
@@ -71,8 +76,8 @@
   position: relative;
   max-width: 1440px;
   margin: 32px auto 0;
-  background: #191817;
-  border-block: 1px solid rgb(246 242 234 / 10%);
+  background: var(--frame);
+  border-block: 1px solid color-mix(in srgb, var(--paper) 10%, transparent);
   overflow: clip;
 }
 
@@ -86,7 +91,7 @@
   position: absolute;
   width: 24px;
   height: 24px;
-  border: solid rgb(246 242 234 / 16%);
+  border: solid color-mix(in srgb, var(--paper) 16%, transparent);
   border-width: 1px 0 0 1px;
 }
 .finder i:nth-child(1) { top: 0; left: 0; }
@@ -117,10 +122,10 @@
   width: calc(100% + 140px);
   max-width: none;
   height: auto;
-  stroke: rgb(246 242 234 / 6%);
+  stroke: color-mix(in srgb, var(--paper) 6%, transparent);
 }
 .inner { stroke-width: .11; }
-.outer { width: calc(100% + 420px); stroke: rgb(246 242 234 / 4%); stroke-width: .085; }
+.outer { width: calc(100% + 420px); stroke: color-mix(in srgb, var(--paper) 4%, transparent); stroke-width: .085; }
 .marker { stroke: var(--red); stroke-width: 1.5px; }
 /* Keep the index visible where the guide leaves the top and bottom edges. */
 .marker[data-pole="true"] { scale: .82; }
@@ -142,8 +147,8 @@
   user-select: none;
 }
 
-.spokes path { stroke: rgba(246,242,234,.14); stroke-width: 1; }
-.spokes circle { fill: rgba(246,242,234,.3); }
+.spokes path { stroke: color-mix(in srgb, var(--paper) 14%, transparent); stroke-width: 1; }
+.spokes circle { fill: color-mix(in srgb, var(--paper) 30%, transparent); }
 .spokes [data-active="true"] path {
   stroke: var(--red);
   stroke-width: 1.5;
@@ -221,14 +226,14 @@
 .center span {
   display: block;
   font: 700 clamp(9px, 2.63cqw, 11px)/1.2 var(--type);
-  color: var(--red);
+  color: #f0564b;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .lens .center h3 {
   margin: 1.6cqw -10%;
-  color: var(--paper);
+  color: #f6f2ea;
   font: 700 6.3cqw/.98 var(--type);
   letter-spacing: -.045em;
   transform: scaleX(.82);
@@ -237,7 +242,7 @@
 }
 
 .lens .center p {
-  color: rgba(246,242,234,.82);
+  color: rgb(246 242 234 / 82%);
   font: 500 clamp(10px, 3.05cqw, 13px)/1.25 var(--type);
   margin: 0;
   text-wrap: balance;
@@ -247,7 +252,7 @@
   display: block;
   margin: 0 auto 16px;
   min-width: 72px;
-  color: rgb(246 242 234 / 74%);
+  color: color-mix(in srgb, var(--paper) 74%, transparent);
   font-size: 13px;
 }
 .toggle:disabled { cursor: default; }
@@ -255,14 +260,14 @@
   max-width: 860px;
   margin: auto;
   padding-top: 24px;
-  border-top: 1px solid rgba(246,242,234,.12);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 12%, transparent);
 }
 .strip .details p { margin: 0; font: 500 16px/1.45 var(--type); color: var(--paper); }
 .details strong { font-size: 12px; letter-spacing: .08em; }
 .delivery { margin-top: 10px; font-size: 11px; letter-spacing: .08em; }
 .delivery::before { flex-basis: 16px; }
 .controls { flex: none; gap: 4px; }
-.controls button { width: 44px; font-size: 30px; background: #191817; }
+.controls button { width: 44px; font-size: 30px; background: var(--frame); }
 .controls a {
   margin-left: 12px;
   padding: 0 20px;

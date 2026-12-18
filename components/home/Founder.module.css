@@ -2,13 +2,16 @@
   --ink: #141414;
   --paper: #f6f2ea;
   --accent: #e03a2e;
-  --muted: rgba(246, 242, 234, .75);
+  --muted: color-mix(in srgb, var(--paper) 75%, transparent);
+  --card: #1c1b1a;
   padding: clamp(56px, 7vw, 112px) var(--edge, 5vw);
   background: var(--ink);
   color: var(--paper);
   font-family: "DM Sans", sans-serif;
   scroll-margin-top: 84px;
 }
+
+:global([data-theme="light"]) .band { --ink: #fff; --paper: #141414; --accent: #c8261e; --card: #f6f2ea; }
 
 .layout {
   max-width: 1240px;
@@ -20,8 +23,8 @@
 }
 
 .portrait, .card {
-  background: #1c1b1a;
-  border: 1px solid rgba(246, 242, 234, .14);
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
   color: var(--muted);
 }
 

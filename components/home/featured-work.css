@@ -50,10 +50,12 @@ html[data-video-playing] .bz-marquee-track {animation-play-state:paused}
 }
 .v3 .fw {
   font-family:"DM Sans",sans-serif;
-  background:radial-gradient(ellipse at right top,#351c19,transparent 48%),#100f0f;
-  color:#f5efdf;
+  --fw-glow:#351c19;--fw-bg:#100f0f;--fw-text:#f5efdf;
+  background:radial-gradient(ellipse at right top,var(--fw-glow),transparent 48%),var(--fw-bg);
+  color:var(--fw-text);
   padding-block:clamp(50px,6vw,110px) clamp(32px,4vw,80px);
 }
+[data-theme="light"] .v3 .fw {--fw-glow:#f4d9d2;--fw-bg:#fff;--fw-text:#171414}
 .fw-head,.fw-actions,.fw-actions a {display:flex;align-items:center;gap:20px}
 .fw-head {align-items:flex-end;justify-content:space-between;padding:0 var(--edge);margin-bottom:clamp(26px,3.5vw,70px)}
 .v3 .fw-head h2 {font:800 clamp(60px,8.5vw,165px)/.86 "DM Sans",sans-serif;letter-spacing:-.04em;text-transform:uppercase}

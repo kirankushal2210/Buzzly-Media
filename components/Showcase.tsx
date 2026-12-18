@@ -9,9 +9,10 @@ import {ArrowUpRight} from "lucide-react";
 import {approvedProjects,type Project} from "@/lib/projects";
 import type {ReactNode} from "react";
 import mobile from "./home/mobileHomepage.module.css";
+import theme from "./siteTheme.module.css";
 
 export function Shell({children,home=false}:{children:ReactNode;home?:boolean}){
- return <div id="top" className={mobile.shell}><SiteHeader variant={home?"home":"interior"}/><main className="v3">{children}</main><HomeFooter variant="interior"/></div>
+ return <div id="top" className={mobile.shell+" "+theme.site}><SiteHeader variant={home?"home":"interior"}/><main className="v3">{children}</main><HomeFooter variant="interior"/></div>
 }
 export function Actions(){
  return <div className="v-actions"><Link className="v-button" href="/work">Explore Our Work <ArrowUpRight size={18}/></Link><Link className="v-outline" href={discovery}>Book a Discovery Call</Link></div>

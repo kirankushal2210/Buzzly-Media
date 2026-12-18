@@ -1,0 +1,68 @@
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: 600 15px/1 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.track {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid color-mix(in srgb, var(--cream) 45%, transparent);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.track svg {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The knob slides under whichever icon is on. Light is left, dark is right. */
+.track i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cream);
+  transform: translateX(26px);
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+}
+:global([data-theme="light"]) .track i { transform: none; }
+:global([data-theme="light"]) .track svg:first-child,
+:global([data-theme="dark"]) .track svg:nth-child(2) { color: var(--bg); }
+.switch:hover .track { border-color: var(--cream); }
+.switch:focus-visible { outline: none; }
+.switch:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5px;
+  background: var(--red);
+}
+@media (max-width: 750px) {
+  .track { width: 46px; height: 26px; padding: 0 5px; }
+  .track svg { width: 13px; height: 13px; }
+  .track i { width: 20px; height: 20px; transform: translateX(20px); }
+}
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
