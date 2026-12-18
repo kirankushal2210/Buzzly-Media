@@ -32,12 +32,9 @@
   .hero.hero { padding-top: 98px; padding-bottom: 52px; }
 }
 
-/* Room for the light switch beside the logo, button and menu. Below 360px the switch is in the menu only. */
+/* Room for the light cord beside the logo, button and menu. */
 @media (max-width: 750px) {
   .shell :global(header.v-header .v-brand) { flex: none; }
   .shell :global(header.v-header .v-button) { font-size: 15.5px; padding: 10px; }
   .shell :global(header.v-header .v-button svg) { display: none; }
-}
-@media (max-width: 359px) {
-  .shell :global(header.v-header [role="switch"]) { display: none; }
 }
