@@ -41,7 +41,11 @@
 .tick span::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin: 0 20px; vertical-align: middle; }
 
 /* Header */
-.header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 0 var(--edge); }
+/* Black like the hero below it, and stays black down the page */
+.page .header {
+  --ink: #f6f2ea; --red: #ff4a3d; --on-accent: #141414; --red-hover: #ff6a5f; --logo-ink: #f6f2ea; --logo-gold: #e5a93b; --rule: rgb(246 242 234 / 14%);
+  position: sticky; top: 0; z-index: 30; background: #0c0b0b; color: var(--ink); border-bottom: 1px solid var(--rule); padding: 0 var(--edge);
+}
 .bar { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 28px; height: 72px; }
 .page .logo { display: inline-flex; flex: none; text-decoration: none; }
 .page .logo :global(.buzzly-logo-horizontal), .page .logo :global(.buzzly-logo-horizontal) div { display: flex; align-items: center; }
@@ -68,7 +72,7 @@
 .story { text-align: center; padding: clamp(56px, 8vw, 110px) var(--edge); }
 .pre {
   display: inline-block; font-size: 15px; font-weight: 600; color: var(--red); border-radius: 999px; padding: 7px 16px; margin-bottom: 28px;
-  border: 1px solid color-mix(in srgb, var(--red) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); background: rgb(var(--veil) / 85%);
 }
 .page .hero h1 { font-size: clamp(50px, 9.6vw, 140px); line-height: .95; max-width: 12ch; margin: 0 auto; letter-spacing: -.055em; }
 .page .story p { font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; margin: 30px 0 40px; }
