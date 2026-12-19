@@ -4,8 +4,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/Link";
 import { ContactForm } from "@/components/ContactForm";
 import { clientLogos } from "@/lib/clients";
-import { LENS_SERVICES } from "@/lib/ecosystem";
-import { brands, channels, lanes, questions, steps, ticker, work } from "./content";
+import { answers, channels, lanes, numbers, ticker, ways, work } from "./content";
 import s from "./v4.module.css";
 
 type Shown = { field?: string; title: string; copy?: string; poster: string; video?: string; href: string; link: string };
@@ -77,21 +76,21 @@ export function V4Home() {
             ))}
           </div>
           <div className={s.story}>
-            <span className={s.pre}>Food · Healthcare · Real estate</span>
+            <span className={s.pre}>Food · Health · Real estate · Money · Tech</span>
             <h1>Telugu’s industry media <em>network.</em></h1>
             <p lang="te">ఆరోగ్యం, ఇల్లు, ఆహారం, డబ్బు. ప్రతి పరిశ్రమకు ఒక నమ్మకమైన తెలుగు ఛానల్.</p>
             <div className={s.cta}>
-              <a className={`${s.btn} ${s.fill}`} href="#our-work">Explore Our Work</a>
-              <a className={`${s.btn} ${s.outline}`} href="#contact">Book a Discovery Call</a>
+              <a className={`${s.btn} ${s.fill}`} href="#verticals">Watch the shows</a>
+              <a className={`${s.btn} ${s.outline}`} href="#contact">Feature your business</a>
             </div>
           </div>
         </section>
 
         <section className={s.network} aria-label="Channels on the Buzzly network">
           <div className={s.wrap}>
-            <p>Where stories take shape</p>
-            {channels.map(c => <a key={c.slug} href={`#channel-${c.slug}`}><i style={{ "--c": c.mark } as CSSProperties} />{c.name}</a>)}
-            {[["Finance", "#ffd27a"], ["Tech", "#e8452c"]].map(([name, color]) => (
+            <p>The network</p>
+            {channels.map(c => <a key={c.slug} href={`#channel-${c.slug}`}><i style={{ "--c": c.mark } as CSSProperties} />{c.short}</a>)}
+            {[["Buzzly Money", "#ffd27a"], ["Buzzly Tech", "#e8452c"]].map(([name, color]) => (
               <span key={name}><i style={{ "--c": color } as CSSProperties} />{name} <small>soon</small></span>
             ))}
           </div>
@@ -99,16 +98,8 @@ export function V4Home() {
 
         <section className={`${s.band} ${s.statement}`} id="what-we-do">
           <div className={s.wrap}>
-            <h2>Content <em>ecosystem.</em></h2>
-            <ol className={s.nums}>
-              {LENS_SERVICES.map(service => (
-                <li key={service.id}>
-                  <b aria-hidden="true">{Number(service.id)}</b>
-                  <strong>{service.shortLabel.replace("\n", " ")}</strong>
-                  <span>{service.description}</span>
-                </li>
-              ))}
-            </ol>
+            <h2>Every industry. <em>One trusted Telugu channel.</em></h2>
+            <ul className={s.nums}>{numbers.map(([number, label]) => <li key={label}><b>{number}</b><span>{label}</span></li>)}</ul>
           </div>
         </section>
 
@@ -116,12 +107,12 @@ export function V4Home() {
           {channels.map(c => (
             <article className={s.channel} style={{ "--c": c.color, "--v": c.panel } as CSSProperties} id={`channel-${c.slug}`} key={c.slug}>
               <div className={s.info}>
-                <span className={s.when}>{c.field}</span>
+                <span className={s.when}>{c.when}</span>
                 <h3>{c.name}</h3>
                 <p>{c.line}</p>
-                <ul>{c.ideas.map(([format, example]) => <li key={format}><b>{format}</b><span>{example}</span></li>)}</ul>
+                <ul>{c.shows.map(([show, about]) => <li key={show}><b>{show}</b><span>{about}</span></li>)}</ul>
                 <button type="button" className={s.youtube} onClick={() => soon(c.name)}>Watch on YouTube</button>
-                <Link href={`/contact?industry=${c.slug}#lead-form`}>Request a call →</Link>
+                <Link href={`/contact?industry=${c.slug}#lead-form`}>{c.action} →</Link>
               </div>
               <button type="button" className={s.cover} aria-label={`Play ${c.name}`} aria-haspopup="dialog"
                 onClick={() => open({ field: c.badge, title: c.name, copy: c.caption, poster: c.poster, video: c.video, href: `/${c.slug}`, link: "Visit the channel" })}>
@@ -131,7 +122,7 @@ export function V4Home() {
               </button>
             </article>
           ))}
-          <div className={s.next}><h3>Next on the network</h3><span>Finance: coming soon</span><span>Tech: coming soon</span></div>
+          <div className={s.next}><h3>Next on the network</h3><span>Buzzly Money: savings, loans and taxes, explained by CAs</span><span>Buzzly Tech: gadgets, apps and careers</span></div>
         </section>
 
         <section className={s.work} id="our-work">
@@ -153,35 +144,18 @@ export function V4Home() {
         <section className={`${s.band} ${s.why}`} id="why">
           <div className={s.wrap}>
             <div className={s.reason}>
-              <h2>Why Buzzly?</h2>
-              <p>People have questions long before they call you. We turn those questions into shows you host on your own channels.</p>
-              <p>We film, edit and publish each episode. When viewers come back for the next one, they come back to you.</p>
-              <Link href="/about">More about Buzzly</Link>
+              <h2>Real experts. Real answers. In Telugu.</h2>
+              <p>Doctors, builders, chefs and CAs explain what matters before you decide: which hospital, which flat, where to put your money.</p>
             </div>
-            <div className={s.answers}>
-              {questions.map(([field, question, answer]) => (
-                <details key={field}>
-                  <summary><b>{field}</b><strong>{question}</strong></summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
+            <div className={s.answers}>{answers.map(([field, answer]) => <div key={field}><b>{field}</b><strong>{answer}</strong></div>)}</div>
           </div>
         </section>
 
         <section className={`${s.band} ${s.business}`} id="business">
           <div className={s.wrap}>
-            <h2>Your business becomes something <em>people follow.</em></h2>
-            <p className={s.lead}>Buzzly develops recurring content around your expertise, then produces, publishes, and manages it on your business’s own social channels.</p>
-            <div className={s.ways}>
-              {steps.map(step => (
-                <div key={step.title}>
-                  <h3>{step.title}</h3>
-                  <p>{step.copy}</p>
-                  <ul>{step.items.map(item => <li key={item}>{item}</li>)}</ul>
-                </div>
-              ))}
-            </div>
+            <h2>Reach people <em>at the moment they decide.</em></h2>
+            <p className={s.lead}>Someone watching a site visit is about to buy a flat. Someone watching a doctor explain knee pain is about to choose a hospital. Hospitals, builders and brands reach them right at that moment.</p>
+            <div className={s.ways}>{ways.map(([title, copy]) => <div key={title}><h3>{title}</h3><p>{copy}</p></div>)}</div>
           </div>
         </section>
 
@@ -191,16 +165,9 @@ export function V4Home() {
               <img src="/media/founder/WhatsApp%20Image%202026-12-15%20at%204.35.14%20PM.jpeg" alt="Aravind, founder of Buzzly Media, speaking into a microphone" loading="lazy" />
             </div>
             <div>
-              <blockquote>“I grew my own restaurant brands through content. Now we build that same reach for business owners.”</blockquote>
-              <p>Buzzly started inside real businesses, not an agency deck. Before building Buzzly Media, Aravind built and scaled Telugu Aromas, Pakka Telangana, and Telangana Dhaba organically through consistent, story-led content.</p>
+              <blockquote>“I grew my restaurant brand through content. Now every Telugu expert gets that same reach.”</blockquote>
+              <p>Buzzly started inside a successful restaurant brand. Food Stories by Aravind is the network’s first program, and the proof that the playbook works.</p>
               <cite>Aravind, Founder, Buzzly Media</cite>
-              <div className={s.handles}>
-                {brands.map(b => (
-                  <a key={b.handle} href={`https://www.instagram.com/${b.handle}/`} target="_blank" rel="noopener noreferrer">
-                    <b>{b.followers}</b><span>followers on Instagram</span><strong>{b.name}</strong>
-                  </a>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -215,8 +182,9 @@ export function V4Home() {
         <section className={`${s.band} ${s.contact}`} id="contact">
           <div className={s.wrap}>
             <div>
-              <h2>Let’s build your brand.</h2>
-              <p className={s.lead}>Tell us about your business. Our team will follow up to discuss your channels and what you’d like to create.</p>
+              <h2>Put your business in front of people about to decide.</h2>
+              <p className={s.lead}>Hospitals, clinics, builders, restaurants and brands: tell us about your business, and we’ll come back with a plan within two working days.</p>
+              <p className={s.office}><span>Office</span>Hyderabad</p>
             </div>
             <div className={s.form}>
               <ContactForm />
@@ -229,8 +197,9 @@ export function V4Home() {
       <div className={s.footer} role="contentinfo">
         <div className={s.wrap}>
           <Logo />
-          <span>A digital-first media company in Hyderabad.</span>
+          <span>Telugu’s industry media network · Hyderabad</span>
           <nav aria-label="Footer">
+            <a href="#verticals">Channels</a><a href="#business">For businesses</a><a href="#contact">Contact</a>
             <Link href="/about">About</Link><Link href="/insights">Insights</Link><Link href="/careers">Careers</Link>
             <Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link>
           </nav>

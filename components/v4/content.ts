@@ -1,9 +1,11 @@
-/** V4 text and media. The words come from the V3 homepage sections; nothing here is new copy or a new claim. */
+/** V4 text and media. The words are the owner's reference page ("Buzzly Media website.html"), word for word;
+    the posters, films and the Work list are Buzzly's own. */
 export const ticker = [
-  "Kompally Health Guide and Kompally Real Estate: local pages opening",
-  "Next on the network: Buzzly Money and Buzzly Tech",
   "Food Stories by Aravind: January 2027",
   "Buzzly Health goes live 1 February 2027",
+  "Buzzly Homes goes live 1 February 2027",
+  "Kompally Health Guide and Kompally Real Estate: local pages opening",
+  "Next on the network: Buzzly Money and Buzzly Tech",
 ];
 
 /** Client posters behind the headline (public/media/hero-posters). */
@@ -17,34 +19,46 @@ const wall = ([
 ] as const).map(([name, width, height]) => ({ src: `/media/hero-posters/${name}.JPG`, ratio: width / height }));
 export const lanes = [wall, [...wall].reverse(), [...wall.slice(5), ...wall.slice(0, 5)]];
 
+export const numbers = [
+  ["3", "industry channels at launch"],
+  ["24", "programs planned for health and real estate"],
+  ["3", "layers: main, AI daily and local"],
+  ["1 Feb", "2027: Health and Homes go live"],
+];
+
 export const channels = [
   {
-    slug: "food", name: "Food Stories by Aravind", field: "Food & hospitality", mark: "#f2b23a", color: "#f2b23a", panel: "#1b0829",
-    line: "Give diners a reason to visit before they’ve even seen the menu.",
-    ideas: [
-      ["Kitchen films", "Follow a signature dish from the morning market to the first order."],
-      ["Chef interviews", "Meet the person behind the recipe and hear how it made the menu."],
+    slug: "food", name: "Food Stories by Aravind", short: "Food Stories", when: "January 2027", mark: "#f2b23a", color: "#f2b23a", panel: "#1b0829",
+    line: "The business stories behind food.",
+    shows: [
+      ["Food Stories", "Restaurant founders, kitchens and openings"],
+      ["Doctor’s Plate", "Aravind cooks with a nutritionist"],
     ],
+    action: "Feature your restaurant",
     caption: "Inside Hyderabad kitchens, plates, and local food culture.", badge: "Illustrative footage",
     poster: "/media/verticals/food-stories-by-aravind.webp", video: "/media/verticals/food-stories-by-aravind.mp4",
   },
   {
-    slug: "health", name: "Buzzly Health", field: "Healthcare", mark: "#2fb3a6", color: "#8fe0d5", panel: "#0f6b63",
-    line: "Turn the questions patients bring to your clinic into a series they can follow.",
-    ideas: [
-      ["Street interviews", "Ask people in a park what they’ve always wanted to ask a surgeon."],
-      ["Doctor Q&As", "Bring those questions to a specialist and film one answer per reel."],
+    slug: "health", name: "Buzzly Health", short: "Buzzly Health", when: "1 February 2027", mark: "#2fb3a6", color: "#8fe0d5", panel: "#0f6b63",
+    line: "Everything about health, under one roof.",
+    shows: [
+      ["The Doctor Next Door", "A local specialist, one condition, weekly"],
+      ["60-Second Doctor", "One question, one clear answer, daily"],
+      ["Myth or Fact", "A viral forward, checked by a doctor"],
     ],
+    action: "Feature your clinic",
     caption: "Clear conversations turning everyday patient questions into short episodes.", badge: "Illustrative footage",
     poster: "/media/verticals/social-hospital.webp", video: "/media/verticals/WhatsApp Video 2026-12-15 at 4.04.49 PM.mp4",
   },
   {
-    slug: "properties", name: "Buzzly Homes", field: "Real estate", mark: "#4d6bff", color: "#b9c8ff", panel: "#2a3fbf",
-    line: "Help buyers picture an ordinary day in a home they haven’t visited yet.",
-    ideas: [
-      ["Home tours", "Walk through a flat with an agent as the afternoon light moves from room to room."],
-      ["Neighbourhood walks", "Time the walk from the front door to the nearest market."],
+    slug: "properties", name: "Buzzly Homes", short: "Buzzly Homes", when: "1 February 2027", mark: "#4d6bff", color: "#b9c8ff", panel: "#2a3fbf",
+    line: "Everything about real estate, under one roof.",
+    shows: [
+      ["Site Visit", "One project walked through, weekly"],
+      ["Locality Report Card", "Schools, water, traffic and prices, scored"],
+      ["Document Doctor", "A property lawyer on RERA and title checks"],
     ],
+    action: "Feature your project",
     caption: "AI concept walkthroughs showing the home, light, and neighbourhood.", badge: "AI concept footage",
     poster: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4",
   },
@@ -63,29 +77,16 @@ export const work = [
   ["Health", "Obesity in Hyderabad", "bd7ea49a-ff41-4487-a03c-8f0b0aeba36b.JPG"],
 ].map(([field, title, file]) => ({ field, title, poster: `/media/work-posters/${file}` }));
 
-export const questions = [
-  ["Food", "What should I order on my first visit?", "Your chef picks a dish for a first-time guest. Viewers tell us what they like in the comments, and the chef picks the next dish for one of them."],
-  ["Health", "What happens at my first appointment?", "Your doctor walks viewers through a first visit in an empty clinic. Each follow-up reel answers a question patients often ask before they arrive."],
-  ["Properties", "How loud is this street at rush hour?", "An agent films from the same balcony at breakfast and again at rush hour. Buyers hear the difference and suggest where to film next."],
+export const answers = [
+  ["Health", "Doctors explain conditions, costs and common myths"],
+  ["Home", "Site visits, locality reports and legal checks"],
+  ["Food", "The founders and kitchens behind great food businesses"],
+  ["Money", "CAs explain savings, loans and taxes"],
 ];
 
-export const steps = [
-  {
-    title: "What you know", copy: "Your expertise and the questions customers bring to you.",
-    items: ["Founder discovery sessions", "Audience objection & topic research", "Structured episode scripts and hooks"],
-  },
-  {
-    title: "A reason to return", copy: "Recognizable series that give people a reason to watch again.",
-    items: ["On-site shoots, podcasts, and founder interviews", "Live brand events and documentary short films", "Editing, sound design, captions, and vertical cuts"],
-  },
-  {
-    title: "An audience you keep", copy: "Published on your handles, where the relationship keeps growing.",
-    items: ["Managed publishing schedule on your own handles", "Audience feedback looped into future scripts", "Direct route from discovery to real inquiries"],
-  },
-];
-
-export const brands = [
-  { name: "Telugu Aromas", followers: "36.6K", handle: "telugu_aromas" },
-  { name: "Pakka Telangana", followers: "50.7K", handle: "pakkka_telangana" },
-  { name: "Telangana Dhaba", followers: "23.9K", handle: "telanganadhaba" },
+export const ways = [
+  ["Get featured", "Your hospital, project or restaurant on a Buzzly program."],
+  ["Sponsor a series", "Your name on a show: health camps, locality reports, food series."],
+  ["Build your personal brand", "Doctors, builders and founders become trusted faces with their own channels."],
+  ["We run your channels", "Strategy, shoots, editing, posting and monthly reports."],
 ];
