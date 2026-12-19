@@ -13,7 +13,7 @@ const MAX_SWAY = 24; // degrees
  * The light changes once per pull, as the cord passes CLICK_AT. A tap, Enter or Space pulls it automatically.
  * Motion is written straight to the DOM in requestAnimationFrame, so React does not re-render while it moves.
  */
-export function ThemeCord() {
+export function ThemeCord({ className = "" }: { className?: string }) {
   const theme = useSiteTheme();
   const cord = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLElement>(null);
@@ -107,7 +107,7 @@ export function ThemeCord() {
   }
 
   return (
-    <span className={s.slot}>
+    <span className={`${s.slot} ${className}`.trim()}>
       <span ref={cord} className={s.cord}>
         <i ref={line} className={s.line} aria-hidden="true" />
         <button ref={knob} type="button" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" title="Pull to switch between light and dark"
