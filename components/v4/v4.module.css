@@ -2,6 +2,7 @@
    spacing and motion. Only the content differs. Names in brackets are the reference's own class names.
    Always dark: the site's light/dark setting does not apply here. */
 @font-face { font-family: "Anek Telugu"; src: url("/fonts/anek-telugu-latin.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Anek Telugu"; src: url("/fonts/anek-telugu-telugu.woff2") format("woff2"); font-weight: 600 800; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 .page {

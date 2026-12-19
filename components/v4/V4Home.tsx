@@ -78,8 +78,8 @@ export function V4Home() {
           </div>
           <div className={s.story}>
             <span className={s.pre}>Food · Healthcare · Real estate</span>
-            <h1>We build brands through <em>content.</em></h1>
-            <p>Ours and everyone else’s</p>
+            <h1>Telugu’s industry media <em>network.</em></h1>
+            <p lang="te">ఆరోగ్యం, ఇల్లు, ఆహారం, డబ్బు. ప్రతి పరిశ్రమకు ఒక నమ్మకమైన తెలుగు ఛానల్.</p>
             <div className={s.cta}>
               <a className={`${s.btn} ${s.fill}`} href="#our-work">Explore Our Work</a>
               <a className={`${s.btn} ${s.outline}`} href="#contact">Book a Discovery Call</a>
