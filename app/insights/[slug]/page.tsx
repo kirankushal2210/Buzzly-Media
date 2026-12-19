@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { InsightCta } from "@/components/InsightCta";
-import { InteriorFooter } from "@/components/Interior";
-import { InteriorHeader } from "@/components/InteriorHeader";
+import { InnerShell } from "@/components/v4/Chrome";
 import { Badge, Button, SurfaceCard } from "@/components/ui/core";
 import { formatPlaybookDate, playbookBySlug, playbooks } from "@/data/insights";
 import { tierBySlug } from "@/lib/engagements";
@@ -34,10 +33,9 @@ export default async function PlaybookPage({ params }: { params: Promise<{ slug:
   const others = playbooks.filter(item => item.slug !== slug);
 
   return (
-    <div className="interior">
-      <InteriorHeader />
+    <InnerShell>
       <JsonLd data={[article(playbook), breadcrumbs([{ name: "Insights", path: "/insights" }, { name: playbook.title, path: `/insights/${playbook.slug}` }])]} />
-      <main id="top" className="playbook">
+      <main className="interior playbook">
         <article className="playbook-column">
           <Link href="/insights" className="playbook-back">← All Playbooks</Link>
           <div className="playbook-meta">
@@ -80,7 +78,6 @@ export default async function PlaybookPage({ params }: { params: Promise<{ slug:
           </nav>
         </article>
       </main>
-      <InteriorFooter />
-    </div>
+    </InnerShell>
   );
 }

@@ -58,7 +58,7 @@ export default async function ScenePage({ params }: { params: Promise<{ slug: st
           </ul>
           <p>
             <Link href={`/contact?interest=${scene.interest}#lead-form`}>{scene.cta} ↗︎</Link>
-            <Link href={`/#vertical-${scene.vertical}`}>See {vertical} on the homepage ↗︎</Link>
+            <Link href="/#verticals">See {vertical} on the homepage ↗︎</Link>
           </p>
         </div>
       </section>

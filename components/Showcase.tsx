@@ -7,12 +7,15 @@ import {discovery,mediaPath,type Industry} from "@/lib/industries";
 import {clientLogos} from "@/lib/clients";
 import {ArrowUpRight} from "lucide-react";
 import {approvedProjects,type Project} from "@/lib/projects";
+import {InnerShell} from "@/components/v4/Chrome";
 import type {ReactNode} from "react";
 import mobile from "./home/mobileHomepage.module.css";
 import theme from "./siteTheme.module.css";
 
+/** `home` is the previous homepage (/v3), which keeps its own header, footer and colours. */
 export function Shell({children,home=false}:{children:ReactNode;home?:boolean}){
- return <div id="top" className={mobile.shell+" "+theme.site}><SiteHeader variant={home?"home":"interior"}/><main className="v3">{children}</main><HomeFooter variant="interior"/></div>
+ if(!home) return <InnerShell><main className="v3">{children}</main></InnerShell>;
+ return <div id="top" className={mobile.shell+" "+theme.site}><SiteHeader variant="home"/><main className="v3">{children}</main><HomeFooter variant="interior"/></div>
 }
 export function Actions(){
  return <div className="v-actions"><Link className="v-button" href="/work">Explore Our Work <ArrowUpRight size={18}/></Link><Link className="v-outline" href={discovery}>Book a Discovery Call</Link></div>

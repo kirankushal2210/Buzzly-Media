@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "@/components/Link";
+import { InnerShell } from "@/components/v4/Chrome";
 
 /** Catches runtime errors below the root layout, so one broken section never takes down the site. */
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -10,8 +11,8 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <div className="interior">
-      <main id="top" className="status-page" role="alert">
+    <InnerShell>
+      <main className="interior status-page" role="alert">
         <h1>We dropped<br /><em>the reel.</em></h1>
         <p className="status-page-copy">Something went wrong while loading this page. Try again, or head back home.</p>
         {error.digest && <p className="status-page-ref">Reference: {error.digest}</p>}
@@ -20,6 +21,6 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           <Link className="outlinecta" href="/">Return Home</Link>
         </div>
       </main>
-    </div>
+    </InnerShell>
   );
 }

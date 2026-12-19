@@ -4,28 +4,11 @@ import { useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/Link";
 import { ContactForm } from "@/components/ContactForm";
 import { clientLogos } from "@/lib/clients";
-import { answers, channels, lanes, numbers, ticker, ways, work } from "./content";
+import { SiteFooter, TopBar } from "./Chrome";
+import { answers, channels, lanes, numbers, ways, work } from "./content";
 import s from "./v4.module.css";
 
 type Shown = { field?: string; title: string; copy?: string; poster: string; video?: string; href: string; link: string };
-
-const nav = [["#verticals", "Channels"], ["#why", "Why Buzzly"], ["#business", "For businesses"], ["#founder", "Founder"]];
-
-/** The reference page's logo lockup: gold hexagon mark, "buzzly" in white, "media" in gold. */
-function Logo() {
-  return (
-    <a className={s.logo} href="#top" aria-label="Buzzly Media, back to top">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <defs><linearGradient id="v4-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd98a" /><stop offset="1" stopColor="#e09a1f" /></linearGradient></defs>
-        <path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" fill="url(#v4-gold)" />
-        <rect x="12" y="10" width="4.6" height="20" rx="2.3" fill="#1b0829" />
-        <circle cx="22.3" cy="23.2" r="6.8" fill="#1b0829" />
-        <path d="M20.6 20.1l5 3.1-5 3.1z" fill="#f2b23a" />
-      </svg>
-      <span><b>buzzly</b><small>media</small></span>
-    </a>
-  );
-}
 
 /* eslint-disable @next/next/no-img-element -- supplied local artwork, sized in CSS */
 export function V4Home() {
@@ -47,19 +30,7 @@ export function V4Home() {
 
   return (
     <div className={s.page} id="top">
-      <div className={s.tick} aria-hidden="true">
-        <div>{[...ticker, ...ticker, ...ticker, ...ticker].map((item, i) => <span key={i}>{item}</span>)}</div>
-      </div>
-
-      <div className={s.header} role="banner">
-        <div className={s.wrap}>
-          <Logo />
-          <nav aria-label="Primary">
-            {nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-            <a className={`${s.btn} ${s.fill}`} href="#contact">Feature your business</a>
-          </nav>
-        </div>
-      </div>
+      <TopBar home />
 
       <main>
         <section className={s.hero}>
@@ -194,17 +165,7 @@ export function V4Home() {
         </section>
       </main>
 
-      <div className={s.footer} role="contentinfo">
-        <div className={s.wrap}>
-          <Logo />
-          <span>Telugu’s industry media network · Hyderabad</span>
-          <nav aria-label="Footer">
-            <a href="#verticals">Channels</a><a href="#business">For businesses</a><a href="#contact">Contact</a>
-            <Link href="/about">About</Link><Link href="/insights">Insights</Link><Link href="/careers">Careers</Link>
-            <Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link>
-          </nav>
-        </div>
-      </div>
+      <SiteFooter home />
 
       <div className={s.toast} role="status" data-on={toast.on}>{toast.text}</div>
 

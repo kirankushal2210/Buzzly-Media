@@ -73,7 +73,7 @@ const structuredData = {
   ],
 };
 
-const fonts = ["dm-sans-latin", "instrument-serif-latin", "instrument-serif-italic-latin"];
+const fonts = ["anek-telugu-latin", "inter-latin"];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // One preload hint per critical font (React dedupes these; <link> tags were emitted twice).
@@ -81,6 +81,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en" suppressHydrationWarning><head>
     {/* Picks light or dark before first paint (Auto: dark 6 PM–6 AM on the visitor's clock). */}
     <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+    {/* Only the previous homepage, the portal and admin still follow light/dark; every other page is dark by design. */}
+    <script dangerouslySetInnerHTML={{ __html: "if(!/^\\/(v3|portal|admin)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme='dark'" }} />
     <script dangerouslySetInnerHTML={{ __html: "(function(){try{if('scrollRestoration' in history){history.scrollRestoration='manual';}if(!window.location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}}catch(e){}})();" }} />
     {/* Enables scroll-reveal styles only when JavaScript runs; content stays visible otherwise. */}
     <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
