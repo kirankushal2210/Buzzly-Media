@@ -11,7 +11,7 @@ import s from "./v4.module.css";
 
 type Shown = { field: string; title: string; copy?: string; poster: string; video?: string; href?: string };
 
-const nav = [["#channels", "Channels"], ["#why", "Why Buzzly"], ["#business", "For businesses"], ["#founder", "Founder"]];
+const nav = [["#verticals", "Channels"], ["#why", "Why Buzzly"], ["#business", "For businesses"], ["#founder", "Founder"]];
 
 /* eslint-disable @next/next/no-img-element -- supplied local artwork, sized in CSS */
 export function V4Home() {
@@ -90,7 +90,7 @@ export function V4Home() {
           </div>
         </section>
 
-        <section className={s.channels} id="channels" aria-label="Our verticals">
+        <section className={s.channels} id="verticals" aria-label="Our verticals">
           {channels.map(c => (
             <article className={s.channel} data-tone={c.tone} id={`channel-${c.slug}`} key={c.slug}>
               <div className={s.info}>
