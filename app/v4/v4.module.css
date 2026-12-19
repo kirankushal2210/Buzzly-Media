@@ -2,7 +2,7 @@
    light/dark setting does not apply here. --contrast-* is the one dark band, as the cream band is in the reference. */
 .page {
   --bg: #fff; --soft-bg: #f6f2ea; --cream: #141414; --ink: #141414; --mute: #5b5650; --rule: rgb(20 20 20 / 13%);
-  --red: #d22f24; --red-hover: #b3261c; --on-accent: #fff; --card: #f6f2ea; --field-bg: #fff; --glow: #f9dcd5; --veil: 255 255 255;
+  --red: #d22f24; --red-hover: #b3261c; --on-accent: #fff; --card: #f6f2ea; --field-bg: #fff; --veil: 255 255 255;
   --contrast-bg: #191817; --contrast-ink: #f6f2ea; --contrast-mute: #c4beb4; --contrast-card: #2a2726; --contrast-red: #ff6a5f;
   --logo-ink: #141414; --logo-gold: #8a5e10;
   --soft: #5b5650; --error: #b3261e; --edge: max(5vw, 16px);
@@ -51,18 +51,19 @@
 .nav a:hover { color: var(--red); }
 .page .bar .btn { min-height: 44px; padding: 0 20px; font-size: 15px; white-space: nowrap; }
 
-/* Hero */
-.hero {
+/* Hero: always black, so the posters behind the headline show in full colour */
+.page .hero {
+  --ink: #f6f2ea; --red: #ff4a3d; --on-accent: #141414; --red-hover: #ff6a5f; --veil: 12 11 11; color: var(--ink);
   position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: calc(100svh - 108px);
-  background: radial-gradient(90% 70% at 50% 0%, var(--glow) 0%, var(--bg) 70%);
+  background: #0c0b0b;
 }
-.wall { position: absolute; inset: 0; z-index: -2; display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: .62; transform: rotate(-6deg) scale(1.15); }
+.wall { position: absolute; inset: 0; z-index: -2; display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: .85; transform: rotate(-6deg) scale(1.15); }
 .lane { display: flex; width: max-content; animation: drift 120s linear infinite; }
 .lane:nth-child(2) { animation-direction: reverse; animation-duration: 145s; }
 .lane img { height: 260px; width: auto; max-width: none; flex: none; margin-right: 18px; object-fit: cover; border-radius: 18px; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(62% 58% at 50% 50%, rgb(var(--veil) / 96%), rgb(var(--veil) / 82%) 62%, rgb(var(--veil) / 12%));
+  background: radial-gradient(58% 56% at 50% 50%, rgb(var(--veil) / 90%), rgb(var(--veil) / 74%) 55%, rgb(var(--veil) / 18%));
 }
 .story { text-align: center; padding: clamp(56px, 8vw, 110px) var(--edge); }
 .pre {
@@ -265,7 +266,7 @@
   .bar .logo { zoom: .82; }
   .lane img { height: 200px; margin-right: 12px; border-radius: 14px; }
   .wall { gap: 12px; }
-  .hero::after { background: radial-gradient(130% 46% at 50% 50%, rgb(var(--veil) / 96%), rgb(var(--veil) / 86%) 62%, rgb(var(--veil) / 15%)); }
+  .hero::after { background: radial-gradient(130% 42% at 50% 50%, rgb(var(--veil) / 90%), rgb(var(--veil) / 76%) 60%, rgb(var(--veil) / 18%)); }
   .page .hero h1 { font-size: clamp(46px, 14.4vw, 72px); }
   .channel li { grid-template-columns: 1fr; gap: 2px; }
   .network .wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
