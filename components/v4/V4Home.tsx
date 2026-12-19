@@ -1,17 +1,32 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/Link";
-import { BuzzlyLogo } from "@/components/BuzzlyLogo";
 import { ContactForm } from "@/components/ContactForm";
 import { clientLogos } from "@/lib/clients";
 import { LENS_SERVICES } from "@/lib/ecosystem";
 import { brands, channels, lanes, questions, steps, ticker, work } from "./content";
 import s from "./v4.module.css";
 
-type Shown = { field: string; title: string; copy?: string; poster: string; video?: string; href?: string };
+type Shown = { field?: string; title: string; copy?: string; poster: string; video?: string; href: string; link: string };
 
 const nav = [["#verticals", "Channels"], ["#why", "Why Buzzly"], ["#business", "For businesses"], ["#founder", "Founder"]];
+
+/** The reference page's logo lockup: gold hexagon mark, "buzzly" in white, "media" in gold. */
+function Logo() {
+  return (
+    <a className={s.logo} href="#top" aria-label="Buzzly Media, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="v4-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd98a" /><stop offset="1" stopColor="#e09a1f" /></linearGradient></defs>
+        <path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" fill="url(#v4-gold)" />
+        <rect x="12" y="10" width="4.6" height="20" rx="2.3" fill="#1b0829" />
+        <circle cx="22.3" cy="23.2" r="6.8" fill="#1b0829" />
+        <path d="M20.6 20.1l5 3.1-5 3.1z" fill="#f2b23a" />
+      </svg>
+      <span><b>buzzly</b><small>media</small></span>
+    </a>
+  );
+}
 
 /* eslint-disable @next/next/no-img-element -- supplied local artwork, sized in CSS */
 export function V4Home() {
@@ -38,20 +53,25 @@ export function V4Home() {
       </div>
 
       <div className={s.header} role="banner">
-        <div className={s.bar}>
-          <a className={s.logo} href="#top" aria-label="Buzzly Media, back to top"><BuzzlyLogo variant="horizontal" size="md" /></a>
-          <nav className={s.nav} aria-label="Primary">{nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
-          <a className={`${s.btn} ${s.fill}`} href="#contact">Feature your business</a>
+        <div className={s.wrap}>
+          <Logo />
+          <nav aria-label="Primary">
+            {nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+            <a className={`${s.btn} ${s.fill}`} href="#contact">Feature your business</a>
+          </nav>
         </div>
       </div>
 
       <main>
         <section className={s.hero}>
+          {/* Mouse extra: the same kind of posters are in the Work row for keyboard and screen readers. */}
           <div className={s.wall} aria-hidden="true">
             {lanes.map((lane, i) => (
               <div className={s.lane} key={i}>
                 {[...lane, ...lane].map((poster, j) => (
-                  <img key={j} src={poster.src} alt="" style={{ aspectRatio: poster.ratio }} draggable={false} />
+                  <button type="button" key={j} tabIndex={-1} onClick={() => open({ title: "Work", poster: poster.src, href: "/work", link: "View all work" })}>
+                    <img src={poster.src} alt="" draggable={false} />
+                  </button>
                 ))}
               </div>
             ))}
@@ -70,12 +90,14 @@ export function V4Home() {
         <section className={s.network} aria-label="Channels on the Buzzly network">
           <div className={s.wrap}>
             <p>Where stories take shape</p>
-            {channels.map(c => <a key={c.slug} href={`#channel-${c.slug}`}><i />{c.name}</a>)}
-            {["Finance", "Tech"].map(name => <span key={name}><i />{name} <small>Coming soon</small></span>)}
+            {channels.map(c => <a key={c.slug} href={`#channel-${c.slug}`}><i style={{ "--c": c.mark } as CSSProperties} />{c.name}</a>)}
+            {[["Finance", "#ffd27a"], ["Tech", "#e8452c"]].map(([name, color]) => (
+              <span key={name}><i style={{ "--c": color } as CSSProperties} />{name} <small>soon</small></span>
+            ))}
           </div>
         </section>
 
-        <section className={s.band} id="what-we-do">
+        <section className={`${s.band} ${s.statement}`} id="what-we-do">
           <div className={s.wrap}>
             <h2>Content <em>ecosystem.</em></h2>
             <ol className={s.nums}>
@@ -92,34 +114,34 @@ export function V4Home() {
 
         <section className={s.channels} id="verticals" aria-label="Our verticals">
           {channels.map(c => (
-            <article className={s.channel} data-tone={c.tone} id={`channel-${c.slug}`} key={c.slug}>
+            <article className={s.channel} style={{ "--c": c.color, "--v": c.panel } as CSSProperties} id={`channel-${c.slug}`} key={c.slug}>
               <div className={s.info}>
                 <span className={s.when}>{c.field}</span>
                 <h3>{c.name}</h3>
                 <p>{c.line}</p>
                 <ul>{c.ideas.map(([format, example]) => <li key={format}><b>{format}</b><span>{example}</span></li>)}</ul>
                 <button type="button" className={s.youtube} onClick={() => soon(c.name)}>Watch on YouTube</button>
-                <Link href={`/contact?industry=${c.slug}#lead-form`}>Request a call <span aria-hidden="true">→</span></Link>
+                <Link href={`/contact?industry=${c.slug}#lead-form`}>Request a call →</Link>
               </div>
               <button type="button" className={s.cover} aria-label={`Play ${c.name}`} aria-haspopup="dialog"
-                onClick={() => open({ field: c.badge, title: c.name, copy: c.caption, poster: c.poster, video: c.video, href: `/${c.slug}` })}>
+                onClick={() => open({ field: c.badge, title: c.name, copy: c.caption, poster: c.poster, video: c.video, href: `/${c.slug}`, link: "Visit the channel" })}>
                 <img src={c.poster} alt="" loading="lazy" />
                 <small>{c.badge}</small>
                 <span className={s.play} />
               </button>
             </article>
           ))}
-          <div className={s.next}><h3>Next on the network</h3><span>Finance</span><span>Tech</span><small>Coming soon</small></div>
+          <div className={s.next}><h3>Next on the network</h3><span>Finance: coming soon</span><span>Tech: coming soon</span></div>
         </section>
 
         <section className={s.work} id="our-work">
           <div className={s.workhead}>
             <h2>Work</h2>
-            <Link href="/work">View all work <span aria-hidden="true">→</span></Link>
+            <Link href="/work">View all work →</Link>
           </div>
           <div className={s.rail} tabIndex={0} role="group" aria-label="Work posters, scroll sideways">
             {work.map(item => (
-              <button type="button" key={item.poster} aria-label={`Open ${item.title}`} aria-haspopup="dialog" onClick={() => open(item)}>
+              <button type="button" key={item.poster} aria-label={`Open ${item.title}`} aria-haspopup="dialog" onClick={() => open({ ...item, href: "/work", link: "View all work" })}>
                 <img src={item.poster} alt="" loading="lazy" />
                 <i>{item.field}</i>
                 <b>{item.title}</b>
@@ -137,8 +159,8 @@ export function V4Home() {
               <Link href="/about">More about Buzzly</Link>
             </div>
             <div className={s.answers}>
-              {questions.map(([field, question, answer], i) => (
-                <details key={field} open={i === 0}>
+              {questions.map(([field, question, answer]) => (
+                <details key={field}>
                   <summary><b>{field}</b><strong>{question}</strong></summary>
                   <p>{answer}</p>
                 </details>
@@ -147,7 +169,7 @@ export function V4Home() {
           </div>
         </section>
 
-        <section className={s.band} id="business">
+        <section className={`${s.band} ${s.business}`} id="business">
           <div className={s.wrap}>
             <h2>Your business becomes something <em>people follow.</em></h2>
             <p className={s.lead}>Buzzly develops recurring content around your expertise, then produces, publishes, and manages it on your business’s own social channels.</p>
@@ -193,11 +215,10 @@ export function V4Home() {
         <section className={`${s.band} ${s.contact}`} id="contact">
           <div className={s.wrap}>
             <div>
-              <h2>Let’s build <em>your brand.</em></h2>
+              <h2>Let’s build your brand.</h2>
               <p className={s.lead}>Tell us about your business. Our team will follow up to discuss your channels and what you’d like to create.</p>
             </div>
             <div className={s.form}>
-              <h3>Request a discovery call</h3>
               <ContactForm />
               <p>We use your details to respond to your enquiry. <Link href="/privacy">Privacy policy</Link></p>
             </div>
@@ -207,7 +228,7 @@ export function V4Home() {
 
       <div className={s.footer} role="contentinfo">
         <div className={s.wrap}>
-          <a className={s.logo} href="#top" aria-label="Buzzly Media, back to top"><BuzzlyLogo variant="horizontal" size="md" /></a>
+          <Logo />
           <span>A digital-first media company in Hyderabad.</span>
           <nav aria-label="Footer">
             <Link href="/about">About</Link><Link href="/insights">Insights</Link><Link href="/careers">Careers</Link>
@@ -229,10 +250,10 @@ export function V4Home() {
                 : <img src={shown.poster} alt={shown.title} />}
             </div>
             <div className={s.about}>
-              <i>{shown.field}</i>
+              {shown.field && <i>{shown.field}</i>}
               <h3>{shown.title}</h3>
               {shown.copy && <p>{shown.copy}</p>}
-              {shown.href && <Link className={`${s.btn} ${s.outline}`} href={shown.href}>Visit the channel</Link>}
+              <Link className={`${s.btn} ${shown.video ? s.outline : s.fill}`} href={shown.href}>{shown.link}</Link>
             </div>
           </div>
         )}

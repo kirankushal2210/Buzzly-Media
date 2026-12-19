@@ -19,7 +19,7 @@ export const lanes = [wall, [...wall].reverse(), [...wall.slice(5), ...wall.slic
 
 export const channels = [
   {
-    slug: "food", name: "Food Stories by Aravind", field: "Food & hospitality", tone: "red",
+    slug: "food", name: "Food Stories by Aravind", field: "Food & hospitality", mark: "#f2b23a", color: "#f2b23a", panel: "#1b0829",
     line: "Give diners a reason to visit before they’ve even seen the menu.",
     ideas: [
       ["Kitchen films", "Follow a signature dish from the morning market to the first order."],
@@ -29,7 +29,7 @@ export const channels = [
     poster: "/media/verticals/food-stories-by-aravind.webp", video: "/media/verticals/food-stories-by-aravind.mp4",
   },
   {
-    slug: "health", name: "Buzzly Health", field: "Healthcare", tone: "ink",
+    slug: "health", name: "Buzzly Health", field: "Healthcare", mark: "#2fb3a6", color: "#8fe0d5", panel: "#0f6b63",
     line: "Turn the questions patients bring to your clinic into a series they can follow.",
     ideas: [
       ["Street interviews", "Ask people in a park what they’ve always wanted to ask a surgeon."],
@@ -39,7 +39,7 @@ export const channels = [
     poster: "/media/verticals/social-hospital.webp", video: "/media/verticals/WhatsApp Video 2026-12-15 at 4.04.49 PM.mp4",
   },
   {
-    slug: "properties", name: "Buzzly Homes", field: "Real estate", tone: "sand",
+    slug: "properties", name: "Buzzly Homes", field: "Real estate", mark: "#4d6bff", color: "#b9c8ff", panel: "#2a3fbf",
     line: "Help buyers picture an ordinary day in a home they haven’t visited yet.",
     ideas: [
       ["Home tours", "Walk through a flat with an agent as the afternoon light moves from room to room."],
