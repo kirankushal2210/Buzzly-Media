@@ -1,21 +1,16 @@
-/* V4: the reference page's layout and proportions in Buzzly's own palette. Light first; the pull cord turns it dark.
-   --contrast-* is the one band that flips against the page, as the cream band does in the reference. */
+/* V4: the reference page's layout and proportions in Buzzly's own palette. Always light: the site's
+   light/dark setting does not apply here. --contrast-* is the one dark band, as the cream band is in the reference. */
 .page {
   --bg: #fff; --soft-bg: #f6f2ea; --cream: #141414; --ink: #141414; --mute: #5b5650; --rule: rgb(20 20 20 / 13%);
   --red: #d22f24; --red-hover: #b3261c; --on-accent: #fff; --card: #f6f2ea; --field-bg: #fff; --glow: #f9dcd5; --veil: 255 255 255;
   --contrast-bg: #191817; --contrast-ink: #f6f2ea; --contrast-mute: #c4beb4; --contrast-card: #2a2726; --contrast-red: #ff6a5f;
   --logo-ink: #141414; --logo-gold: #8a5e10;
-  --edge: max(5vw, 16px);
+  --soft: #5b5650; --error: #b3261e; --edge: max(5vw, 16px);
+  color-scheme: light;
   background: var(--bg);
   color: var(--ink);
   font: 16px/1.6 "DM Sans", system-ui, sans-serif;
   overflow-x: clip;
-}
-:global([data-theme="dark"]) .page {
-  --bg: #141414; --soft-bg: #1c1a19; --cream: #f6f2ea; --ink: #f6f2ea; --mute: #bbb5a9; --rule: rgb(246 242 234 / 15%);
-  --red: #f0473c; --red-hover: #ff6a5f; --on-accent: #141414; --card: #211f1e; --field-bg: #141414; --glow: #4a1d18; --veil: 20 20 20;
-  --contrast-bg: #f6f2ea; --contrast-ink: #141414; --contrast-mute: #5b5650; --contrast-card: #fff; --contrast-red: #c8261e;
-  --logo-ink: #f6f2ea; --logo-gold: #e5a93b;
 }
 .page *, .page *::before, .page *::after { box-sizing: border-box; min-width: 0; }
 .page :is(h1, h2, h3) { margin: 0; font-family: "DM Sans", sans-serif; font-weight: 700; line-height: 1.02; letter-spacing: -.045em; color: inherit; text-wrap: balance; }
@@ -55,7 +50,6 @@
 .nav a { text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav a:hover { color: var(--red); }
 .page .bar .btn { min-height: 44px; padding: 0 20px; font-size: 15px; white-space: nowrap; }
-.header .cord { --drop: 74px; }
 
 /* Hero */
 .hero {
@@ -259,8 +253,7 @@
 }
 @media (max-width: 880px) {
   .nav { display: none; }
-  .header .cord { margin-left: auto; }
-  .bar { gap: 16px; }
+  .bar { gap: 16px; justify-content: space-between; }
   .channel { grid-template-columns: minmax(0, 1fr); border-radius: 26px; }
   .page .cover { min-height: 0; aspect-ratio: 4/3; }
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -270,7 +263,6 @@
   .page .bar .btn { padding: 0 14px; font-size: 14px; }
   .bar { height: 66px; gap: 10px; }
   .bar .logo { zoom: .82; }
-  .header .cord { --drop: 66px; }
   .lane img { height: 200px; margin-right: 12px; border-radius: 14px; }
   .wall { gap: 12px; }
   .hero::after { background: radial-gradient(130% 46% at 50% 50%, rgb(var(--veil) / 96%), rgb(var(--veil) / 86%) 62%, rgb(var(--veil) / 15%)); }

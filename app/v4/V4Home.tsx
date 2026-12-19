@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import Link from "@/components/Link";
 import { BuzzlyLogo } from "@/components/BuzzlyLogo";
 import { ContactForm } from "@/components/ContactForm";
-import { ThemeCord } from "@/components/ThemeCord";
 import { clientLogos } from "@/lib/clients";
 import { LENS_SERVICES } from "@/lib/ecosystem";
 import { brands, channels, lanes, questions, steps, ticker, work } from "./content";
@@ -42,7 +41,6 @@ export function V4Home() {
         <div className={s.bar}>
           <a className={s.logo} href="#top" aria-label="Buzzly Media, back to top"><BuzzlyLogo variant="horizontal" size="md" /></a>
           <nav className={s.nav} aria-label="Primary">{nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
-          <ThemeCord className={s.cord} />
           <a className={`${s.btn} ${s.fill}`} href="#contact">Feature your business</a>
         </div>
       </div>
