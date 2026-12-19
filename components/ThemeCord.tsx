@@ -23,6 +23,7 @@ export function ThemeCord() {
   const skipClick = useRef(false);
 
   function paint() {
+    if (!line.current) return; // the page was left while the cord was still moving
     const { pull, sway } = motion.current;
     const length = line.current!.offsetHeight;
     cord.current!.style.transform = `rotate(${sway}deg)`;
