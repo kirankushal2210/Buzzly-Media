@@ -67,7 +67,7 @@
   position: relative; isolation: isolate; min-height: calc(100svh - 104px); display: flex; flex-direction: column; justify-content: center;
   overflow: hidden; background: radial-gradient(90% 70% at 50% 0%, #3a1a57 0%, var(--bk) 70%);
 }
-.wall { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: .5; transform: rotate(-6deg) scale(1.15); }
+.wall { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: .6; transform: rotate(-6deg) scale(1.15); }
 .lane { display: flex; width: max-content; animation: drift 84s linear infinite; }
 .lane:nth-child(2) { animation-direction: reverse; animation-duration: 102s; }
 .wall:hover .lane { animation-play-state: paused; }
@@ -76,13 +76,13 @@
 .lane img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 20%; }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(60% 55% at 50% 50%, rgba(11, 4, 16, .92), rgba(11, 4, 16, .55) 70%, rgba(11, 4, 16, .2));
+  background: radial-gradient(55% 50% at 50% 50%, rgba(11, 4, 16, .84), rgba(11, 4, 16, .45) 68%, rgba(11, 4, 16, .15));
 }
-.story { position: relative; z-index: 2; text-align: center; padding: clamp(56px, 8vw, 110px) var(--edge); pointer-events: none; }
+.story { position: relative; z-index: 2; text-align: center; padding: clamp(36px, 5vw, 64px) var(--edge); pointer-events: none; }
 .story a { pointer-events: auto; }
-.pre { display: inline-block; font-size: 15px; font-weight: 600; color: var(--gd); border: 1px solid rgba(242, 178, 58, .45); border-radius: 999px; padding: 7px 16px; margin-bottom: 28px; background: rgba(11, 4, 16, .72); /* photo posters need it to stay readable */ }
-.page .hero h1 { font-size: clamp(52px, 10.5vw, 148px); letter-spacing: -.02em; line-height: .95; max-width: 12ch; margin: 0 auto; }
-.page .story p { font: 700 clamp(20px, 2.4vw, 30px)/1.5 var(--head); color: #eadff0; margin: 30px auto 40px; max-width: 30ch; }
+.pre { display: inline-block; font-size: 13px; font-weight: 600; color: var(--gd); border: 1px solid rgba(242, 178, 58, .45); border-radius: 999px; padding: 5px 14px; margin-bottom: 18px; background: rgba(11, 4, 16, .72); /* photo posters need it to stay readable */ }
+.page .hero h1 { font-size: clamp(38px, 6vw, 84px); letter-spacing: -.03em; line-height: 1.02; max-width: 15ch; margin: 0 auto; }
+.page .story p { font: 700 clamp(16px, 1.5vw, 21px)/1.45 var(--head); color: #eadff0; margin: 18px auto 26px; max-width: 34ch; }
 .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* Network strip (.brands .bm) */
