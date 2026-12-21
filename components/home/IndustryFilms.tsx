@@ -38,7 +38,6 @@ export function IndustryFilms() {
                 </h3>
                 <p>{item.slug === "properties" ? "For builders and real estate agents." : item.intro}</p>
               </div>
-              {item.slug === "properties" && <small>AI concept</small>}
             </Link>
           );
         })}

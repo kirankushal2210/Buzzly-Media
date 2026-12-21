@@ -2,13 +2,14 @@
 
 import { useLayoutEffect, type MouseEvent, type ReactNode } from "react";
 import Link from "@/components/Link";
+import { scheduleSectionScroll } from "@/lib/scroll";
 import { ticker } from "./content";
 import s from "./v4.module.css";
 import inner from "./inner.module.css";
 
 const nav = [
   ["/about", "About us"],
-  ["/work", "Channels"],
+  ["/work", "Work"],
   ["/services", "For businesses"],
   ["/team", "Team"],
 ];
@@ -17,7 +18,10 @@ function scrollSection(id: string) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const target = document.getElementById(id);
-    if (!target) return;
+    if (!target) {
+      scheduleSectionScroll(id);
+      return;
+    }
     event.preventDefault();
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -69,7 +73,8 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         <Logo home={home} id="v4-gold-foot" />
         <span>Telugu’s industry media network · Hyderabad</span>
         <nav aria-label="Footer">
-          <Link href="/work">Channels</Link><Link href="/services">For businesses</Link>
+          <Link href="/" onClick={scrollSection("verticals")}>Channels</Link>
+          <Link href="/services" onClick={home ? scrollSection("business") : undefined}>For businesses</Link>
           <Link href="/contact" onClick={home ? scrollSection("contact") : undefined}>Contact</Link>
           <Link href="/work">Work</Link><Link href="/clients">Clients</Link><Link href="/team">Team</Link>
           <Link href="/about">About</Link><Link href="/insights">Insights</Link><Link href="/careers">Careers</Link>

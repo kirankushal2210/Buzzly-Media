@@ -49,7 +49,7 @@ export function Reel({item}:{item:Industry}){
  {project.story && <Link href={"/work/"+project.slug}>Read the project story ↗</Link>}
  </article>)}</div>;
  return <figure><video controls playsInline preload="none" poster={mediaPath(item.film)+".webp"} src={mediaPath(item.film)+".mp4"} aria-label={item.name} style={item.slug==="food"?{objectFit:"contain"}:undefined}/>
- <figcaption><Link href={"/"+item.slug}>{item.name} ↗</Link><small>{item.slug==="properties"?"AI concept · fictional property":item.slug==="food"?"Food Stories by Aravind":"Illustrative footage"}</small></figcaption></figure>
+ <figcaption><Link href={"/"+item.slug}>{item.name} ↗</Link><small>{item.intro}</small></figcaption></figure>
 }
 export function Clients(){
  return <section className="v-section v-clients"><h2>Brands that <em>we work with.</em></h2><div className="v-logos">{clientLogos.map(c=><div key={c.logo} style={{background:c.background}}>
@@ -58,7 +58,7 @@ export function Clients(){
 }
 export function VerticalPage({item}:{item:Industry}){
  return <Shell><section className="v-section v-page"><h1>{item.name}<em>.</em></h1><p>{item.intro}</p></section>
- <section className="v-section v-split"><Reel item={item}/><div><h2>{item.headline}</h2><p>{item.copy}</p><h3>A show idea</h3><p>{item.idea}</p>
+ <section className="v-section v-split"><Reel item={item}/><div><h2>{item.headline}</h2><p>{item.copy}</p><h3>Programs &amp; formats</h3><p>{item.idea}</p>
  <Link className="v-button" href={"/contact?industry="+item.slug}>Book a Discovery Call ↗</Link></div></section><Approach/><Verticals/><Closing/></Shell>
 }
 export function Hero(){

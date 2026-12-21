@@ -13,7 +13,7 @@ type Props = {
   ambientPoster?: string;
   handle: string;
   title: string;
-  badge: "Illustrative footage" | "AI concept footage";
+  badge: string;
 };
 
 export function ShortsPlayer({ src, poster, ambientPoster, handle, title, badge }: Props) {

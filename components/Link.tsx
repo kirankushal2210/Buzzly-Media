@@ -49,7 +49,12 @@ export default function Link({ href, replace = false, scroll = true, prefetch = 
     event.preventDefault();
     // Another page opens at its top (or its #anchor) at once: the site's smooth scrolling would otherwise make
     // it glide up from wherever the last page was (app/template.tsx settles it). Same-page #links still glide.
-    const otherPage = new URL(href, window.location.href).pathname !== pathname;
+    const targetUrl = new URL(href, window.location.href);
+    const otherPage = targetUrl.pathname !== pathname;
+    if (!otherPage && !targetUrl.search && !targetUrl.hash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     if (otherPage && scroll) markFreshPage();
     const options = { scroll: otherPage ? false : scroll };
     if (replace) router.replace(href, options); else router.push(href, options);

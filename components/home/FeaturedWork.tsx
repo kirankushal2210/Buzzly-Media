@@ -19,9 +19,9 @@ type Feature = Pick<Project, "poster" | "video" | "captions" | "original"> & {
 };
 
 const examples = {
-  food: "Over the coals",
-  health: "On the ward",
-  properties: "A home at dusk",
+  food: "Food Stories by Aravind",
+  health: "Buzzly Health",
+  properties: "Buzzly Homes",
 };
 
 const features: Feature[] = industries.flatMap<Feature>(industry => {
@@ -32,12 +32,11 @@ const features: Feature[] = industries.flatMap<Feature>(industry => {
     format: project.video ? "Film" : "Reel",
     detail: project.story ? "/work/" + project.slug : undefined,
   }));
-  const concept = industry.slug === "properties";
   return [{
     title: examples[industry.slug], category, vertical: industry.name,
-    format: concept ? "Concept" : "Reel",
-    badge: concept ? "AI concept footage" : "Illustrative footage",
-    credit: concept ? "AI concept · Fictional property" : "Illustrative footage",
+    format: "Reel",
+    badge: "Channel preview",
+    credit: industry.intro,
     poster: mediaPath(industry.film) + ".webp",
     video: mediaPath(industry.film) + ".mp4", original: "",
   }];

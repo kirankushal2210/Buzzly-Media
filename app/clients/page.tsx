@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Interior } from "@/components/Interior";
 import { StoryCta } from "@/components/clients/StoryCta";
 import { HomeContact } from "@/components/home/HomeContact";
-import { publishedWins } from "@/lib/clients";
+import { clientLogos, publishedWins } from "@/lib/clients";
 
 export const metadata: Metadata = {
   title: "How Brands Grow Through Content: Client Stories",
@@ -77,6 +77,21 @@ export default function Clients() {
         </ol>
       </section>
       </>}
+
+      <section className="clients-page-process" aria-label="Brands we work with" style={{ display: "block" }}>
+        <div className="clients-page-process-heading">
+          <h2>Brands that<br /><em>we work with.</em></h2>
+          <p>Businesses across food and healthcare partnering with Buzzly Media on strategy, video production, and channel growth.</p>
+        </div>
+        <div className="v-logos">
+          {clientLogos.map(c => (
+            <div key={c.logo} style={{ background: c.background ?? "#fff" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- supplied client logo */}
+              <img src={c.logo} alt={c.name} loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="clients-page-process" aria-label="How a partnership takes shape">
         <div className="clients-page-process-heading"><h2>A brief.<br />A story.<br /><em>A way<br />forward.</em></h2><p>We begin with what a business wants people to know, then create content that gives the idea a form and helps it reach an audience.</p></div>

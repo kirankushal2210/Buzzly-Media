@@ -22,11 +22,11 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
       <section className="company-detail-story"><div><h2>Building the brand.<br /><em>Building the reach.</em></h2><p>{company.intro} Buzzly Media brings strategy, content, and distribution together to power this internal venture and connect it with the audience it is made for.</p></div></section>
       <section className="company-detail-how" aria-labelledby="company-how-title">
         <div>
-          <h2 id="company-how-title">One team, three pods.</h2>
+          <h2 id="company-how-title">One team, full production.</h2>
           <ul>
             <li><strong>Brand &amp; film direction:</strong> positioning, scripts, shoots and the edit for {company.name}.</li>
+            <li><strong>Content &amp; production:</strong> podcasts, interviews, short films and vertical reels on location.</li>
             <li><strong>Distribution &amp; growth:</strong> the publishing rhythm, the platforms, and what gets pushed next.</li>
-            <li><strong>Web, AI &amp; technology:</strong> the pages, lead routing and automation behind the brand.</li>
           </ul>
           <p>{hasStudy && <><Link href={`/work/${company.slug}`}>Read the {company.name} case study ↗︎</Link> </>}<Link href="/services">Get the same engine for your brand ↗︎</Link></p>
         </div>

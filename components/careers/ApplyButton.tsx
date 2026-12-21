@@ -10,7 +10,6 @@ export function ApplyButton({ role, children }: { role: string; children: React.
     if (!target) return;
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    history.replaceState(null, "", "#apply");
   };
   return <button type="button" className="careers-apply-btn" onClick={apply}>{children}</button>;
 }

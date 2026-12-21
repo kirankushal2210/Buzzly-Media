@@ -17,7 +17,6 @@ export function StoryCta({ company, before, after, className = "cta cs-story-cta
     if (!target) return;
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    history.replaceState(null, "", "#start-project");
   };
 
   return (

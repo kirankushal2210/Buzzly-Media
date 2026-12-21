@@ -255,9 +255,9 @@
 /* Footer, message (.toast) and player (.md .mbox) */
 .footer { border-top: 1px solid var(--ln); padding: 44px var(--edge); }
 .footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; color: var(--mu); font-size: 14px; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.footer nav a { text-decoration: none; }
-.footer nav a:hover { color: var(--gd); }
+.footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.footer nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 0; text-decoration: none; }
+.footer nav a:hover { color: var(--gd); text-decoration: underline; text-underline-offset: 4px; }
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 20px); max-width: calc(100vw - 32px); text-align: center;
   background: var(--cr); color: var(--bk); font-weight: 600; padding: 14px 22px; border-radius: 14px; box-shadow: 0 20px 40px rgba(0, 0, 0, .4);

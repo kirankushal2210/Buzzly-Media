@@ -15,7 +15,7 @@ export const roleGroups = [
   { id: "strategy", title: "Strategists", line: "People who find the idea worth telling" },
   { id: "social", title: "Social Managers", line: "People who run the channels day to day" },
   { id: "growth", title: "Growth Specialists", line: "People who get the work seen" },
-  { id: "tech", title: "Developers", line: "People who make it actually work" },
+  { id: "production", title: "Producers & Crew", line: "People who run shoots and on-location production" },
 ] as const;
 
 export type RoleGroupId = (typeof roleGroups)[number]["id"];

@@ -14,7 +14,15 @@ export function scrollToTopNow() {
 
 // Set by <Link> just before it opens another page; the next page reads it once (app/template.tsx).
 let freshPage = false;
+let pendingScrollId: string | null = null;
+let activeTargetId: string | null = null;
 let restoreTimer = 0;
+
+/** Schedules scrolling to a section id after navigating to another page without putting a #hash in the URL. */
+export function scheduleSectionScroll(id: string) {
+  pendingScrollId = id;
+  activeTargetId = id;
+}
 
 /** Smooth scrolling back on (the site's CSS default), once the new page has settled. */
 function restoreSmoothScroll() {
@@ -34,22 +42,27 @@ export function markFreshPage() {
   restoreTimer = window.setTimeout(restoreSmoothScroll, 4000);
 }
 
-/** Puts a page that <Link> just opened at its #anchor or its top, with no animation. Back/forward keeps the browser's own scroll. */
+/** Puts a page that <Link> just opened at its #anchor, scheduled section, or its top. Back/forward keeps the browser's own scroll. */
 export function settleFreshPage() {
   if (!freshPage) return;
   freshPage = false;
+  const scheduledId = pendingScrollId;
+  pendingScrollId = null;
+  if (scheduledId) activeTargetId = scheduledId;
   const settle = () => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = scheduledId || decodeURIComponent(window.location.hash.slice(1));
     const target = id ? document.getElementById(id) : null;
     if (target) target.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
   };
   settle();
   // Once more after the first paint, in case the router scrolled after this page mounted; then glide again.
   requestAnimationFrame(() => requestAnimationFrame(() => { settle(); restoreSmoothScroll(); }));
+  if (scheduledId) window.setTimeout(() => { activeTargetId = null; }, 300);
 }
 
-/** True when the URL points at an in-page anchor (e.g. a shared /#contact link) that should win over the reset. */
+/** True when the URL points at an in-page anchor or a cross-page scroll target was scheduled. */
 export function hasAnchorTarget() {
+  if (pendingScrollId || activeTargetId) return true;
   const id = decodeURIComponent(window.location.hash.slice(1));
   return Boolean(id && document.getElementById(id));
 }

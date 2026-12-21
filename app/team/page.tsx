@@ -6,14 +6,14 @@ import { openRoles } from "@/lib/careers";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/team" },
-  title: "Our Team: Film, Growth and Tech Under One Roof",
-  description: "The people behind Buzzly: brand and film direction, distribution and growth strategy, and web, AI and technology operations under one roof.",
+  title: "Our Team: Film, Strategy and Growth Under One Roof",
+  description: "The people behind Buzzly: brand and film direction, content production, and channel distribution under one roof.",
 };
 
 export default function Team() {
   const roles = openRoles.length;
   return (
-    <Interior title="The people behind the work." intro="Three pods, one roof. The people who direct the films, run the channels and build the technology behind every brand we grow.">
+    <Interior title="The people behind the work." intro="The people who direct the films, write the scripts, and run the channels behind every brand we grow.">
       <section className="team-section" aria-label="Buzzly team by pod">
         <TeamCrew />
       </section>

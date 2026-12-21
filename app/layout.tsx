@@ -83,7 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
     {/* Only the previous homepage, the portal and admin still follow light/dark; every other page is dark by design. */}
     <script dangerouslySetInnerHTML={{ __html: "if(!/^\\/(v3|portal|admin)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme='dark'" }} />
-    <script dangerouslySetInnerHTML={{ __html: "(function(){try{if('scrollRestoration' in history){history.scrollRestoration='manual';}if(!window.location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}}catch(e){}})();" }} />
+    <script dangerouslySetInnerHTML={{ __html: "(function(){try{if('scrollRestoration' in history){history.scrollRestoration='manual';}if(!window.location.hash){window.scrollTo(0,0);}}catch(e){}})();" }} />
     {/* Enables scroll-reveal styles only when JavaScript runs; content stays visible otherwise. */}
     <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />

@@ -2,7 +2,6 @@ import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { Interior } from "@/components/Interior";
 import { ContentReadinessAudit } from "@/components/ContentReadinessAudit";
-import { TechStack } from "@/components/TechStack";
 import { Badge, Button, SurfaceCard } from "@/components/ui/core";
 import { engagementTiers } from "@/lib/engagements";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,7 +61,6 @@ export default function Services() {
         </ul>
       </section>
 
-      <TechStack />
       <ContentReadinessAudit />
     </Interior>
   );

@@ -29,14 +29,13 @@ export const careerAreas = [
   { number: "02", title: "Social & community", copy: "People who run channels day to day — planning, publishing, replying, reading the numbers and adjusting the next week’s work." },
   { number: "03", title: "Strategy", copy: "Brand and content strategists who find the idea, audience, message and formats before anything is produced." },
   { number: "04", title: "Distribution & growth", copy: "Organic and paid distribution specialists who get strong work in front of the people it is made for." },
-  { number: "05", title: "Technology", copy: "Engineers and designers building the sites, tools and systems behind a technology-first agency and its sub-companies." },
 ];
 
 /** Why the work here is different — each point maps to something the site already says about Buzzly. */
 export const whyBuzzly = [
-  { title: "Brands we own, not only briefs.", copy: "De Food Kampney, Buzzly Health and Buzzly Homes are sub-companies founded and operated by Buzzly. You build for them as well as for outside partners." },
+  { title: "Channels we run, not only briefs.", copy: "Food Stories by Aravind, Buzzly Health and Buzzly Homes are channels run by Buzzly. You build for them as well as for partner businesses." },
   { title: "Content with a point of view.", copy: "We would rather make one thing people want to watch than ten things they scroll past. Taste and judgement matter as much as speed." },
-  { title: "Technology is part of the craft.", copy: "Tools, data and systems sit next to cameras and copy. Curiosity about how things work is expected in every role." },
+  { title: "Inside real businesses.", copy: "We shoot on location at kitchens, clinics, and property sites, building stories around the people doing the work." },
 ];
 
 /** What happens after someone writes in. Kept short and honest; the owner adjusts it as the process matures. */

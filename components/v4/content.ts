@@ -35,7 +35,7 @@ export const channels = [
       ["Doctor’s Plate", "Aravind cooks with a nutritionist"],
     ],
     action: "Feature your restaurant",
-    caption: "Inside Hyderabad kitchens, plates, and local food culture.", badge: "Illustrative footage",
+    caption: "Inside Hyderabad kitchens, plates, and local food culture.", badge: "Channel preview",
     poster: "/media/verticals/food-stories-by-aravind.webp", video: "/media/verticals/food-stories-by-aravind.mp4",
   },
   {
@@ -47,7 +47,7 @@ export const channels = [
       ["Myth or Fact", "A viral forward, checked by a doctor"],
     ],
     action: "Feature your clinic",
-    caption: "Clear conversations turning everyday patient questions into short episodes.", badge: "Illustrative footage",
+    caption: "Clear conversations turning everyday patient questions into short episodes.", badge: "Channel preview",
     poster: "/media/verticals/social-hospital.webp", video: "/media/verticals/WhatsApp Video 2026-12-15 at 4.04.49 PM.mp4",
   },
   {
@@ -59,7 +59,7 @@ export const channels = [
       ["Document Doctor", "A property lawyer on RERA and title checks"],
     ],
     action: "Feature your project",
-    caption: "AI concept walkthroughs showing the home, light, and neighbourhood.", badge: "AI concept footage",
+    caption: "Project walkthroughs showing the home, light, and neighbourhood.", badge: "Channel preview",
     poster: "/media/verticals/social-real-estate.webp", video: "/media/verticals/social-real-estate.mp4",
   },
 ];

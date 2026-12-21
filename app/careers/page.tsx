@@ -10,14 +10,14 @@ import { breadcrumbs, jobPosting } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
-  title: "Careers at Buzzly: Content, Social and Tech",
-  description: "Work at Buzzly in content, social, strategy, distribution or technology, on the brands we own and the partners we grow. See open roles or apply.",
+  title: "Careers at Buzzly: Content, Social and Strategy",
+  description: "Work at Buzzly in content, social, strategy or distribution, on the channels we run and the businesses we partner with. See open roles or apply.",
 };
 
 export default function Careers() {
   const hasRoles = openRoles.length > 0;
   return (
-    <Interior title="Build brands with us." intro="We build our own sub-companies and help ambitious partners grow theirs. If you make content, run channels, shape strategy or build the technology behind it, we would like to hear from you.">
+    <Interior title="Build brands with us." intro="We run our own industry channels and help ambitious businesses build theirs. If you make content, run channels, or shape strategy, we would like to hear from you.">
       <JsonLd data={[breadcrumbs([{ name: "Careers", path: "/careers" }]), ...openRoles.map(jobPosting)]} />
       <section className="careers-manifesto"><span>WHO WE LOOK FOR ↗︎</span><p>People who would rather build a brand than talk about one.</p></section>
 

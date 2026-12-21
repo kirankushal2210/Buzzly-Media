@@ -29,7 +29,7 @@ export default function Companies() {
         <h2 id="companies-why-title">Skin in the game.</h2>
         <div className="companies-why-body">
           <p>Buzzly builds and runs its own ventures in food, healthcare and real estate with the same engine it offers to partner brands. Strategy finds the idea. Content gives it a form people can see. Distribution helps it reach the people it is made for.</p>
-          <p>Running our own companies means every method is tried on our own brands, with our own time and budget, before we recommend it to anyone else. The three pods behind them (brand and film direction, distribution and growth strategy, and web, AI and technology) work as one team.</p>
+          <p>Running our own channels means every format is tested on our own brands before we recommend it to anyone else. Brand and film direction, production, and distribution work together as one team.</p>
           <p><Link href="/about">How Buzzly works ↗︎</Link> <Link href="/services">What we do for partner brands ↗︎</Link> <Link href="/work">See the work ↗︎</Link></p>
         </div>
       </section>

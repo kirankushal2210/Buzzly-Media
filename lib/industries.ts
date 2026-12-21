@@ -18,9 +18,9 @@ export const industries: readonly IndustryItem[] = [
     film: "food-stories-by-aravind",
     aspect: "portrait",
     intro: "For restaurants, chefs and food brands.",
-    headline: "Before the first bite.",
-    copy: "What makes someone cross town for a meal? We plan stories around the people in the kitchen, the dishes they make and the regulars who keep coming back.",
-    idea: "Follow a signature dish from the morning market to the first table of the evening. Cut the film into a chef’s story, a recipe detail and a short invitation to visit.",
+    headline: "The business stories behind food.",
+    copy: "Buzzly produces Food Stories by Aravind and manages social media channels for restaurants, chefs, and food brands across Hyderabad.",
+    idea: "Programs include Food Stories on restaurant founders, kitchens, and openings, alongside Doctor’s Plate and ongoing video production for brands including Telugu Aromas, Pakka Telangana, Telangana Dhaba, and Mastaru Gari Military Hotel.",
   },
   {
     slug: "health",
@@ -28,9 +28,9 @@ export const industries: readonly IndustryItem[] = [
     film: "social-hospital",
     aspect: "landscape",
     intro: "For doctors, clinics and hospitals.",
-    headline: "Start with a real question.",
-    copy: "We work with healthcare professionals to turn everyday questions into clear conversations on their own channels. Each episode can focus on one question that people bring to the clinic.",
-    idea: "Ask people in a park what they wish they could ask a surgeon. Bring the questions into a filmed conversation, then publish each answer as a short, self-contained clip.",
+    headline: "Everything about health, under one roof.",
+    copy: "Buzzly Health partners with doctors, clinics, and hospitals to turn everyday patient questions into clear medical conversations on their own channels.",
+    idea: "Programs include The Doctor Next Door, 60-Second Doctor, and Myth or Fact, alongside podcast and video productions with healthcare partners including MAMS Hospitals, Dr. Shashank, and The Ortho Family.",
   },
   {
     slug: "properties",
@@ -38,9 +38,9 @@ export const industries: readonly IndustryItem[] = [
     film: "social-real-estate",
     aspect: "landscape",
     intro: "For builders, agents and property businesses.",
-    headline: "Beyond the floor plan.",
-    copy: "Help buyers picture life in a neighbourhood. We can plan and produce films about the home, the street and the people who know the area.",
-    idea: "Walk the route from the front door to the nearest market with a local agent. Pair that neighbourhood story with a walkthrough that answers buyers’ questions.",
+    headline: "Everything about real estate, under one roof.",
+    copy: "Buzzly Homes works with builders, developers, and property teams to present projects, neighbourhoods, and legal checks clearly before buyers schedule a visit.",
+    idea: "Programs include Site Visit project walkthroughs, Locality Report Card breakdowns covering schools, water, traffic, and prices, and Document Doctor episodes covering RERA and title checks.",
   },
 ];
 export type Industry = IndustryItem;

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "@/components/Link";
 import { Interior } from "@/components/Interior";
 import { legal } from "@/lib/legal";
@@ -11,7 +13,21 @@ export function LegalPage({ title, intro, sections }: { title: string; intro: st
       <div className="legal">
         <nav className="legal-toc" aria-label="On this page">
           <span>ON THIS PAGE</span>
-          <ol>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+          <ol>
+            {sections.map(section => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  onClick={event => {
+                    event.preventDefault();
+                    document.getElementById(section.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ol>
           <p>Last updated {legal.lastUpdated}</p>
         </nav>
         <div className="legal-body">

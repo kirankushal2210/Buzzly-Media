@@ -15,29 +15,29 @@ interface StoryCopy {
 const stories: Record<IndustryItem["slug"], StoryCopy> = {
   food: {
     title: "Food Stories by Aravind",
-    intro: "Give diners a reason to visit before they’ve even seen the menu.",
+    intro: "The business stories behind food, restaurants, and kitchens in Hyderabad.",
     reelCaption: "Inside Hyderabad kitchens, plates, and local food culture.",
     ideas: [
-      ["Kitchen films", "Follow a signature dish from the morning market to the first order."],
-      ["Chef interviews", "Meet the person behind the recipe and hear how it made the menu."],
+      ["Food Stories", "Restaurant founders, kitchens, and openings across Hyderabad."],
+      ["Doctor’s Plate", "Aravind cooks alongside nutritionists to explore food and health."],
     ],
   },
   health: {
     title: "Buzzly Health",
-    intro: "Turn the questions patients bring to your clinic into a series they can follow.",
+    intro: "Everything about health under one roof, led by local doctors and specialists.",
     reelCaption: "Clear conversations turning everyday patient questions into short episodes.",
     ideas: [
-      ["Street interviews", "Ask people in a park what they’ve always wanted to ask a surgeon."],
-      ["Doctor Q&As", "Bring those questions to a specialist and film one answer per reel."],
+      ["The Doctor Next Door", "A local specialist explains one condition in depth each week."],
+      ["60-Second Doctor & Myth or Fact", "Daily clear answers and viral health forwards checked by a doctor."],
     ],
   },
   properties: {
     title: "Buzzly Homes",
-    intro: "Help buyers picture an ordinary day in a home they haven’t visited yet.",
-    reelCaption: "AI concept walkthroughs showing the home, light, and neighbourhood.",
+    intro: "Everything about real estate under one roof for builders and homebuyers.",
+    reelCaption: "Project walkthroughs showing the home, light, and neighbourhood.",
     ideas: [
-      ["Home tours", "Walk through a flat with an agent as the afternoon light moves from room to room."],
-      ["Neighbourhood walks", "Time the walk from the front door to the nearest market."],
+      ["Site Visit", "Weekly project walkthroughs covering layout, construction, and surroundings."],
+      ["Locality Report Card & Document Doctor", "Schools, water, traffic, pricing, RERA, and title checks explained clearly."],
     ],
   },
 };
@@ -95,7 +95,7 @@ export function IndustryShowcases() {
               ambientPoster={mediaPath(item.film) + ".webp"}
               handle={item.slug === "food" ? "@foodstoriesbyaravind" : item.slug === "properties" ? "@buzzlyhomes" : "@buzzly" + item.slug}
               title={story.reelCaption}
-              badge={item.slug === "properties" ? "AI concept footage" : "Illustrative footage"}
+              badge="Channel preview"
             />
           </article>
         );
