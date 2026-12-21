@@ -3,7 +3,7 @@
 .chrome { display: contents; }
 .site {
   --bk: #0b0410; --pl: #1b0829; --gd: #f2b23a; --gd2: #ffd27a; --mu: #b9a9c4; --ln: rgba(255, 255, 255, .12);
-  --head: "Anek Telugu", "Inter", sans-serif;
+  --head: "Inter", "Anek Telugu", system-ui, sans-serif;
   --edge: max(5vw, calc((100vw - 1240px) / 2), 16px);
   --bg: var(--bk); --cream: #fff; --soft: var(--mu); --muted: var(--mu); --line: var(--ln); --body: #ddd0e6;
   --panel: var(--pl); --surface: var(--pl); --card: var(--pl); --tile: #2b1140; --footer-bg: var(--bk);
@@ -11,15 +11,15 @@
   --red: var(--gd); --red-hover: var(--gd2); --on-red: var(--bk); --text-on-red: var(--bk); --error: #ff9d8f;
   --font-display: var(--head); --display: var(--head);
   color-scheme: dark; min-height: 100vh; overflow-x: clip;
-  background: var(--bk); color: #fff; font: 16px/1.6 "Inter", system-ui, sans-serif;
+  background: var(--bk); color: #fff; font: 16px/1.6 "Inter", "Anek Telugu", system-ui, sans-serif;
 }
 :global(body):has(.site) { background: #0b0410; }
 .site :global(.v3) { --display: var(--head); --edge: inherit; }
 .site [id] { scroll-margin-top: 96px; }
 
 /* Type: the old sheets name their fonts on single elements, so this has to win outright */
-.site main *:not(svg, svg *) { font-family: "Inter", system-ui, sans-serif !important; }
-.site main :is(h1, h2, h3, h1 *, h2 *, h3 *, blockquote) { font-family: "Anek Telugu", "Inter", sans-serif !important; font-style: normal !important; }
+.site main *:not(svg, svg *) { font-family: "Inter", "Anek Telugu", system-ui, sans-serif !important; }
+.site main :is(h1, h2, h3, h1 *, h2 *, h3 *, blockquote) { font-family: "Inter", "Anek Telugu", system-ui, sans-serif !important; font-style: normal !important; }
 .site main :is(h1, h2, h3) { font-weight: 800 !important; letter-spacing: -.01em !important; }
 .site main :is(h1, h2) em { color: var(--gd); }
 .site main h1 { font-size: clamp(48px, 7.4vw, 104px) !important; line-height: 1 !important; text-wrap: balance; }
@@ -82,7 +82,7 @@
   background: radial-gradient(90% 120% at 50% 0%, #3a1a57 0%, var(--bk) 70%);
 }
 .site main :global(.interior-intro) { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: #eadff0; max-width: 40ch; }
-.site main :global(.services-banner) * { font-family: "Anek Telugu", "Inter", sans-serif !important; font-weight: 800; }
+.site main :global(.services-banner) * { font-family: "Inter", "Anek Telugu", system-ui, sans-serif !important; font-weight: 800; }
 
 /* Cards: rounded plum panels instead of square ones with corner brackets */
 .site main :is(:global(.bz-card), :global(.careers-empty)) { background: var(--pl) !important; border: 1px solid var(--ln) !important; border-radius: 24px; box-shadow: none; }
@@ -120,13 +120,13 @@
 .site main:global(.playbook) h1 { font-size: clamp(36px, 4.4vw, 60px) !important; line-height: 1.1 !important; margin-top: 18px; }
 .site main :is(h1, h2, h3) em { font-weight: inherit !important; }
 .site main :global(.services-story) > div > a { display: inline-flex; align-items: center; }
-.site main :global(.crew-word) { font-family: "Anek Telugu", "Inter", sans-serif !important; font-weight: 800; }
-.site main :global(.careers-manifesto) p { font-family: "Anek Telugu", "Inter", sans-serif !important; font-weight: 700; line-height: 1.15; }
+.site main :global(.crew-word) { font-family: "Inter", "Anek Telugu", system-ui, sans-serif !important; font-weight: 800; }
+.site main :global(.careers-manifesto) p { font-family: "Inter", "Anek Telugu", system-ui, sans-serif !important; font-weight: 700; line-height: 1.15; }
 
 /* What-we-do pages */
 .site main :global(.company-detail-film) { background: var(--pl) !important; border-radius: 28px; overflow: hidden; margin-top: 40px; }
 .site main :global(.company-detail-film) > span { background: var(--gd) !important; color: var(--bk) !important; border-radius: 999px; }
-.site main :global(.company-detail-next) > a:not(:global(.company-detail-back)) { font-family: "Anek Telugu", "Inter", sans-serif !important; font-size: clamp(28px, 3.4vw, 46px); font-weight: 700; line-height: 1.2; }
+.site main :global(.company-detail-next) > a:not(:global(.company-detail-back)) { font-family: "Inter", "Anek Telugu", system-ui, sans-serif !important; font-size: clamp(28px, 3.4vw, 46px); font-weight: 700; line-height: 1.2; }
 .site main :global(.company-detail-next) > a > span { font-size: .8em; }
 
 /* Logo page: its palette swatches and light cards are content and keep their colours */

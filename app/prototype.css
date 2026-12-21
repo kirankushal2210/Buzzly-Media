@@ -1334,7 +1334,7 @@ header.wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: 'Instrument Serif', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 35px;
     line-height: 1;
     letter-spacing: -.06em

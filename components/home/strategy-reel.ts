@@ -33,7 +33,7 @@ export const REEL_TRANSCRIPT = [
 ];
 
 const INK = "#151313", RED = "#ef342d", CREAM = "#f5efdf", WHITE = "#ffffff";
-const SERIF = "'Instrument Serif', serif", SANS = "'DM Sans', sans-serif", MONO = "'Geist Mono', monospace";
+const SERIF = "'Inter', sans-serif", SANS = "'DM Sans', sans-serif", MONO = "'Geist Mono', monospace";
 
 type Ctx = CanvasRenderingContext2D;
 

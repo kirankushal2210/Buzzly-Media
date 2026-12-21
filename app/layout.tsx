@@ -73,7 +73,7 @@ const structuredData = {
   ],
 };
 
-const fonts = ["anek-telugu-latin", "inter-latin"];
+const fonts = ["inter-latin"];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // One preload hint per critical font (React dedupes these; <link> tags were emitted twice).

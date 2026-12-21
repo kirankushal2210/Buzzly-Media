@@ -180,7 +180,7 @@ header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--
   transform:translateY(calc(var(--fade,0) * -104%));will-change:transform;
   padding:clamp(44px,9vh,110px) max(clamp(20px,4vw,64px),calc((100% - 1480px)/2 + clamp(20px,4vw,64px))) clamp(36px,6vh,72px)}
 .lz[data-inside] .lz-entrance{pointer-events:none}
-.lz-entrance h2{margin:0;font:400 clamp(80px,11vw,190px)/.86 'Instrument Serif',serif;letter-spacing:-.04em;color:var(--cream)}
+.lz-entrance h2{margin:0;font:600 clamp(80px,11vw,190px)/.86 'Inter','Anek Telugu',sans-serif;letter-spacing:-.04em;color:var(--cream)}
 .lz-entrance h2 em{color:var(--red)}
 .lz-lede{max-width:30ch;margin:0;font:600 clamp(24px,2.6vw,40px)/1.12 var(--font-display);letter-spacing:-.025em;color:var(--cream)}
 .lz-links{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0}
@@ -278,10 +278,10 @@ header.home-site-header,header.interior-site-header{--bg:#000;--cream:#f5efdf;--
   .vx .vx-frame{clip-path:none!important}
 }
 
-/* Homepage hero and its opening splash keep the original serif headline (Instrument Serif, real italic for the tagline). */
-.intro.hero-stage h1,.intro.hero-stage h1 span,.intro.hero-stage h1 em,.splash h2,.splash h2 em{font-family:'Instrument Serif',serif;font-weight:400}
-/* The verticals heading uses the hero's serif (Instrument Serif, real italic on the accent). */
-.home-verticals h2,.home-verticals h2 em{font-family:'Instrument Serif',serif;font-weight:400}
+/* Homepage hero and its opening splash use Inter sans-serif. */
+.intro.hero-stage h1,.intro.hero-stage h1 span,.intro.hero-stage h1 em,.splash h2,.splash h2 em{font-family:'Inter','Anek Telugu',sans-serif;font-weight:600}
+/* The verticals heading uses Inter sans-serif. */
+.home-verticals h2,.home-verticals h2 em{font-family:'Inter','Anek Telugu',sans-serif;font-weight:600}
 .home-verticals h2{font-size:clamp(72px,8vw,136px);letter-spacing:-.045em;line-height:.9}
 .footer-intro p{text-wrap:balance}
 /* Footer globe (components/home/FooterGlobe.tsx): the bottom grid starts pulled up against the top one and slides

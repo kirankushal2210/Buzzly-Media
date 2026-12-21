@@ -1,5 +1,5 @@
 /* V3 public pages use the existing theme palette and local fonts. */
-.v-wire,.v-header,.v3{--display:"Instrument Serif",serif;--edge:clamp(20px,5vw,100px)}
+.v-wire,.v-header,.v3{--display:"Inter","Anek Telugu",sans-serif;--edge:clamp(20px,5vw,100px)}
 header.v-header{position:relative;z-index:12;display:flex;align-items:center;gap:2vw;padding:0 var(--edge);height:84px;background:var(--bg);color:var(--cream);width:100%;font:500 15px 'DM Sans',sans-serif}
 .v-brand{margin-right:auto}
 :is(.v-brand,.mobile-drawer-logo) .buzzly-logo-horizontal,:is(.v-brand,.mobile-drawer-logo) .buzzly-logo-horizontal div{display:flex;align-items:center}

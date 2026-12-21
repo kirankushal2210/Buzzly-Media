@@ -1,20 +1,19 @@
 /* V4: the owner's reference page ("Buzzly Media website.html") reproduced value for value: its colours, type, sizes,
    spacing and motion. Only the content differs. Names in brackets are the reference's own class names.
    Always dark: the site's light/dark setting does not apply here. */
-@font-face { font-family: "Anek Telugu"; src: url("/fonts/anek-telugu-latin.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
 @font-face { font-family: "Anek Telugu"; src: url("/fonts/anek-telugu-telugu.woff2") format("woff2"); font-weight: 600 800; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 .page {
   --bk: #0b0410; --pl: #1b0829; --pl2: #2b1140; --gd: #f2b23a; --gd2: #ffd27a; --cr: #fbf5ea; --mu: #b9a9c4; --ln: rgba(255, 255, 255, .12);
-  --head: "Anek Telugu", "Inter", sans-serif;
+  --head: "Inter", "Anek Telugu", system-ui, sans-serif;
   --edge: max(5vw, 16px);
   /* Names the shared contact form reads */
   --bg: var(--bk); --cream: #fff; --soft: var(--mu); --red: var(--gd); --error: #ff9d8f; --line: var(--ln);
   color-scheme: dark;
   background: var(--bk);
   color: #fff;
-  font: 16px/1.6 "Inter", system-ui, sans-serif;
+  font: 16px/1.6 "Inter", "Anek Telugu", system-ui, sans-serif;
   overflow-x: clip;
 }
 :global(body):has(.page) { background: #0b0410; }
