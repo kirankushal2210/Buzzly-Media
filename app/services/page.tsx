@@ -2,14 +2,12 @@ import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { Interior } from "@/components/Interior";
 import { ContentReadinessAudit } from "@/components/ContentReadinessAudit";
-import { Badge, Button, SurfaceCard } from "@/components/ui/core";
-import { engagementTiers } from "@/lib/engagements";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, serviceCatalog } from "@/lib/structured-data";
 import { services } from "@/lib/content";
 import { playbooks } from "@/data/insights";
 
-export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Social Media, Content & Distribution Services", description: "Strategy, short-form content, social media management and distribution in three engagement tiers, plus a free content engine score for your brand." };
+export const metadata: Metadata = { alternates: { canonical: "/services" }, title: "Social Media, Content & Distribution Services", description: "Strategy, short-form content, social media management, and distribution for businesses, plus a free content engine score for your brand." };
 
 const steps = [
   { number: "01", title: "Find the idea.", copy: "We learn what the business wants to build, who it needs to reach, and what should make people care." },
@@ -24,28 +22,6 @@ export default function Services() {
     <Interior title="We know what moves brands." intro="Strategy, content, social media, and distribution work together to help brands earn attention and build lasting reach.">
       <JsonLd data={[breadcrumbs([{ name: "Services", path: "/services" }]), serviceCatalog(services)]} />
       <section className="services-banner" aria-label="Buzzly services"><span>CONTENT</span><span>SOCIAL</span><span>DISTRIBUTION</span></section>
-
-      <section className="tiers" aria-labelledby="tiers-title">
-        <div className="tiers-head">
-          <h2 id="tiers-title">Pick the scope<br /><em>that fits.</em></h2>
-          <p>Three ways to work with us. Choose one and your inquiry arrives with your scope already selected.</p>
-        </div>
-        <ol className="tiers-grid">
-          {engagementTiers.map(tier => (
-            <SurfaceCard as="li" key={tier.slug} className={`tier${tier.badge ? " is-featured" : ""}`}>
-              <div className="tier-top">
-                <span className="bz-mono">Tier {tier.number}</span>
-                {tier.badge ? <Badge tone="solid">{tier.badge}</Badge> : <Badge>{tier.term}</Badge>}
-              </div>
-              <h3>{tier.name}</h3>
-              {tier.badge && <span className="bz-mono tier-term">{tier.term}</span>}
-              <p className="tier-summary">{tier.summary}</p>
-              <ul className="tier-list">{tier.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
-              <Button href={`/contact?scope=${tier.slug}`} variant={tier.badge ? "primary" : "secondary"} className="tier-cta">Select This Scope →</Button>
-            </SurfaceCard>
-          ))}
-        </ol>
-      </section>
 
       <section className="services-story">
         <div className="services-story-lead"><h2>From the first conversation to the next chapter.</h2><p>Every brand starts with a different challenge. This is how Buzzly turns an idea into content and helps it find an audience.</p><Link href="/contact">Start a Project ↗︎</Link></div>
