@@ -34,7 +34,7 @@ export const siteDescription =
 
 export type NavLink = { href: string; label: string; caret?: boolean };
 
-export const primaryNav: NavLink[] = [{href:"/#verticals",label:"Channels"},{href:"/#why",label:"Why Buzzly"},{href:"/#what-we-do",label:"For businesses"},{href:"/#founder",label:"Founder"}];
+export const primaryNav: NavLink[] = [{href:"/about",label:"About us"},{href:"/work",label:"Channels"},{href:"/services",label:"For businesses"},{href:"/team",label:"Team"}];
 
 /**
  * The one response-time promise shown everywhere (contact page, footer, FAQ,

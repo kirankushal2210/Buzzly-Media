@@ -17,31 +17,31 @@ function FooterGrid() {
 }
 
 /** Site footer for interior pages: navigation, sub-companies, owned channels and legal links. */
-export function HomeFooter({ variant = "home" }: { variant?: "home" | "interior" | string } = {}) {
-  const home = variant === "home";
+export function HomeFooter({ variant }: { variant?: "home" | "interior" | string } = {}) {
+  void variant;
   return (
     <footer className="sitefooter" id="contact">
       <FooterGrid />
       <FooterGlobe />
       <div className="footer-intro wrap">
         <p>A digital-first media company in Hyderabad.</p>
-        {home ? <a className="cta" href="/contact#lead-form">Let’s Connect</a> : <Link className="cta" href="/contact">Let’s Connect</Link>}
+        <Link className="cta" href="/contact">Let’s Connect</Link>
       </div>
       <div className="footer-main wrap">
-        <a className="footer-wordmark" href="#top" aria-label="Buzzly — back to top">Buzzly<span>.</span></a>
+        <Link className="footer-wordmark" href="/" aria-label="Buzzly — back to top">Buzzly<span>.</span></Link>
         <p>Building brands through content. Ours and everyone else’s.</p>
         <nav aria-label="Our Verticals">
           {industries.map(company => <Link key={company.slug} href={`/${company.slug}`}>{company.name}</Link>)}
         </nav>
         <nav aria-label="Footer navigation">
           <Link href="/work">Work</Link>
-          <Link href="/#verticals">Our Verticals</Link>
+          <Link href="/services">Services</Link>
           <Link href="/about">About</Link>
           <Link href="/insights">Insights</Link>
           <Link href="/clients">Clients</Link>
           <Link href="/team">Team</Link>
           <Link href="/careers">Careers</Link>
-          {home ? <a href="/contact#lead-form">Contact</a> : <Link href="/contact">Contact</Link>}
+          <Link href="/contact">Contact</Link>
         </nav>
         <nav aria-label="Buzzly on social media" className="footer-social">
           {socialChannels.filter(channel=>channel.href).map(channel => channel.href

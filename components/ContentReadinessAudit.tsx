@@ -77,7 +77,7 @@ export function ContentReadinessAudit() {
                   </li>
                 ))}
               </ol>
-              <Button href={`/contact?audit=${code}#lead-form`} size="lg" className="readiness-cta">Send This Diagnostic With My Inquiry →</Button>
+              <Button href={`/contact?audit=${code}`} size="lg" className="readiness-cta">Send This Diagnostic With My Inquiry →</Button>
             </>
           ) : (
             <div className="readiness-empty">

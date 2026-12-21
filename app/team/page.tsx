@@ -23,8 +23,8 @@ export default function Team() {
         <p className="team-join-about">New here? Read <Link href="/about">what Buzzly is and how we work</Link>.</p>
         <p>{roles ? `We’re hiring for ${roles} ${roles === 1 ? "role" : "roles"} right now.` : "Nothing is open right now, but we read every open application."}</p>
         <div className="team-join-actions">
-          <Link className="cta" href="/careers#open-roles">{roles ? "See open roles ↗︎" : "See careers ↗︎"}</Link>
-          <Link className="outlinecta" href="/careers#apply">Apply now</Link>
+          <Link className="cta" href="/careers">{roles ? "See open roles ↗︎" : "See careers ↗︎"}</Link>
+          <Link className="outlinecta" href="/careers">Apply now</Link>
         </div>
       </section>
     </Interior>

@@ -1,12 +1,27 @@
 "use client";
 
-import { useLayoutEffect, type ReactNode } from "react";
+import { useLayoutEffect, type MouseEvent, type ReactNode } from "react";
 import Link from "@/components/Link";
 import { ticker } from "./content";
 import s from "./v4.module.css";
 import inner from "./inner.module.css";
 
-const nav = [["#verticals", "Channels"], ["#why", "Why Buzzly"], ["#business", "For businesses"], ["#founder", "Founder"]];
+const nav = [
+  ["/about", "About us"],
+  ["/work", "Channels"],
+  ["/services", "For businesses"],
+  ["/team", "Team"],
+];
+
+function scrollSection(id: string) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+}
 
 /** The reference page's logo lockup: gold hexagon mark, "buzzly" in white, "media" in gold. */
 function Logo({ home, id }: { home: boolean; id: string }) {
@@ -23,13 +38,12 @@ function Logo({ home, id }: { home: boolean; id: string }) {
     </>
   );
   return home
-    ? <a className={s.logo} href="#top" aria-label="Buzzly Media, back to top">{art}</a>
+    ? <Link className={s.logo} href="/" onClick={scrollSection("top")} aria-label="Buzzly Media, back to top">{art}</Link>
     : <Link className={s.logo} href="/" aria-label="Buzzly Media home">{art}</Link>;
 }
 
-/** Ticker and header. On the homepage the menu scrolls; everywhere else it opens the homepage at that section. */
+/** Ticker and header. Uses clean SEO routes; on the homepage, Feature your business scrolls smoothly to the form without adding a hash. */
 export function TopBar({ home = false }: { home?: boolean }) {
-  const base = home ? "" : "/";
   return (
     <>
       <div className={s.tick} aria-hidden="true">
@@ -39,8 +53,8 @@ export function TopBar({ home = false }: { home?: boolean }) {
         <div className={s.wrap}>
           <Logo home={home} id="v4-gold-top" />
           <nav aria-label="Primary">
-            {nav.map(([href, label]) => <Link key={href} href={base + href}>{label}</Link>)}
-            <Link className={`${s.btn} ${s.fill}`} href={home ? "#contact" : "/contact"}>Feature your business</Link>
+            {nav.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+            <Link className={`${s.btn} ${s.fill}`} href="/contact" onClick={home ? scrollSection("contact") : undefined}>Feature your business</Link>
           </nav>
         </div>
       </div>
@@ -49,16 +63,15 @@ export function TopBar({ home = false }: { home?: boolean }) {
 }
 
 export function SiteFooter({ home = false }: { home?: boolean }) {
-  const base = home ? "" : "/";
   return (
     <div className={s.footer} role="contentinfo">
       <div className={s.wrap}>
         <Logo home={home} id="v4-gold-foot" />
         <span>Telugu’s industry media network · Hyderabad</span>
         <nav aria-label="Footer">
-          <Link href={`${base}#verticals`}>Channels</Link><Link href={`${base}#business`}>For businesses</Link>
-          <Link href={home ? "#contact" : "/contact"}>Contact</Link>
-          {!home && <><Link href="/work">Work</Link><Link href="/clients">Clients</Link><Link href="/team">Team</Link></>}
+          <Link href="/work">Channels</Link><Link href="/services">For businesses</Link>
+          <Link href="/contact" onClick={home ? scrollSection("contact") : undefined}>Contact</Link>
+          <Link href="/work">Work</Link><Link href="/clients">Clients</Link><Link href="/team">Team</Link>
           <Link href="/about">About</Link><Link href="/insights">Insights</Link><Link href="/careers">Careers</Link>
           <Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link>
         </nav>

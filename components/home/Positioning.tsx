@@ -108,14 +108,13 @@ export function Positioning() {
     const element = rail.current!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || !("IntersectionObserver" in window)) return;
-    let observer: IntersectionObserver | undefined;
-    function reveal() {
-      element.dataset.reveal = "visible";
-      observer?.disconnect();
-    }
-    observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio >= .25) reveal();
     }, { threshold: .25 });
+    function reveal() {
+      element.dataset.reveal = "visible";
+      observer.disconnect();
+    }
     element.dataset.reveal = "waiting";
     observer.observe(element);
     motion.addEventListener("change", reveal);

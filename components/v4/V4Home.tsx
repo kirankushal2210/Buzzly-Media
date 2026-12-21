@@ -1,12 +1,22 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Link from "@/components/Link";
 import { ContactForm } from "@/components/ContactForm";
 import { clientLogos } from "@/lib/clients";
 import { SiteFooter, TopBar } from "./Chrome";
-import { answers, channels, founderBrands, lanes, numbers, ways, work } from "./content";
+import { aboutUs, answers, channels, founderBrands, lanes, numbers, ways, work } from "./content";
 import s from "./v4.module.css";
+
+function scrollToSection(id: string) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+}
 
 type Shown = { field?: string; title: string; copy?: string; poster: string; video?: string; href: string; link: string };
 
@@ -61,8 +71,8 @@ export function V4Home() {
             <h1>Telugu’s industry media <em>network.</em></h1>
             <p lang="te">ఆరోగ్యం, ఇల్లు, ఆహారం, డబ్బు. ప్రతి పరిశ్రమకు ఒక నమ్మకమైన తెలుగు ఛానల్.</p>
             <div className={s.cta}>
-              <a className={`${s.btn} ${s.fill}`} href="#verticals">Watch the shows</a>
-              <a className={`${s.btn} ${s.outline}`} href="#contact">Feature your business</a>
+              <Link className={`${s.btn} ${s.fill}`} href="/work" onClick={scrollToSection("verticals")}>Watch the shows</Link>
+              <Link className={`${s.btn} ${s.outline}`} href="/contact" onClick={scrollToSection("contact")}>Feature your business</Link>
             </div>
           </div>
         </section>
@@ -70,10 +80,32 @@ export function V4Home() {
         <section className={s.network} aria-label="Channels on the Buzzly network">
           <div className={s.wrap}>
             <p>The network</p>
-            {channels.map(c => <a key={c.slug} href={`#channel-${c.slug}`}><i style={{ "--c": c.mark } as CSSProperties} />{c.short}</a>)}
+            {channels.map(c => <Link key={c.slug} href={`/${c.slug}`} onClick={scrollToSection(`channel-${c.slug}`)}><i style={{ "--c": c.mark } as CSSProperties} />{c.short}</Link>)}
             {[["Buzzly Money", "#ffd27a"], ["Buzzly Tech", "#e8452c"]].map(([name, color]) => (
               <span key={name}><i style={{ "--c": color } as CSSProperties} />{name} <small>soon</small></span>
             ))}
+          </div>
+        </section>
+
+        <section className={`${s.band} ${s.aboutSection}`} id="about" aria-labelledby="about-heading">
+          <div className={s.wrap}>
+            <div className={s.aboutGrid}>
+              <div className={s.aboutCopy}>
+                <h2 id="about-heading">About <em>us.</em></h2>
+                {aboutUs.paragraphs.map(text => <p key={text}>{text}</p>)}
+                <div className={s.aboutActions}>
+                  <Link className={`${s.btn} ${s.fill}`} href="/contact" onClick={scrollToSection("contact")}>Feature your business</Link>
+                </div>
+              </div>
+              <div className={s.aboutCards}>
+                {aboutUs.pillars.map(([title, copy]) => (
+                  <div key={title}>
+                    <h3>{title}</h3>
+                    <p>{copy}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -93,7 +125,7 @@ export function V4Home() {
                 <p>{c.line}</p>
                 <ul>{c.shows.map(([show, about]) => <li key={show}><b>{show}</b><span>{about}</span></li>)}</ul>
                 <button type="button" className={s.youtube} onClick={() => soon(c.name)}>Watch on YouTube</button>
-                <Link href={`/contact?industry=${c.slug}#lead-form`}>{c.action} →</Link>
+                <Link href={`/contact?industry=${c.slug}`}>{c.action} →</Link>
               </div>
               <button type="button" className={s.cover} aria-label={`Play ${c.name}`} aria-haspopup="dialog"
                 onClick={() => open({ field: c.badge, title: c.name, copy: c.caption, poster: c.poster, video: c.video, href: `/${c.slug}`, link: "Visit the channel" })}>

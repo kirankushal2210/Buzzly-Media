@@ -44,5 +44,5 @@ export const industries: readonly IndustryItem[] = [
   },
 ];
 export type Industry = IndustryItem;
-export const discovery = "/contact#lead-form";
+export const discovery = "/contact";
 export const mediaPath = (film:string) => "/media/verticals/"+film;

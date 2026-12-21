@@ -66,7 +66,7 @@ export default async function PlaybookPage({ params }: { params: Promise<{ slug:
               <span className="bz-mono">Recommended scope for this playbook</span>
               <h2 id="scope-title">{tier.name}</h2>
               <p>{tier.summary}</p>
-              <Button href={`/contact?scope=${tier.slug}#lead-form`} variant="secondary">Select This Scope →</Button>
+              <Button href={`/contact?scope=${tier.slug}`} variant="secondary">Select This Scope →</Button>
             </SurfaceCard>
           )}
 

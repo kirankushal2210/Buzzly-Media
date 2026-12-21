@@ -81,7 +81,7 @@ export function IndustryShowcases() {
                       <YouTubeGlyph /> Watch on YouTube
                     </button>
                 )}
-                <Link className="industry-secondary" href={"/contact?industry=" + item.slug + "#lead-form"}>
+                <Link className="industry-secondary" href={"/contact?industry=" + item.slug}>
                   Request a call
                 </Link>
               </div>

@@ -67,7 +67,7 @@ export default async function BrandPreview({ params }: { params: Promise<{ id: s
           <p>Reply to the person who sent this, or tell us a little about {business} and we’ll set up a 20-minute call.</p>
           <div className="bp-cta-actions">
             <Link className="cta" href="/contact">Talk to Buzzly ↗︎</Link>
-            <Link className="outlinecta" href="/services#readiness-audit">Get your free Content Engine Score</Link>
+            <Link className="outlinecta" href="/services">Get your free Content Engine Score</Link>
           </div>
         </div>
         <p className="bp-fine">Prepared by Buzzly from publicly available information about {business}. Buzzly is not affiliated with {business}.</p>

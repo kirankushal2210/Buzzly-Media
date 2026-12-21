@@ -59,7 +59,7 @@ export function Clients(){
 export function VerticalPage({item}:{item:Industry}){
  return <Shell><section className="v-section v-page"><h1>{item.name}<em>.</em></h1><p>{item.intro}</p></section>
  <section className="v-section v-split"><Reel item={item}/><div><h2>{item.headline}</h2><p>{item.copy}</p><h3>A show idea</h3><p>{item.idea}</p>
- <Link className="v-button" href={"/contact?industry="+item.slug+"#lead-form"}>Book a Discovery Call ↗</Link></div></section><Approach/><Verticals/><Closing/></Shell>
+ <Link className="v-button" href={"/contact?industry="+item.slug}>Book a Discovery Call ↗</Link></div></section><Approach/><Verticals/><Closing/></Shell>
 }
 export function Hero(){
  return <section className={"v-hero "+mobile.hero}><Background/>

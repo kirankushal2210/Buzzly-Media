@@ -90,6 +90,19 @@ export const founderBrands = [
   { name: "Telangana Dhaba", followers: "23.9K", handle: "telanganadhaba", avatar: "/media/clients/telangana-dhaba.png" },
 ] as const;
 
+export const aboutUs = {
+  paragraphs: [
+    "Buzzly Media is a media company for businesses in Hyderabad. We plan your shows, film your episodes, and run your channels so customers see your work before they call or visit.",
+    "Aravind started Buzzly after growing his own restaurant brands, Telugu Aromas, Pakka Telangana, and Telangana Dhaba, through regular video and storytelling. Today we run our own industry channels and build the same kind of presence for restaurants, clinics, hospitals, and property brands.",
+  ],
+  pillars: [
+    ["Our own channels", "We run Food Stories by Aravind, Buzzly Health, and Buzzly Homes in Telugu, with local specialists, chefs, and builders answering buyer questions."],
+    ["Research and scripts", "We listen to what customers ask your team before they visit or call, then turn those questions into episode scripts and recurring shows."],
+    ["Filming on location", "Our crew shoots at your kitchen, clinic, office, or project site, making podcasts, founder interviews, short films, and short-form reels."],
+    ["Channel growth", "We edit, schedule, and publish across your social accounts, run local brand campaigns, and keep your audience growing."],
+  ] as const,
+};
+
 export const ways = [
   ["Get featured", "Your hospital, project or restaurant on a Buzzly program."],
   ["Sponsor a series", "Your name on a show: health camps, locality reports, food series."],
