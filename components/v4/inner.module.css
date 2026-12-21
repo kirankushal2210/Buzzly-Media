@@ -1,0 +1,141 @@
+/* The inner pages in V4's look. Their layouts come from the older stylesheets, which take colours and type from
+   variables; this file re-points those variables and replaces the few things that are written out by value. */
+.chrome { display: contents; }
+.site {
+  --bk: #0b0410; --pl: #1b0829; --gd: #f2b23a; --gd2: #ffd27a; --mu: #b9a9c4; --ln: rgba(255, 255, 255, .12);
+  --head: "Anek Telugu", "Inter", sans-serif;
+  --edge: max(5vw, calc((100vw - 1240px) / 2), 16px);
+  --bg: var(--bk); --cream: #fff; --soft: var(--mu); --muted: var(--mu); --line: var(--ln); --body: #ddd0e6;
+  --panel: var(--pl); --surface: var(--pl); --card: var(--pl); --tile: #2b1140; --footer-bg: var(--bk);
+  --field: var(--bk); --field-line: rgba(255, 255, 255, .18);
+  --red: var(--gd); --red-hover: var(--gd2); --on-red: var(--bk); --text-on-red: var(--bk); --error: #ff9d8f;
+  --font-display: var(--head); --display: var(--head);
+  color-scheme: dark; min-height: 100vh; overflow-x: clip;
+  background: var(--bk); color: #fff; font: 16px/1.6 "Inter", system-ui, sans-serif;
+}
+:global(body):has(.site) { background: #0b0410; }
+.site :global(.v3) { --display: var(--head); --edge: inherit; }
+.site [id] { scroll-margin-top: 96px; }
+
+/* Type: the old sheets name their fonts on single elements, so this has to win outright */
+.site main *:not(svg, svg *) { font-family: "Inter", system-ui, sans-serif !important; }
+.site main :is(h1, h2, h3, h1 *, h2 *, h3 *, blockquote) { font-family: "Anek Telugu", "Inter", sans-serif !important; font-style: normal !important; }
+.site main :is(h1, h2, h3) { font-weight: 800 !important; letter-spacing: -.01em !important; }
+.site main :is(h1, h2) em { color: var(--gd); }
+.site main h1 { font-size: clamp(48px, 7.4vw, 104px) !important; line-height: 1 !important; text-wrap: balance; }
+.site main h2 { font-size: clamp(34px, 4.8vw, 64px); line-height: 1.06; text-wrap: balance; }
+.site main h3 { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.15; }
+
+/* Buttons */
+.site main :is(:global(.v-button), :global(.v-outline), :global(.cta), :global(.outlinecta)) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 54px; padding: 0 30px;
+  border: 0; border-radius: 999px; font-size: 16px; font-weight: 600; line-height: 1.6; letter-spacing: 0; text-transform: none; text-decoration: none;
+  cursor: pointer; transition: transform .2s, background .2s;
+}
+.site main :is(:global(.v-button), :global(.cta)) { background: var(--gd); color: var(--bk); }
+.site main :is(:global(.v-button), :global(.cta)):hover { background: var(--gd2); color: var(--bk); transform: translateY(-2px); }
+.site main :is(:global(.v-outline), :global(.outlinecta)) { background: none; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.site main :is(:global(.v-outline), :global(.outlinecta)):hover { background: none; color: var(--gd); box-shadow: inset 0 0 0 1.5px var(--gd); transform: translateY(-2px); }
+.site main :focus-visible { outline: 3px solid var(--gd); outline-offset: 3px; }
+
+/* About, Work, Contact and the channel pages (Showcase.tsx) */
+.site :global(.v-section) { padding-block: clamp(56px, 7vw, 108px); }
+.site :global(.v-page) { background: radial-gradient(90% 120% at 50% 0%, #3a1a57 0%, var(--bk) 70%); }
+.site :global(.v-split) { gap: clamp(32px, 6vw, 96px); }
+.site :global(.v3) p { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; }
+.site :global(.v3 .v-page) > p { font-size: clamp(18px, 1.7vw, 22px); color: #eadff0; }
+.site :global(.v3) figure video, .site :global(.v3) figure img, .site :global(.v-camera) { border-radius: 28px; background-color: var(--pl); }
+.site :global(.v3) figcaption { font-size: 16px; font-weight: 600; }
+.site :global(.v-logos) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.site :global(.v-logos) > div { height: 150px; border-radius: 18px; }
+.site :global(.v-end) { background: #fbf5ea; color: var(--bk); padding: clamp(56px, 7vw, 100px) var(--edge); }
+.site main :global(.v-end) h2 em { color: #8a5306; }
+.site main :global(.v-end) a {
+  display: inline-flex; align-items: center; min-height: 54px; padding: 0 30px; border: 0; border-radius: 999px; background: var(--bk); color: #fff;
+  font-size: 16px; font-weight: 600; transform: none;
+}
+.site main :global(.v-end) a:hover { background: #2b1140; }
+.site main :global(.v-end) a:focus-visible { outline-color: var(--bk); }
+
+/* Contact form */
+.site main :global(#lead-form) { background: var(--pl); border: 1px solid var(--ln); border-radius: 28px; padding: clamp(24px, 2.6vw, 36px); }
+.site main :global(#lead-form) h2 { font-size: clamp(28px, 2.8vw, 38px); margin: 0 0 24px; }
+.site main :global(.contact-form) label { font-size: 14px; font-weight: 600; color: #fff; }
+.site main :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="file"], [type="range"]) {
+  min-height: 52px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px; background: var(--bk); color: #fff; padding: 0 16px; font-size: 16px;
+}
+.site main textarea { min-height: 120px; padding-block: 14px !important; }
+.site main :global(.contact-form) button { min-height: 54px; border: 0; border-radius: 999px; background: var(--gd); color: var(--bk); font-size: 16px; font-weight: 600; }
+.site main :global(.contact-form) button:hover { background: var(--gd2); }
+
+@media (max-width: 860px) {
+  .site :global(.v-logos) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site :global(.v-logos) > div { height: 118px; }
+  .site :global(.v3) figure video, .site :global(.v3) figure img, .site :global(.v-camera) { border-radius: 20px; }
+}
+
+/* ---------- Insights, Careers, Team, Clients, Services, legal pages (Interior.tsx) ---------- */
+.site main:global(.interior) { min-height: 0; }
+.site main:global(.interior) > section:not(:global(.services-banner)) { padding-inline: var(--edge) !important; max-width: none; }
+.site main :global(.interior-hero) {
+  padding-block: clamp(56px, 7vw, 108px) !important; border-bottom: 1px solid var(--ln);
+  background: radial-gradient(90% 120% at 50% 0%, #3a1a57 0%, var(--bk) 70%);
+}
+.site main :global(.interior-intro) { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: #eadff0; max-width: 40ch; }
+.site main :global(.services-banner) * { font-family: "Anek Telugu", "Inter", sans-serif !important; font-weight: 800; }
+
+/* Cards: rounded plum panels instead of square ones with corner brackets */
+.site main :is(:global(.bz-card), :global(.careers-empty)) { background: var(--pl) !important; border: 1px solid var(--ln) !important; border-radius: 24px; box-shadow: none; }
+.site main :global(.bz-card.is-featured) { border-color: var(--gd) !important; }
+.site main :is(:global(.bz-card), :global(.careers-empty)):not(:global(.playbook-card))::before, .site main :is(:global(.bz-card), :global(.careers-empty))::after { display: none; }
+.site main :global(.playbook-card):is(:hover, :focus-within) { border-color: var(--gd) !important; }
+.site main :is(:global(.bz-btn), :global(.careers-apply-btn), :global(.services-story) > div > a) {
+  min-height: 50px; padding: 0 26px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: 0;
+}
+.site main :global(.bz-btn-secondary) { border: 0; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.site main :global(.bz-btn-secondary):hover { color: var(--gd); box-shadow: inset 0 0 0 1.5px var(--gd); }
+.site main :is(:global(.bz-badge), :global(.filter-pill), :global(.bz-chip) span, :global(.readiness-form) label > span) { border-radius: 999px; }
+.site main :global(.filter-pill) { font-size: 14px; }
+.site main :is(:global(.bz-badge), :global(.bz-mono), :global(.bz-eyebrow)) { font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.site main :global(.crew-face) { border-radius: 18px; overflow: hidden; }
+
+/* Headings that label a card, a list row or a clause are smaller than section titles */
+.site main :global(.playbook-card) h2 { font-size: clamp(22px, 1.9vw, 26px); line-height: 1.2; }
+.site main :is(:global(.careers-why), :global(.interior-list)) h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; }
+.site main :is(:global(.legal-body), :global(.playbook-body)) h2 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.2; }
+.site main :global(.playbook) h1 { font-size: clamp(38px, 4.8vw, 64px) !important; line-height: 1.08 !important; }
+.site main :global(.playbook-takeaways) h2 { font-size: 22px; color: var(--gd); }
+.site main :global(.playbook-body) blockquote { border-color: var(--gd); }
+
+/* "Our verticals" on About and the channel pages */
+.site :global(.v3 .industry-films) { background: var(--bk); color: #fff; padding-block: clamp(56px, 7vw, 108px); }
+.site main :global(.industry-heading) h2 { font-size: clamp(36px, 5.2vw, 72px); }
+.site main :global(.industry-heading) h2 em { color: var(--gd); }
+.site main :global(.industry-heading) p { color: var(--mu); }
+.site :global(.industry-panels) { gap: 16px; }
+.site :global(.industry-panel) { border-radius: 28px; background: var(--pl); }
+.site :global(.industry-panel) small { border-radius: 999px; background: var(--bk); }
+.site :global(.industry-panel):is(:hover, :focus-visible) svg { background: var(--gd); border-color: var(--gd); color: var(--bk); }
+.site main :global(.contact-form) button { width: 100%; }
+.site main:global(.playbook) h1 { font-size: clamp(36px, 4.4vw, 60px) !important; line-height: 1.1 !important; margin-top: 18px; }
+.site main :is(h1, h2, h3) em { font-weight: inherit !important; }
+.site main :global(.services-story) > div > a { display: inline-flex; align-items: center; }
+.site main :global(.crew-word) { font-family: "Anek Telugu", "Inter", sans-serif !important; font-weight: 800; }
+.site main :global(.careers-manifesto) p { font-family: "Anek Telugu", "Inter", sans-serif !important; font-weight: 700; line-height: 1.15; }
+
+/* What-we-do pages */
+.site main :global(.company-detail-film) { background: var(--pl) !important; border-radius: 28px; overflow: hidden; margin-top: 40px; }
+.site main :global(.company-detail-film) > span { background: var(--gd) !important; color: var(--bk) !important; border-radius: 999px; }
+.site main :global(.company-detail-next) > a:not(:global(.company-detail-back)) { font-family: "Anek Telugu", "Inter", sans-serif !important; font-size: clamp(28px, 3.4vw, 46px); font-weight: 700; line-height: 1.2; }
+.site main :global(.company-detail-next) > a > span { font-size: .8em; }
+
+/* Logo page: its palette swatches and light cards are content and keep their colours */
+.site main :is(:global(.logo-anatomy-card), :global(.logo-variant-card.dark-card), :global(.color-swatch), :global(.assets-table-wrap)) { background: var(--pl); border-color: var(--ln); border-radius: 18px; }
+.site main :global(.logo-variant-card) { border-radius: 18px; }
+.site main :global(.logo-hero-badge) { background: none; border-color: var(--gd); color: var(--gd); }
+.site main :global(.download-pill) { background: none; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; }
+.site main :global(.download-pill):hover { background: var(--gd); border-color: var(--gd); color: var(--bk); }
+
+/* Nothing smaller than 13px */
+.site main :is(:global(.interior-eyebrow), :global(.crew-role-line), :global(.contact-status), :global(.legal-toc) :is(a, p, span), :global(.company-detail-film) > span,
+  :global(.company-detail-next) > span, :global(.logo-hero-badge), :global(.playbook-back)) { font-size: 13px !important; letter-spacing: 0 !important; }

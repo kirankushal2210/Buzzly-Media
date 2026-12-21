@@ -81,6 +81,7 @@ export const clientLogos: ClientLogo[] = [
   { name: "Dr. Shashank, Bariatric and Robotics", logo: "/media/clients/dr-shashank.webp" },
   { name: "MAMS Hospitals", logo: "/media/clients/mams-hospitals.webp" },
   { name: "Pakka Telangana", logo: "/media/clients/pakka-telangana.webp" },
+  { name: "Telangana Dhaba", logo: "/media/clients/telangana-dhaba.png" },
   { name: "The Ortho Family", logo: "/media/clients/the-ortho-family.webp" },
   { name: "Mastaru Gari Military Hotel", logo: "/media/clients/mastaru-gari.webp", background: "#702014" },
 ];

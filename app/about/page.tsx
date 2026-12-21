@@ -1,58 +1,8 @@
-import Link from "@/components/Link";
-import type { Metadata } from "next";
-import { Interior } from "@/components/Interior";
-import { companies } from "@/lib/content";
-import { InViewVideo } from "@/components/InViewVideo";
-import { TechStack } from "@/components/TechStack";
-import { Button } from "@/components/ui/core";
-import { TeamCrew } from "@/components/team/TeamCrew";
-
-export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "About Buzzly, a Content-Led Company Builder", description: "Buzzly is a technology-led company builder with content at its core: film direction, distribution strategy and web, AI and technology operations under one roof." };
-
-const principles = [
-  { title: "Distribution Over Decoration", copy: "Cinema-grade craft only works when engineered for watch-time retention and buyer conversion." },
-  { title: "Tech Inside the Workflow", copy: "AI-assisted hook analysis, automated multi-channel publishing, and custom web funnels sit alongside cameras and scripts." },
-  { title: "Skin in the Game", copy: "We build and scale our own ventures across Food, Healthcare, and Real Estate using the exact engine we deploy for partners." },
-  { title: "Speed With Taste", copy: "High-output publishing cadences without sacrificing editorial restraint or brand clarity." },
-];
-
-
-export default function About() {
-  return (
-    <Interior title="We build brands through content." intro="Ours and everyone else’s.">
-      <section className="about-manifesto"><span>WHAT BUZZLY IS ↗︎</span><p>A technology-led company builder with content at its core. We build our own businesses and help ambitious partners build the reach around theirs.</p></section>
-      <section className="about-two-worlds" aria-label="How Buzzly builds"><div><span>01 / OUR SUB-COMPANIES</span><h2>We build<br /><em>our own.</em></h2><p>De Food Kampney, Buzzly Health, and Buzzly Properties are three distinct sub-companies founded, owned, and operated by Buzzly.</p><Link href="/companies">Explore Our Sub-Companies ↗︎</Link></div><div><span>02 / PARTNER WORK</span><h2>And help<br /><em>build yours.</em></h2><p>Strategy, content, and distribution for ambitious outside businesses ready to scale.</p><Link href="/services">Explore What We Do ↗︎</Link></div></section>
-      <section className="about-filmstrip" aria-label="The Buzzly sub-companies in motion">{companies.map(c => <Link key={c.slug} href={`/companies/${c.slug}`} aria-label={`Explore ${c.name}`}><InViewVideo src={c.promo} poster={c.promoPoster} /><span>{c.name} ↗︎</span></Link>)}</section>
-
-      <section className="builders" aria-labelledby="principles-title">
-        <div className="builders-head">
-          <h2 id="principles-title">How we<br /><em>actually work.</em></h2>
-          <p>Four rules that decide what we make, how we make it, and what we refuse to make.</p>
-        </div>
-        <ol className="builders-principles">
-          {principles.map((principle, index) => (
-            <li key={principle.title}><span className="bz-mono">0{index + 1}</span><h3>{principle.title}</h3><p>{principle.copy}</p></li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="studio" aria-labelledby="studio-title">
-        <div className="builders-head">
-          <h2 id="studio-title">Three pods.<br /><em>One roof.</em></h2>
-          <p>Most brands hire a production house, a social agency and a web developer, then spend their week making them talk to each other. At Buzzly these three pods work as one team.</p>
-        </div>
-        <TeamCrew />
-        <p className="studio-more"><Link href="/team">Meet the team ↗︎</Link> · <Link href="/careers">Join us ↗︎</Link></p>
-      </section>
-
-      <TechStack id="about-stack" />
-
-      <section className="about-close"><h2>Make the brand.<br /><em>Make it seen.</em></h2><p>Content can give a business a story people understand. Distribution can help that story reach the people it is made for.</p>
-        <div className="about-close-actions">
-          <Button href="/contact" size="lg">Start a Project →</Button>
-          <Button href="/services#readiness-audit" variant="ghost">Take the Free Content Readiness Audit</Button>
-        </div>
-      </section>
-    </Interior>
-  );
+import {pageMetadata} from "@/lib/page-metadata";
+import {Shell,Actions,Approach,Verticals,Closing} from "@/components/Showcase";
+import {aboutUs} from "@/components/v4/content";
+export const metadata = pageMetadata("About Buzzly Media", "Meet Buzzly Media, a Hyderabad media company building content channels for food, healthcare and real estate businesses.", "/about");
+export default function About(){
+ return <Shell><section className="v-section v-page"><h1>About <em>us.</em></h1>{aboutUs.paragraphs.map(text=><p key={text}>{text}</p>)}<Actions/></section>
+ <section className="v-section v-split"><div className="v-camera"/><div><h2>Built for <em>businesses.</em></h2><p>Buzzly Media works with restaurants, hospitals, clinics, and real estate developers across Hyderabad to build media channels customers trust.</p><p>Our team manages strategy, scripting, on-location filming, editing, and social publishing across food, healthcare, and property.</p></div></section><section id="founder" className="v-section"><h2>The <em>founder.</em></h2><p>Aravind is the Founder of Buzzly Media. Before starting Buzzly, he built and grew Telugu Aromas, Pakka Telangana, and Telangana Dhaba through consistent video and storytelling.</p></section><Approach/><Verticals/><Closing/></Shell>
 }

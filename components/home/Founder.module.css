@@ -1,0 +1,132 @@
+.band {
+  --ink: #141414;
+  --paper: #f6f2ea;
+  --accent: #e03a2e;
+  --muted: color-mix(in srgb, var(--paper) 75%, transparent);
+  --card: #1c1b1a;
+  padding: clamp(56px, 7vw, 112px) var(--edge, 5vw);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "DM Sans", sans-serif;
+  scroll-margin-top: 84px;
+}
+
+:global([data-theme="light"]) .band { --ink: #fff; --paper: #141414; --accent: #c8261e; --card: #f6f2ea; }
+
+.layout {
+  max-width: 1240px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.portrait, .card {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+  color: var(--muted);
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/5;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+
+.band .copy h2 {
+  font: 800 14px/1.3 "DM Sans", sans-serif;
+  letter-spacing: .14em;
+  color: var(--accent);
+  margin: 0;
+}
+
+.copy blockquote {
+  margin: 20px 0 24px;
+  font: 700 clamp(30px, 3.2vw, 46px)/1.1 "DM Sans", sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.band .copy p {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.copy { container-type: inline-size; }
+.copy strong, .card b { color: var(--paper); font-weight: 700; }
+.brands {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.brands .card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+  padding: clamp(16px, 1.6vw, 24px);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.avatar { display: grid; place-items: center; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; background: #ead4b4; color: #954528; }
+.avatar img { display: block; width: 85%; height: 85%; object-fit: contain; }
+.avatar[data-brand="telanganadhaba"] { background: white; }
+/* Frame the profile photo within the supplied 790 x 335 Instagram screenshot. */
+.avatar[data-brand="telugu_aromas"] { position: relative; background: #193d32; }
+.avatar[data-brand="telugu_aromas"] img {
+  position: absolute;
+  width: calc(790 / 186 * 100%);
+  height: auto;
+  max-width: none;
+  left: calc(-64 / 186 * 100%);
+  top: calc(-74 / 186 * 100%);
+}
+.profile { display: grid; gap: 5px; min-width: 0; }
+.card .handle { display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-wrap: anywhere; font-size: 15px; }
+.handle span { flex: none; font-size: 20px; }
+.brandName { color: var(--muted); }
+.followers { display: flex; align-items: baseline; gap: 5px; }
+.instagram { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.card b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.card:is(:hover, :focus-visible) { border-color: var(--accent); }
+.card:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .2s ease, border-color .2s ease; }
+  .card:hover { transform: translateY(-2px); }
+}
+@media (max-width: 940px) {
+  .layout { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
+  .portrait { max-width: 420px; justify-self: center; }
+}
+@container (min-width: 594px) {
+  .brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .brands .card { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .card .handle { font-size: 14px; gap: 4px; }
+}
+@container (max-width: 315px) {
+  .brands .card { padding: 12px; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+  .avatar { width: 48px; height: 48px; }
+  .card .handle { font-size: 13px; gap: 4px; }
+}

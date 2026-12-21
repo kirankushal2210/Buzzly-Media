@@ -1,0 +1,59 @@
+/* The cord hangs from the top of the header, through it, and ends just below so the handle is free to grab. */
+.slot {
+  --drop: 136px;
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 24px;
+}
+.cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  transform-origin: 0 0;
+}
+.line {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: var(--drop);
+  background: var(--cream);
+  transform-origin: 50% 0;
+}
+.slot .knob {
+  position: absolute;
+  top: calc(var(--drop) - 8px);
+  left: -22px;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  width: 44px;
+  height: 58px;
+  padding: 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.slot .knob:active { cursor: grabbing; }
+.slot .knob:focus-visible { outline: none; }
+.slot .knob:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 4px;
+  height: 1.5px;
+  background: var(--red);
+}
+/* Inner pages start with their title right under the header: keep the handle above it. */
+:global(.v-header.interior) .slot { --drop: 88px; }
+@media (max-width: 750px) {
+  .slot { --drop: 104px; width: 20px; }
+  :global(.v-header.interior) .slot { --drop: 68px; }
+}
+@media (max-width: 340px) { .slot { width: 12px; } }

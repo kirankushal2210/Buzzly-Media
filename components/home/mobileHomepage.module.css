@@ -1,0 +1,40 @@
+@media (max-width: 899px), (pointer: coarse) and (max-height: 600px) {
+  .shell { width: 100%; max-width: 100%; overflow-x: clip; }
+  .shell :global(header.v-header) { box-sizing: border-box; padding-inline: 16px; gap: 8px; }
+  /* Phones keep the desktop header button style (serif, tilted). */
+  .shell :global(header.v-header .v-button) { min-height: 44px; white-space: nowrap; }
+  .shell :global(header.v-header .v-button svg) { width: 14px; height: 14px; }
+  .shell :global(header.v-header .v-brand) { margin-right: auto; min-width: 0; }
+  .hero.hero {
+    box-sizing: border-box;
+    min-height: 100svh;
+    min-height: 100dvh;
+    margin-top: -72px;
+    padding: calc(104px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(68px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    overflow: hidden;
+  }
+  .hero > div:nth-child(2) { width: 100%; min-width: 0; }
+  /* Headline, accent line and buttons keep the desktop type and side-by-side buttons (app/v3.css). */
+  .hero.hero h1 { overflow-wrap: normal; }
+  .hero.hero > div:nth-child(2) a { min-height: 48px; }
+  .hero > small { max-width: calc(100% - 88px); }
+  .hero :global(.v-poster-wall) { width: 180%; left: -40%; height: 100%; }
+  .hero :global(.v-poster-column) { height: 100%; }
+  .hero :global(.v-poster-group) { height: 100%; display: flex; padding: 0; }
+  .hero :global(.v-poster-track) { height: 100%; }
+  .hero :global(.v-poster) { flex: 1 1 0; min-height: 0; }
+  .hero :global(.v-poster img) { object-fit: cover; }
+}
+@media (min-width: 751px) and (max-width: 899px) {
+  .hero.hero { margin-top: -82px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero.hero { padding-top: 98px; padding-bottom: 52px; }
+}
+
+/* Room for the light cord beside the logo, button and menu. */
+@media (max-width: 750px) {
+  .shell :global(header.v-header .v-brand) { flex: none; }
+  .shell :global(header.v-header .v-button) { font-size: 15.5px; padding: 10px; }
+  .shell :global(header.v-header .v-button svg) { display: none; }
+}

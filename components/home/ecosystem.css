@@ -1,0 +1,16 @@
+@import "tailwindcss/theme.css" layer(theme) prefix(eco);
+@import "tailwindcss/utilities.css" source(none) prefix(eco) important;
+@source "./WhatBuzzlyDoes.tsx";
+
+@keyframes eco-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes eco-caption {
+  0%, 100% { transform: scaleX(.7); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+}
+@keyframes eco-publish {
+  0%, 100% { opacity: .3; }
+  50% { opacity: 1; }
+}

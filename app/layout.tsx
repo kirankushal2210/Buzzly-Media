@@ -19,9 +19,9 @@ import "./motion.css";
 import { siteDescription, siteName, siteTitle, siteUrl, socialLinks } from "@/lib/site";
 import { ScrollReset } from "@/components/ScrollReset";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
-import { companies } from "@/lib/content";
+import "./v3.css";
 
-const shareDescription = "We build brands through content—our own sub-companies and ambitious outside partners’ businesses.";
+const shareDescription = siteDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -54,13 +54,12 @@ const structuredData = {
       logo: { "@type": "ImageObject", url: `${siteUrl}/logo/buzzly-logo-card.png`, width: 270, height: 265 },
       image: `${siteUrl}/opengraph-image`,
       description: siteDescription,
-      slogan: "Building brands through content.",
+      slogan: "We build brands through content.",
       ...(socialLinks.length ? { sameAs: socialLinks } : {}),
       contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${siteUrl}/contact`, availableLanguage: ["en"] },
       address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
       areaServed: "IN",
-      knowsAbout: ["Brand strategy", "Content production", "Short-form video", "Social media management", "Content distribution", "Creator marketing", "Web and AI technology for marketing"],
-      subOrganization: companies.map(company => ({ "@type": "Organization", "@id": `${siteUrl}/companies/${company.slug}#organization`, name: company.name, url: `${siteUrl}/companies/${company.slug}` })),
+      knowsAbout: ["Content production", "Social media management", "Content distribution"],
     },
     {
       "@type": "WebSite",
@@ -74,7 +73,7 @@ const structuredData = {
   ],
 };
 
-const fonts = ["dm-sans-latin", "instrument-serif-latin", "instrument-serif-italic-latin"];
+const fonts = ["inter-latin", "anek-telugu-telugu"];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   // One preload hint per critical font (React dedupes these; <link> tags were emitted twice).
@@ -82,8 +81,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en" suppressHydrationWarning><head>
     {/* Picks light or dark before first paint (Auto: dark 6 PM–6 AM on the visitor's clock). */}
     <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
-    {/* Owner decision: a browser refresh on any interior page returns to the homepage (so the site always re-enters through the intro). Fresh loads and in-app navigation are untouched; otherwise start at the top unless a #hash targets a section. */}
-    <script dangerouslySetInnerHTML={{ __html: "(function(){try{if('scrollRestoration' in history){history.scrollRestoration='manual';}var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var isReload=nav.type==='reload'||(window.performance&&window.performance.navigation&&window.performance.navigation.type===1);if(isReload&&window.location.pathname!=='/'&&!/^\\/(admin|portal)(\\/|$)/.test(window.location.pathname)){window.location.replace('/');return;}if(!window.location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}}catch(e){}})();" }} />
+    {/* Only the previous homepage, the portal and admin still follow light/dark; every other page is dark by design. */}
+    <script dangerouslySetInnerHTML={{ __html: "if(!/^\\/(v3|portal|admin)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme='dark'" }} />
+    <script dangerouslySetInnerHTML={{ __html: "(function(){try{if('scrollRestoration' in history){history.scrollRestoration='manual';}if(!window.location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}}catch(e){}})();" }} />
     {/* Enables scroll-reveal styles only when JavaScript runs; content stays visible otherwise. */}
     <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />

@@ -34,10 +34,14 @@ export default async function ScenePage({ params }: { params: Promise<{ slug: st
 
   return (
     <Interior title={scene.label} intro={scene.intro}>
-      <JsonLd data={breadcrumbs([{ name: "What we do", path: "/#what-we-do" }, { name: scene.label, path: scenePath(scene) }])} />
+      <JsonLd data={breadcrumbs([{ name: "What we do", path: "/services" }, { name: scene.label, path: scenePath(scene) }])} />
       <section className="company-detail-film scene-detail-photo">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 900×720 photo, the page's opening picture */}
-        <img src={scene.photo} alt="" width={900} height={720} fetchPriority="high" decoding="async" />
+        {scene.video ? (
+          <video controls playsInline preload="metadata" poster={scene.poster ?? scene.photo} src={scene.video} aria-label={scene.label} style={{ objectFit: "contain", background: "#100e0e" }} />
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element -- a fixed 900×720 photo, the page's opening picture */
+          <img src={scene.photo} alt="" width={900} height={720} fetchPriority="high" decoding="async" />
+        )}
         <span>{vertical.toUpperCase()}</span>
       </section>
       <section className="company-detail-story">
@@ -53,8 +57,8 @@ export default async function ScenePage({ params }: { params: Promise<{ slug: st
             {scene.includes.map(item => <li key={item.title}><strong>{item.title}:</strong> {item.copy}</li>)}
           </ul>
           <p>
-            <Link href={`/contact?interest=${scene.interest}#lead-form`}>{scene.cta} ↗︎</Link>
-            <Link href={`/#vertical-${scene.vertical}`}>See {vertical} on the homepage ↗︎</Link>
+            <Link href={`/contact?interest=${scene.interest}`}>{scene.cta} ↗︎</Link>
+            <Link href="/work">See {vertical} work ↗︎</Link>
           </p>
         </div>
       </section>
@@ -63,7 +67,7 @@ export default async function ScenePage({ params }: { params: Promise<{ slug: st
         {siblings.map(other => <Link key={other.slug} href={scenePath(other)}>{other.label}<span>↗︎</span></Link>)}
         <span className="scene-detail-also">ALSO WHAT WE DO</span>
         {others.map(other => <Link key={other.slug} href={scenePath(other)}>{other.label}<span>↗︎</span></Link>)}
-        <Link className="company-detail-back" href="/#what-we-do">← Back to what we do</Link>
+        <Link className="company-detail-back" href="/services">← Back to services</Link>
       </section>
     </Interior>
   );

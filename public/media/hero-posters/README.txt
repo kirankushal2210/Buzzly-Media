@@ -1,0 +1,1 @@
+Place approved hero poster images in this folder. Use JPG, PNG or WebP files with descriptive names (for example, food-restaurant-01.jpg or health-clinic-01.webp). Tell us when the files are ready so they can be curated and added to the hero wall. Please do not put private or unapproved material here: files in public are publicly accessible.

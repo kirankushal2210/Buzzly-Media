@@ -1,0 +1,33 @@
+.v3 .network-strip{
+  --cream:#f5efdf;--soft:#bbb5a9;--line:#403b38;--red:#ef342d;
+  display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,2.1fr) auto;
+  align-items:center;gap:clamp(20px,3vw,52px);
+  padding:clamp(30px,3.8vw,56px) var(--edge);
+  background:#151313;color:var(--cream);border-bottom:1px solid var(--line);
+  font-family:"DM Sans",sans-serif;
+}
+.network-strip-heading{font-size:clamp(23px,2.3vw,38px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.network-strip-heading span{color:var(--red)}
+.network-strip-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line)}
+.network-strip-links a{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:78px;padding:10px clamp(12px,1.8vw,28px);border-right:1px solid var(--line);font-size:clamp(16px,1.35vw,22px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.network-strip-links small{display:block;color:var(--soft);font-size:12px;font-weight:400;letter-spacing:0;margin-top:12px}
+.network-strip-links svg{color:var(--red);flex-shrink:0;transition:transform .2s}
+.network-strip-links a:hover svg,.network-strip-links a:focus-visible svg{transform:translate(3px,-3px)}
+.v3 .network-strip-soon{font:500 13px/1.5 "DM Sans",sans-serif;color:var(--soft);margin:0;max-width:120px}
+.network-strip-soon span{color:var(--cream)}
+.network-strip-soon small{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-top:5px}
+.network-strip a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:1100px){
+  .v3 .network-strip{grid-template-columns:1fr;gap:20px}
+  .network-strip-heading br{display:none}
+  .v3 .network-strip-soon{max-width:none}
+  .network-strip-soon small{display:inline;margin-left:8px}
+}
+@media(max-width:650px){
+  .v3 .network-strip{gap:16px;padding-block:30px}
+  .network-strip-links{display:block;border-left:0;border-top:1px solid var(--line)}
+  .network-strip-links a{min-height:55px;padding:12px 0;border-right:0;border-bottom:1px solid var(--line);font-size:19px;align-items:center}
+  .network-strip-links small{display:inline;margin:0 0 0 10px;font-size:11px}
+  .network-strip-heading{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){.network-strip-links svg{transition:none}}

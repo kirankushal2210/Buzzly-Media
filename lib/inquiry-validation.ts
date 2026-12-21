@@ -7,7 +7,7 @@ export const LIMITS = { name: [2, 100], email: [3, 200], company: [0, 120], mess
 /** The form topics: the two verticals first (Buzzly Media; Social Media Marketing), then the rest. */
 export const INTERESTS = ["media", "social", "partnership", "careers", "other"] as const;
 
-export type InquiryField = "name" | "email" | "company" | "interest" | "message";
+export type InquiryField = "phone" | "industry" | "name" | "email" | "company" | "interest" | "message";
 export type InquiryErrors = Partial<Record<InquiryField, string>>;
 export type ValidInquiry = { name: string; email: string; company: string; interest: string; message: string };
 
@@ -20,7 +20,7 @@ export function validateInquiry(input: Record<string, unknown>): { ok: true; val
   const email = clean(input.email).toLowerCase();
   const company = clean(input.company).replace(/\s+/g, " ");
   const interest = clean(input.interest);
-  const message = clean(input.message);
+  let message = clean(input.message);
   const errors: InquiryErrors = {};
 
   if (!name) errors.name = "Please tell us your name.";
@@ -39,5 +39,14 @@ export function validateInquiry(input: Record<string, unknown>): { ok: true; val
   else if (message.length < LIMITS.message[0]) errors.message = `A few more words, please — at least ${LIMITS.message[0]} characters (${message.length} so far).`;
   else if (message.length > LIMITS.message[1]) errors.message = "Please keep your message under 5,000 characters.";
 
+  // Keep the existing email, storage and notification contract for all enquiry types.
+  if ("industry" in input || "phone" in input) {
+    const phone = clean(input.phone);
+    const industry = clean(input.industry);
+    if (!company) errors.company = "Please add your business name.";
+    if (!/^\+?[0-9 ()-]{8,24}$/.test(phone) || !/^\d{8,15}$/.test(phone.replace(/\D/g, ""))) errors.phone = "Enter a valid phone number.";
+    if (!["food","health","properties","other"].includes(industry)) errors.industry = "Select your industry.";
+    message = `Discovery call · ${industry}\nPhone: ${phone}\n\n${message}`;
+  }
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value: { name, email, company, interest, message } };
 }

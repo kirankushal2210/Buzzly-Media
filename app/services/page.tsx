@@ -42,7 +42,7 @@ export default function Services() {
               {tier.badge && <span className="bz-mono tier-term">{tier.term}</span>}
               <p className="tier-summary">{tier.summary}</p>
               <ul className="tier-list">{tier.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
-              <Button href={`/contact?scope=${tier.slug}#lead-form`} variant={tier.badge ? "primary" : "secondary"} className="tier-cta">Select This Scope →</Button>
+              <Button href={`/contact?scope=${tier.slug}`} variant={tier.badge ? "primary" : "secondary"} className="tier-cta">Select This Scope →</Button>
             </SurfaceCard>
           ))}
         </ol>

@@ -4,7 +4,7 @@ import { Interior } from "@/components/Interior";
 import { companies } from "@/lib/content";
 import { InViewVideo } from "@/components/InViewVideo";
 
-export const metadata: Metadata = { alternates: { canonical: "/companies" }, title: "Our Sub-Companies in Food, Health and Property", description: "Meet the three dedicated sub-companies Buzzly Media is building: De Food Kampney, Buzzly Health, and Buzzly Properties." };
+export const metadata: Metadata = { alternates: { canonical: "/companies" }, title: "Our Sub-Companies in Food, Health and Property", description: "Meet the three dedicated sub-companies Buzzly Media is building: De Food Kampney, Buzzly Health, and Buzzly Homes." };
 
 export default function Companies() {
   return (

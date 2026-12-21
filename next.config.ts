@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   },
   // Buzzly gives no refunds and takes no payments on the site, so the old refund policy page is gone; old links land on the homepage.
   async redirects() {
-    return [{ source: "/refund", destination: "/", permanent: true }];
+    return [{source:"/companies",destination:"/work",permanent:true}, ...["companies","work"].flatMap(base=>["de-food-kampney","buzzly-health","buzzly-properties"].map((slug,index)=>({source:"/"+base+"/"+slug,destination:["/food","/health","/properties"][index],permanent:true}))), { source: "/refund", destination: "/", permanent: true }, { source: "/v4", destination: "/", permanent: false }];
   },
   async headers() {
     const security = Object.entries(baseHeaders).map(([key, value]) => ({ key, value }));

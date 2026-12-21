@@ -95,22 +95,22 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "buzzly-properties",
     title: "Space to grow, on screen.",
-    client: "Buzzly Properties",
+    client: "Buzzly Homes",
     isSubCompany: true,
     category: "real-estate",
     categoryLabel: "Property Sub-Company",
     year: "2026",
-    summary: "Developing the brand world and film walkthroughs for Buzzly Properties, an internal real estate sub-company of Buzzly Media.",
+    summary: "Developing the brand world and film walkthroughs for Buzzly Homes, an internal real estate sub-company of Buzzly Media.",
     services: ["Brand world", "Company film", "Listing content"],
     problem:
-      "Property marketing is usually a grid of identical photos. Buzzly Properties needed content that helps people imagine living or working in a space before they visit it.",
+      "Property marketing is usually a grid of identical photos. Buzzly Homes needed content that helps people imagine living or working in a space before they visit it.",
     solution: [
       "Built a cinematic style for walkthroughs that follows light and movement through a space.",
       "Produced a company film that sets the tone for every future listing.",
       "Created reusable formats for short-form tours and neighbourhood stories.",
     ],
     results:
-      "Buzzly Properties launches with a distinctive film language. Enquiry and reach figures will appear here once verified.",
+      "Buzzly Homes launches with a distinctive film language. Enquiry and reach figures will appear here once verified.",
     stats: [
       { value: "01", label: "Company film produced" },
       { value: "Sub-Company", label: "Buzzly Venture" },

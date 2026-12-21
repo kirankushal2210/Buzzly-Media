@@ -34,7 +34,7 @@ export const careerAreas = [
 
 /** Why the work here is different — each point maps to something the site already says about Buzzly. */
 export const whyBuzzly = [
-  { title: "Brands we own, not only briefs.", copy: "De Food Kampney, Buzzly Health and Buzzly Properties are sub-companies founded and operated by Buzzly. You build for them as well as for outside partners." },
+  { title: "Brands we own, not only briefs.", copy: "De Food Kampney, Buzzly Health and Buzzly Homes are sub-companies founded and operated by Buzzly. You build for them as well as for outside partners." },
   { title: "Content with a point of view.", copy: "We would rather make one thing people want to watch than ten things they scroll past. Taste and judgement matter as much as speed." },
   { title: "Technology is part of the craft.", copy: "Tools, data and systems sit next to cameras and copy. Curiosity about how things work is expected in every role." },
 ];

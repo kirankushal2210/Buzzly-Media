@@ -1,0 +1,74 @@
+.v3 .why-buzzly {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: clamp(40px, 7vw, 140px);
+  padding: clamp(64px, 7vw, 136px) var(--edge);
+  --why-bg: #f5efdf; --why-ink: #151313; --why-soft: #514841;
+  background: var(--why-bg);
+  color: var(--why-ink);
+  font-family: "DM Sans", sans-serif;
+  --why-accent: #b6221b;
+}
+[data-theme="dark"] .v3 .why-buzzly { --why-bg: #191817; --why-ink: #f5efdf; --why-soft: #bbb5a9; --why-accent: #ff5149; }
+.v3 .why-buzzly h2 {
+  font: 700 clamp(48px, 6vw, 96px)/1 "DM Sans", sans-serif;
+  letter-spacing: -.04em;
+}
+.why-buzzly h2 span, .why-buzzly summary span, .why-buzzly summary svg {
+  color: var(--why-accent);
+}
+.v3 .why-buzzly p {
+  color: var(--why-soft);
+  font-size: clamp(16px, 1.25vw, 21px);
+  line-height: 1.5;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+.v3 .why-buzzly h2 + p {
+  color: inherit;
+  font-size: clamp(20px, 1.7vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.v3 .why-buzzly a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--why-accent);
+  text-underline-offset: 6px;
+}
+.why-questions { border-top: 1px solid color-mix(in srgb, var(--why-ink) 33%, transparent); }
+.why-questions details { border-bottom: 1px solid color-mix(in srgb, var(--why-ink) 33%, transparent); }
+.why-questions summary {
+  display: grid;
+  grid-template-columns: 1fr 28px;
+  align-items: center;
+  gap: 6px 18px;
+  padding-block: clamp(18px, 1.7vw, 32px);
+  list-style: none;
+  cursor: pointer;
+}
+.why-questions summary::-webkit-details-marker { display: none; }
+.why-questions summary span { font-size: 15px; font-weight: 700; }
+.why-questions strong {
+  grid-column: 1;
+  font-size: clamp(21px, 1.9vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+.why-questions svg { grid-area: 1 / 2 / 3; width: 28px; height: 28px; }
+.why-questions [open] svg { transform: rotate(45deg); }
+.v3 .why-questions p { margin: -4px 32px 24px 0; max-width: 52ch; }
+.why-questions summary:hover strong, .v3 .why-buzzly a:hover { color: var(--why-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .why-questions svg { transition: transform .22s ease-out; }
+}
+@media (max-width: 850px) {
+  .v3 .why-buzzly { grid-template-columns: 1fr; gap: 24px; padding-block: 48px; }
+  .v3 .why-buzzly p { max-width: 60ch; }
+}
