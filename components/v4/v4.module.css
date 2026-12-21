@@ -181,6 +181,40 @@
 .founder blockquote { margin: 0; padding: 0; border: 0; font: 800 clamp(28px, 3.6vw, 48px)/1.2 var(--head); }
 .page .founder p { color: var(--mu); font-size: 18px; margin-top: 22px; max-width: 52ch; }
 .founder cite { display: block; margin-top: 24px; font-style: normal; color: var(--gd); font-weight: 700; }
+.founderCopy { container-type: inline-size; }
+.founderBrands { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.page .brandCard {
+  display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 14px;
+  padding: 16px 18px; border-radius: 18px; background: rgba(11, 4, 16, .6);
+  border: 1px solid var(--ln); text-decoration: none; color: var(--mu); font-size: 14px; line-height: 1.35;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.page .brandCard:is(:hover, :focus-visible) { border-color: var(--gd); transform: translateY(-2px); }
+.brandAvatar { display: grid; place-items: center; width: 60px; height: 60px; overflow: hidden; border-radius: 50%; background: #ead4b4; flex: none; }
+.brandAvatar img { display: block; width: 85%; height: 85%; object-fit: contain; }
+.brandAvatar[data-brand="telanganadhaba"] { background: #fff; }
+/* Frame the profile photo within the supplied 790 x 335 Instagram screenshot. */
+.brandAvatar[data-brand="telugu_aromas"] { position: relative; background: #193d32; }
+.brandAvatar[data-brand="telugu_aromas"] img {
+  position: absolute;
+  width: calc(790 / 186 * 100%);
+  height: auto;
+  max-width: none;
+  left: calc(-64 / 186 * 100%);
+  top: calc(-74 / 186 * 100%);
+}
+.brandProfile { display: grid; gap: 4px; min-width: 0; }
+.brandHandle { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #fff; font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+.brandHandle span { flex: none; font-size: 18px; color: var(--gd); }
+.brandName { color: var(--mu); font-size: 13px; }
+.brandFollowers { display: flex; align-items: baseline; gap: 5px; font-size: 14px; color: var(--mu); }
+.brandFollowers b { color: #fff; font-family: var(--head); font-size: 22px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.brandIg { display: flex; align-items: center; gap: 6px; color: var(--mu); font-size: 12px; }
+@container (min-width: 594px) {
+  .founderBrands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .page .brandCard { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 12px; }
+  .brandHandle { font-size: 14px; gap: 4px; }
+}
 
 /* Clients: not in the reference; white rounded tiles like its "why" rows */
 .page .clients { padding-bottom: 0; }

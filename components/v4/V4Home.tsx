@@ -5,10 +5,20 @@ import Link from "@/components/Link";
 import { ContactForm } from "@/components/ContactForm";
 import { clientLogos } from "@/lib/clients";
 import { SiteFooter, TopBar } from "./Chrome";
-import { answers, channels, lanes, numbers, ways, work } from "./content";
+import { answers, channels, founderBrands, lanes, numbers, ways, work } from "./content";
 import s from "./v4.module.css";
 
 type Shown = { field?: string; title: string; copy?: string; poster: string; video?: string; href: string; link: string };
+
+function InstagramIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="6" />
+      <circle cx="12" cy="12" r="4.6" />
+      <circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 /* eslint-disable @next/next/no-img-element -- supplied local artwork, sized in CSS */
 export function V4Home() {
@@ -135,10 +145,26 @@ export function V4Home() {
             <div className={s.photo}>
               <img src="/media/founder/WhatsApp%20Image%202026-12-15%20at%204.35.14%20PM.jpeg" alt="Aravind, founder of Buzzly Media, speaking into a microphone" loading="lazy" />
             </div>
-            <div>
-              <blockquote>“I grew my restaurant brand through content. Now every Telugu expert gets that same reach.”</blockquote>
-              <p>Buzzly started inside a successful restaurant brand. Food Stories by Aravind is the network’s first program, and the proof that the playbook works.</p>
+            <div className={s.founderCopy}>
+              <blockquote>“I grew my restaurant brands through content. Now every Telugu expert gets that same reach.”</blockquote>
+              <p>Buzzly started inside real restaurant brands — Telugu Aromas, Pakka Telangana, and Telangana Dhaba. Food Stories by Aravind is the network’s first program, and the proof that the playbook works.</p>
               <cite>Aravind, Founder, Buzzly Media</cite>
+              <div className={s.founderBrands}>
+                {founderBrands.map(({ name, followers, handle, avatar }) => (
+                  <a key={handle} className={s.brandCard} href={`https://www.instagram.com/${handle}/`}
+                    target="_blank" rel="noopener noreferrer">
+                    <span className={s.brandAvatar} data-brand={handle} aria-hidden="true">
+                      <img src={avatar} alt="" loading="lazy" />
+                    </span>
+                    <span className={s.brandProfile}>
+                      <strong className={s.brandHandle}>@{handle}<span aria-hidden="true">↗</span></strong>
+                      <span className={s.brandName}>{name}</span>
+                      <span className={s.brandFollowers}><b>{followers}</b> followers</span>
+                      <span className={s.brandIg}><InstagramIcon /> Instagram</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </section>

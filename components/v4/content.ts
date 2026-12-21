@@ -84,6 +84,12 @@ export const answers = [
   ["Money", "CAs explain savings, loans and taxes"],
 ];
 
+export const founderBrands = [
+  { name: "Telugu Aromas", followers: "36.6K", handle: "telugu_aromas", avatar: "/media/clients/telugu-aromas-profile.png" },
+  { name: "Pakka Telangana", followers: "50.7K", handle: "pakkka_telangana", avatar: "/media/clients/pakka-telangana.webp" },
+  { name: "Telangana Dhaba", followers: "23.9K", handle: "telanganadhaba", avatar: "/media/clients/telangana-dhaba.png" },
+] as const;
+
 export const ways = [
   ["Get featured", "Your hospital, project or restaurant on a Buzzly program."],
   ["Sponsor a series", "Your name on a show: health camps, locality reports, food series."],
